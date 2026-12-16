@@ -49,3 +49,19 @@ export const obterPlano = call('obterPlano');
 export const salvarSecao = call('salvarSecao');
 export const definirStatus = call('definirStatus');
 export const comentar = call('comentar');
+
+export const recarregarUsuario = call('recarregarUsuario');
+
+export const listarServidores = call('listarServidores');
+export const salvarServidor = call('salvarServidor');
+export const desvincularServidor = call('desvincularServidor');
+export const excluirServidor = call('excluirServidor');
+export const vincularServidor = call('vincularServidor');
+
+export const listarAlunos = call('listarAlunos');
+export const importarAlunos = call('importarAlunos');
+export const removerAluno = call('removerAluno');
+export const buscarAluno = call('buscarAluno');
+export const meuVinculoAluno = call('meuVinculoAluno');
+export const vincularAluno = call('vincularAluno');
+export const desvincularAluno = call('desvincularAluno');

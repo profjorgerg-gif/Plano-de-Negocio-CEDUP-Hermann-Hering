@@ -2,22 +2,35 @@
 import { gerarCodigo } from '../format.js';
 import { exemploAuraGlow } from './exemploAuraGlow.js';
 
-const KEY = 'pn-cedup-demo-v2';
+const KEY = 'pn-cedup-demo-v3';
 const agora = () => new Date().toISOString();
 const id = () => Math.random().toString(36).slice(2, 10);
 
 function semente() {
-  const turma = { id: 'turma-demo', nome: 'ADM 202 — Demonstração', curso: 'POSMEDIO', ano: '2027', codigo: 'T-DEMO1', criadoEm: agora() };
+  const turma = { id: 'turma-demo', nome: 'ADM 202 — Demonstração', curso: 'POSMEDIO', ano: '2027', codigo: 'T-DEMO1', codigoSED: '0000-N-2', descricao: 'TURMA DE DEMONSTRAÇÃO', totalAlunos: 4, criadoEm: agora() };
+  const alunos = {
+    [turma.id]: {
+      '9000000001': { nome: 'ANA PAULA SOUZA', matricula: '9000000001', enturmacao: '03/08/26', uid: 'aluno-ana', emailVinculado: 'ana@demo' },
+      '9000000002': { nome: 'BRUNA LIMA COSTA', matricula: '9000000002', enturmacao: '03/08/26', uid: 'aluno-bruna', emailVinculado: 'bruna@demo' },
+      '9000000003': { nome: 'CARLOS EDUARDO RAMOS', matricula: '9000000003', enturmacao: '03/08/26' },
+      '9000000004': { nome: 'DIANA FERREIRA ALVES', matricula: '9000000004', enturmacao: '03/08/26' },
+    },
+  };
+  const servidores = {
+    '100001': { nome: 'PROFESSOR ADMINISTRADOR (DEMO)', matricula: '100001', tipo: 'Administrador', disciplinas: ['FIN', 'CUST'], ativo: true, uid: 'prof-demo', emailVinculado: 'prof-demo@demo' },
+    '100002': { nome: 'COORDENADORA (DEMO)', matricula: '100002', tipo: 'Coordenador', disciplinas: [], ativo: true },
+    '100003': { nome: 'PROFESSORA DE MARKETING (DEMO)', matricula: '100003', tipo: 'Professor', disciplinas: ['MKT'], ativo: true },
+  };
   const equipe = {
     id: 'equipe-aura',
     turmaId: turma.id,
     nomeEmpresa: 'Aura Glow',
     codigo: 'E-AURA1',
     membros: [
-      { uid: 'aluno-gabriela', nome: 'Gabriela Mendes Reis (demo)', email: 'gabriela@demo' },
-      { uid: 'aluno-suelen', nome: 'Suelen da Cruz Rohweder (demo)', email: 'suelen@demo' },
+      { uid: 'aluno-ana', nome: 'ANA PAULA SOUZA', email: 'ana@demo', matricula: '9000000001' },
+      { uid: 'aluno-bruna', nome: 'BRUNA LIMA COSTA', email: 'bruna@demo', matricula: '9000000002' },
     ],
-    membrosUids: ['aluno-gabriela', 'aluno-suelen'],
+    membrosUids: ['aluno-ana', 'aluno-bruna'],
     criadoEm: agora(),
   };
   const plano = {
@@ -35,7 +48,7 @@ function semente() {
     },
     atualizadoEm: agora(),
   };
-  return { turmas: [turma], equipes: [equipe], planos: { [equipe.id]: plano }, usuario: null };
+  return { turmas: [turma], equipes: [equipe], planos: { [equipe.id]: plano }, alunos, servidores, vinculos: { 'prof-demo': '100001' }, usuario: null };
 }
 
 function ler() {
@@ -62,19 +75,30 @@ const db = () => memoria || (memoria = ler());
 
 // ---------- autenticação simulada ----------
 const ouvintes = new Set();
-const avisar = () => ouvintes.forEach((cb) => cb(db().usuario));
+const avisar = () => ouvintes.forEach((cb) => cb(db().usuario ? perfil(db(), db().usuario) : null));
 export function onAuth(cb) {
   ouvintes.add(cb);
-  setTimeout(() => cb(db().usuario), 0);
+  setTimeout(() => cb(db().usuario ? perfil(db(), db().usuario) : null), 0);
   return () => ouvintes.delete(cb);
 }
 export async function entrarGoogle() {
   throw new Error('Modo demonstração: use os botões de acesso de demonstração.');
 }
-export async function entrarDemo({ nome, papel, uid }) {
+function perfil(d, base) {
+  const u = { ...base, papel: 'aluno', tipo: null, matricula: null, disciplinas: [], nomeGoogle: base.nome };
+  const mat = d.vinculos[u.uid];
+  const s = mat && d.servidores[mat];
+  if (s && s.ativo !== false) Object.assign(u, { papel: 'professor', tipo: s.tipo, matricula: mat, nome: s.nome, disciplinas: s.disciplinas || [] });
+  return u;
+}
+export async function entrarDemo({ nome, uid }) {
   const d = db();
-  d.usuario = { uid: uid || 'u-' + id(), nome, email: (uid || 'usuario') + '@demo', papel };
+  const u = uid || 'u-' + id();
+  d.usuario = { uid: u, nome, email: u + '@demo' };
   gravar(d);
+  avisar();
+}
+export async function recarregarUsuario() {
   avisar();
 }
 export async function sair() {
@@ -91,6 +115,83 @@ export async function reiniciarDemo() {
   avisar();
 }
 
+// ---------- cadastro de servidores ----------
+export async function listarServidores() {
+  return Object.values(db().servidores).sort((a, b) => a.nome.localeCompare(b.nome));
+}
+export async function salvarServidor(sv) {
+  const d = db();
+  const mat = String(sv.matricula).trim();
+  d.servidores[mat] = { ...(d.servidores[mat] || {}), nome: sv.nome.trim(), matricula: mat, tipo: sv.tipo, disciplinas: sv.disciplinas || [], emailPermitido: (sv.emailPermitido || '').trim().toLowerCase(), ativo: sv.ativo !== false };
+  gravar(d);
+}
+export async function desvincularServidor(mat) {
+  const d = db();
+  const s = d.servidores[mat];
+  if (s?.uid) delete d.vinculos[s.uid];
+  if (s) Object.assign(s, { uid: null, emailVinculado: null });
+  gravar(d);
+}
+export async function excluirServidor(mat) {
+  await desvincularServidor(mat);
+  const d = db();
+  delete d.servidores[mat];
+  gravar(d);
+}
+export async function vincularServidor(mat, usuario) {
+  const d = db();
+  const s = d.servidores[String(mat).trim()];
+  if (!s) throw new Error('Matrícula não encontrada no cadastro de professores. Procure a coordenação.');
+  if (s.uid && s.uid !== usuario.uid) throw new Error('Esta matrícula já está vinculada a outra conta Google. Procure a coordenação.');
+  Object.assign(s, { uid: usuario.uid, emailVinculado: usuario.email });
+  d.vinculos[usuario.uid] = s.matricula;
+  gravar(d);
+  return s;
+}
+
+// ---------- alunos da turma ----------
+const rol = (d, t) => (d.alunos[t] ||= {});
+export async function listarAlunos(turmaId) {
+  return Object.values(rol(db(), turmaId)).sort((a, b) => a.nome.localeCompare(b.nome));
+}
+export async function importarAlunos(turmaId, alunos) {
+  const d = db();
+  const r = rol(d, turmaId);
+  alunos.forEach((a) => (r[a.matricula] = { ...(r[a.matricula] || {}), nome: a.nome, matricula: a.matricula, enturmacao: a.enturmacao || '' }));
+  const t = d.turmas.find((x) => x.id === turmaId);
+  if (t) t.totalAlunos = Object.keys(r).length;
+  gravar(d);
+  return Object.keys(r).length;
+}
+export async function removerAluno(turmaId, mat) {
+  const d = db();
+  delete rol(d, turmaId)[mat];
+  const t = d.turmas.find((x) => x.id === turmaId);
+  if (t) t.totalAlunos = Object.keys(rol(d, turmaId)).length;
+  gravar(d);
+}
+export async function buscarAluno(turmaId, mat) {
+  return rol(db(), turmaId)[String(mat).trim()] || null;
+}
+export async function meuVinculoAluno(turmaId, uid) {
+  return Object.values(rol(db(), turmaId)).find((a) => a.uid === uid) || null;
+}
+export async function vincularAluno(turmaId, mat, usuario) {
+  const d = db();
+  const a = rol(d, turmaId)[String(mat).trim()];
+  if (!a) throw new Error('Matrícula não encontrada nesta turma. Confira com o professor.');
+  if (a.uid && a.uid !== usuario.uid) throw new Error('Esta matrícula já está vinculada a outra conta Google. Procure o professor.');
+  Object.assign(a, { uid: usuario.uid, emailVinculado: usuario.email });
+  gravar(d);
+  return a;
+}
+export async function desvincularAluno(turmaId, mat) {
+  const d = db();
+  const a = rol(d, turmaId)[mat];
+  if (a) Object.assign(a, { uid: null, emailVinculado: null });
+  gravar(d);
+}
+
 // ---------- turmas ----------
 export async function listarTurmas() {
   return [...db().turmas].sort((a, b) => a.nome.localeCompare(b.nome));
@@ -98,9 +199,9 @@ export async function listarTurmas() {
 export async function obterTurma(turmaId) {
   return db().turmas.find((t) => t.id === turmaId) || null;
 }
-export async function criarTurma({ nome, curso, ano }) {
+export async function criarTurma(dados) {
   const d = db();
-  const t = { id: 't-' + id(), nome, curso, ano, codigo: gerarCodigo('T'), criadoEm: agora() };
+  const t = { totalAlunos: 0, ...dados, id: 't-' + id(), codigo: gerarCodigo('T'), criadoEm: agora() };
   d.turmas.push(t);
   gravar(d);
   return t;
@@ -124,19 +225,19 @@ export async function listarEquipes(turmaId) {
 export async function obterEquipe(equipeId) {
   return db().equipes.find((e) => e.id === equipeId) || null;
 }
-export async function criarEquipe(turmaId, nomeEmpresa, usuario) {
+export async function criarEquipe(turmaId, nomeEmpresa, usuario, dadosIniciais) {
   const d = db();
   const e = {
     id: 'e-' + id(),
     turmaId,
     nomeEmpresa,
     codigo: gerarCodigo('E'),
-    membros: usuario ? [{ uid: usuario.uid, nome: usuario.nome, email: usuario.email }] : [],
+    membros: usuario ? [{ uid: usuario.uid, nome: usuario.nome, email: usuario.email, matricula: usuario.matricula || '' }] : [],
     membrosUids: usuario ? [usuario.uid] : [],
     criadoEm: agora(),
   };
   d.equipes.push(e);
-  d.planos[e.id] = { equipeId: e.id, dados: { capa: { nomeEmpresa } }, status: {}, comentarios: {}, atualizadoEm: agora() };
+  d.planos[e.id] = { equipeId: e.id, dados: dadosIniciais ? JSON.parse(JSON.stringify(dadosIniciais)) : { capa: { nomeEmpresa } }, status: {}, comentarios: {}, atualizadoEm: agora() };
   gravar(d);
   return e;
 }
@@ -147,7 +248,7 @@ export async function entrarEquipe(equipeId, usuario) {
   const d = db();
   const e = d.equipes.find((x) => x.id === equipeId);
   if (e && !e.membrosUids.includes(usuario.uid)) {
-    e.membros.push({ uid: usuario.uid, nome: usuario.nome, email: usuario.email });
+    e.membros.push({ uid: usuario.uid, nome: usuario.nome, email: usuario.email, matricula: usuario.matricula || '' });
     e.membrosUids.push(usuario.uid);
     gravar(d);
   }

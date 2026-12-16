@@ -1,11 +1,11 @@
 // Exemplo de preenchimento (modo demonstração) adaptado do trabalho
 // "Plano de Negócio Aura Glow" — ADM 202, CEDUP Hermann Hering, 2026.
-// Dados pessoais dos sócios (CPF, endereço, telefone) foram omitidos.
+// Os nomes das alunas foram trocados por nomes fictícios; dados pessoais omitidos.
 
 export const exemploAuraGlow = {
   capa: {
     nomeEmpresa: 'AURA GLOW',
-    integrantes: ['Gabriela Mendes Reis', 'Suelen da Cruz Rohweder'],
+    integrantes: ['Ana Paula Souza', 'Bruna Lima Costa'],
     cidade: 'BLUMENAU/SC',
     ano: '2026',
   },
@@ -44,8 +44,8 @@ export const exemploAuraGlow = {
   },
   empreendedores: {
     socios: [
-      { nome: 'Gabriela Mendes Reis', funcao: 'Sócia administradora — operacional e compras', perfil: '3 anos em rotinas administrativas e financeiras; experiência em vendas.', participacao: '50', capital: '50170,80' },
-      { nome: 'Suelen da Cruz Rohweder', funcao: 'Sócia financeira', perfil: 'Rotinas administrativas, atendimento e inspeção de qualidade.', participacao: '50', capital: '50170,80' },
+      { nome: 'Ana Paula Souza', funcao: 'Sócia administradora — operacional e compras', perfil: '3 anos em rotinas administrativas e financeiras; experiência em vendas.', participacao: '50', capital: '50170,80' },
+      { nome: 'Bruna Lima Costa', funcao: 'Sócia financeira', perfil: 'Rotinas administrativas, atendimento e inspeção de qualidade.', participacao: '50', capital: '50170,80' },
     ],
   },
   definicao: {
@@ -107,8 +107,8 @@ export const exemploAuraGlow = {
     oportunidades: ['Redes sociais', 'Parcerias locais', 'Datas comemorativas', 'Novas tendências'],
     ameacas: ['Concorrência', 'Marketplaces', 'Variação de preços dos fornecedores', 'Mudanças nas tendências'],
     acoes: [
-      { ponto: 'Capital limitado', acao: 'Negociar prazos com fornecedores e, se necessário, buscar crédito.', responsavel: 'Suelen', prazo: '' },
-      { ponto: 'Fornecedores', acao: 'Manter pelo menos três fornecedores para reduzir a dependência.', responsavel: 'Gabriela', prazo: '' },
+      { ponto: 'Capital limitado', acao: 'Negociar prazos com fornecedores e, se necessário, buscar crédito.', responsavel: 'Bruna', prazo: '' },
+      { ponto: 'Fornecedores', acao: 'Manter pelo menos três fornecedores para reduzir a dependência.', responsavel: 'Ana', prazo: '' },
     ],
   },
   logistica: {
@@ -126,8 +126,8 @@ export const exemploAuraGlow = {
     local: 'Sala comercial próxima ao Sesc, de fácil acesso.',
     horario: 'Segunda a sexta, 10h às 19h; sábado, 10h às 14h',
     processos: [
-      { etapa: 'Seleção e compra', descricao: 'Pesquisa de fornecedores por qualidade, preço e prazo', responsavel: 'Gabriela', tempo: '' },
-      { etapa: 'Recebimento e conferência', descricao: 'Conferência com a nota fiscal e o pedido', responsavel: 'Suelen', tempo: '' },
+      { etapa: 'Seleção e compra', descricao: 'Pesquisa de fornecedores por qualidade, preço e prazo', responsavel: 'Ana', tempo: '' },
+      { etapa: 'Recebimento e conferência', descricao: 'Conferência com a nota fiscal e o pedido', responsavel: 'Bruna', tempo: '' },
       { etapa: 'Atendimento e venda', descricao: 'Apresentação dos produtos e registro da venda', responsavel: 'Vendedora', tempo: '15' },
     ],
     pessoasCap: '2',

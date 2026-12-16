@@ -276,3 +276,29 @@ button.pequeno { padding: 6px 11px; font-size: 13.5px; white-space: nowrap; }
   .conteudo { padding: 16px; }
   .documento { padding: 12mm; }
 }
+
+/* ---------- v0.3 ---------- */
+.menu-topo { display: flex; gap: 4px; margin-left: 24px; flex: 1; }
+.menu-topo button { background: none; border: none; color: var(--suave); font-weight: 600; padding: 8px 12px; }
+.menu-topo button.ativo { color: var(--azul); background: var(--azul-claro); }
+.abas { display: flex; gap: 4px; border-bottom: 2px solid var(--borda); margin: 18px 0 6px; }
+.abas button { background: none; border: none; border-bottom: 3px solid transparent; border-radius: 0; padding: 9px 14px; font-weight: 600; color: var(--suave); margin-bottom: -2px; }
+.abas button.ativa { color: var(--azul); border-bottom-color: var(--azul); }
+.vazio-grande { color: var(--suave); padding: 40px 0; }
+details.form-mini { margin-top: 12px; }
+details.form-mini summary { cursor: pointer; color: var(--azul); font-weight: 600; font-size: 14px; }
+details.form-mini[open] { display: grid; gap: 8px; }
+.lateral .link { margin-top: 10px; display: block; }
+.arquivo { display: grid; place-items: center; border: 2px dashed #b8bde3; border-radius: 10px; padding: 26px; cursor: pointer; background: var(--azul-claro); color: var(--azul); font-weight: 600; }
+.arquivo input { display: none; }
+.resumo-import { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; background: var(--fundo); padding: 12px; border-radius: 8px; }
+.resumo-import div { display: grid; gap: 2px; }
+.acoes-modal { display: flex; justify-content: flex-end; gap: 8px; }
+.destaque.bloco { background: var(--azul-claro); padding: 12px; border-radius: 8px; margin-top: 10px; }
+.destaque.bloco p { margin-top: 0; }
+.prof-box { margin-top: 16px; }
+.painel-servidores { max-width: 1150px; margin: 0 auto; padding: 24px; }
+.painel-servidores h2 { color: var(--azul); margin-bottom: 4px; }
+.cartao { background: #fff; border: 1px solid var(--borda); border-radius: 12px; padding: 18px; margin-top: 14px; }
+.cartao h3 { margin-top: 0; }
+@media (max-width: 860px) { .menu-topo { margin-left: 0; } .topo { flex-wrap: wrap; gap: 6px; } }

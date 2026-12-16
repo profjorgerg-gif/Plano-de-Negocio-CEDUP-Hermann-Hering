@@ -1,17 +1,31 @@
 rules_version = '2';
 // Regras do Cloud Firestore — Plataforma do Plano de Negócio (CEDUP Hermann Hering)
 // Cole este conteúdo no Console do Firebase > Firestore Database > Regras > Publicar.
-// IMPORTANTE: mantenha a lista de professores igual à variável VITE_PROFESSORES.
 service cloud.firestore {
   match /databases/{database}/documents {
 
     function logado() { return request.auth != null; }
-    function professor() {
+    function caminho(c, id) { return /databases/$(database)/documents/$(c)/$(id); }
+
+    // Administradores fixos (mesma lista do secret VITE_PROFESSORES)
+    function adminFixo() {
       return logado() && request.auth.token.email.lower() in [
         'profjorge.rg@gmail.com',
         '623251@profe.sed.sc.gov.br'
       ];
     }
+    // Servidor (professor/coordenador/administrador) com a conta Google vinculada à matrícula
+    function vinculo() { return get(caminho('vinculosServidor', request.auth.uid)).data; }
+    function servidor() {
+      return logado() && exists(caminho('vinculosServidor', request.auth.uid))
+        && get(caminho('servidores', vinculo().matricula)).data.get('ativo', true) == true
+        && get(caminho('servidores', vinculo().matricula)).data.get('uid', '') == request.auth.uid;
+    }
+    function tipoServidor() { return get(caminho('servidores', vinculo().matricula)).data.tipo; }
+    function admin() { return adminFixo() || (servidor() && tipoServidor() == 'Administrador'); }
+    function coordenacao() { return admin() || (servidor() && tipoServidor() == 'Coordenador'); }
+    function professor() { return admin() || servidor(); }
+
     function soMudou(campos) {
       return request.resource.data.diff(resource.data).affectedKeys().hasOnly(campos);
     }
@@ -21,10 +35,45 @@ service cloud.firestore {
       allow write: if logado() && request.auth.uid == uid;
     }
 
-    // Turmas: professor cria e exclui; alunos leem para localizar pelo código.
-    match /turmas/{id} {
+    // Cadastro de professores, coordenadores e administradores (id = matrícula)
+    match /servidores/{mat} {
+      allow get: if logado();
+      allow list: if coordenacao();
+      allow create, delete: if admin();
+      allow update: if admin()
+        // o próprio servidor vincula a sua conta no primeiro acesso
+        || (logado()
+            && resource.data.get('uid', null) == null
+            && request.resource.data.uid == request.auth.uid
+            && request.resource.data.emailVinculado == request.auth.token.email.lower()
+            && resource.data.get('ativo', true) == true
+            && (resource.data.get('emailPermitido', '') == '' || resource.data.emailPermitido == request.auth.token.email.lower())
+            && soMudou(['uid', 'emailVinculado', 'vinculadoEm']));
+    }
+    match /vinculosServidor/{uid} {
+      allow get: if logado() && (request.auth.uid == uid || admin());
+      allow create: if logado() && request.auth.uid == uid
+        && getAfter(caminho('servidores', request.resource.data.matricula)).data.uid == uid;
+      allow delete: if admin();
+    }
+
+    // Turmas: professores criam; alunos leem para localizar pelo código.
+    match /turmas/{tid} {
       allow read: if logado();
-      allow write: if professor();
+      allow create, update: if professor();
+      allow delete: if coordenacao();
+
+      // Lista de alunos da SED (id = matrícula)
+      match /alunos/{mat} {
+        allow get: if logado();
+        allow list: if professor() || (logado() && resource.data.get('uid', null) == request.auth.uid);
+        allow create, delete: if professor();
+        allow update: if professor()
+          || (logado()
+              && resource.data.get('uid', null) == null
+              && request.resource.data.uid == request.auth.uid
+              && soMudou(['uid', 'emailVinculado', 'vinculadoEm']));
+      }
     }
 
     // Equipes (empresas): aluno cria a sua; colega entra incluindo a si mesmo.
@@ -36,7 +85,7 @@ service cloud.firestore {
         || (logado() && soMudou(['membros', 'membrosUids'])
             && request.auth.uid in request.resource.data.membrosUids
             && request.resource.data.membrosUids.hasAll(resource.data.membrosUids));
-      allow delete: if professor();
+      allow delete: if coordenacao();
     }
 
     // Planos: só a equipe e os professores leem e editam.
@@ -48,7 +97,7 @@ service cloud.firestore {
         || (logado() && soMudou(['membrosUids'])
             && request.auth.uid in request.resource.data.membrosUids
             && request.resource.data.membrosUids.hasAll(resource.data.membrosUids));
-      allow delete: if professor();
+      allow delete: if coordenacao();
     }
   }
 }

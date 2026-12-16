@@ -12,9 +12,11 @@ export const firebaseConfig = {
 // Sem chave do Firebase → modo demonstração (localStorage, login simulado).
 export const MODO_DEMO = !firebaseConfig.apiKey;
 
-// E-mails Google que entram como PROFESSOR. Os demais entram como ALUNO.
-// Mantenha a mesma lista no arquivo firestore.rules.
-export const PROFESSORES = (import.meta.env.VITE_PROFESSORES || '')
+// E-mails Google dos ADMINISTRADORES (secret VITE_PROFESSORES no GitHub).
+// Os demais professores e coordenadores são cadastrados no próprio sistema
+// (nome + matrícula) e vinculam a sua conta Google no primeiro acesso.
+// Mantenha a mesma lista no arquivo firestore.rules (função admin()).
+export const ADMINISTRADORES = (import.meta.env.VITE_PROFESSORES || '')
   .split(',')
   .map((e) => e.trim().toLowerCase())
   .filter(Boolean);
@@ -54,3 +56,20 @@ export const CURSOS = {
 
 // Plataforma do Plano Financeiro, usada no módulo de Administração Financeira.
 export const PPFN_URL = 'https://ppfn.com.br';
+
+export const PROFESSORES = ADMINISTRADORES; // compatibilidade
+
+// Tipos de servidor e o que cada um pode fazer
+export const TIPOS_SERVIDOR = ['Professor', 'Coordenador', 'Administrador'];
+export const pode = (u, acao) => {
+  const t = u?.tipo;
+  if (u?.papel !== 'professor') return false;
+  if (t === 'Administrador') return true;
+  const regras = {
+    gerirServidores: [],
+    verServidores: ['Coordenador'],
+    gerirTurmas: ['Coordenador', 'Professor'],
+    excluirTurma: ['Coordenador'],
+  };
+  return (regras[acao] || []).includes(t);
+};

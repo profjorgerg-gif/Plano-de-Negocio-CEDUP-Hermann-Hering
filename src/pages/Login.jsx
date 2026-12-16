@@ -53,12 +53,12 @@ export default function Login() {
               <strong>Modo demonstração.</strong> O Firebase ainda não foi configurado: os dados ficam salvos apenas neste
               navegador. Escolha um perfil para testar.
             </p>
-            <button className="pri grande" onClick={() => entrarDemo({ nome: 'Professor (demo)', papel: 'professor', uid: 'prof-demo' })}>
-              Entrar como Professor
+            <button className="pri grande" onClick={() => entrarDemo({ nome: 'Professor (demo)', uid: 'prof-demo' })}>
+              Entrar como Administrador
             </button>
             <button
               className="sec grande"
-              onClick={() => entrarDemo({ nome: 'Gabriela Mendes Reis (demo)', papel: 'aluno', uid: 'aluno-gabriela' })}
+              onClick={() => entrarDemo({ nome: 'Ana Paula Souza', uid: 'aluno-ana' })}
             >
               Entrar como aluna da equipe Aura Glow
             </button>
@@ -67,12 +67,15 @@ export default function Login() {
               <button
                 className="sec"
                 disabled={!nome.trim()}
-                onClick={() => entrarDemo({ nome: nome.trim(), papel: 'aluno' })}
+                onClick={() => entrarDemo({ nome: nome.trim() })}
               >
                 Entrar como novo aluno
               </button>
             </div>
-            <small>Para entrar numa turma de teste use o código <code>T-DEMO1</code>.</small>
+            <small>
+              Turma de teste: código <code>T-DEMO1</code>, matrículas livres <code>9000000003</code> e <code>9000000004</code>.
+              Matrículas de professor para testar o vínculo: <code>100002</code> (coordenadora) e <code>100003</code> (professora).
+            </small>
           </div>
         )}
         {erro && <p className="erro">{erro}</p>}

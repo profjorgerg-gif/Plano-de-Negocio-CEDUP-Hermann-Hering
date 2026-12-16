@@ -19,6 +19,19 @@ O plano financeiro completo continua na **PPFN** (ppfn.com.br), e a seção de A
 
 **Modo demonstração**: sem as chaves do Firebase, a plataforma abre com acesso de teste e uma turma de exemplo (equipe *Aura Glow*). Os dados ficam apenas no navegador.
 
+## Fluxo de uso
+
+1. **Administrador** cadastra professores e coordenadores (nome, matrícula, tipo, disciplinas) em *Professores*.
+2. Cada professor entra com a conta Google e informa a matrícula ("Sou professor(a)…"): a conta fica vinculada.
+3. Professor/coordenador cria a turma enviando o PDF **Estudantes da Turma** da SED: o sistema lê a turma (ex.: 4741-N-2) e os alunos com matrícula.
+4. O aluno entra com Google, digita o código da turma (T-…) e a matrícula, confirma o nome e cria a empresa; o colega entra com o código da equipe (E-…).
+
+| Tipo | Pode |
+|---|---|
+| Administrador | tudo, inclusive cadastrar professores e coordenadores |
+| Coordenador | todas as turmas e equipes, criar/excluir turmas, ver o cadastro de professores |
+| Professor | turmas, listas de alunos, equipes, comentários e aprovação das seções |
+
 ## Onde ajustar o plano
 
 - `src/plano/secoes.js`: **todas as seções, campos, tabelas e cálculos**. É aqui que entram as mudanças do sumário executivo.

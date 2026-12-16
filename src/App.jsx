@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { onAuth, sair } from './data/store.js';
-import { MODO_DEMO } from './config.js';
+import { MODO_DEMO, pode } from './config.js';
+import PainelServidores from './pages/PainelServidores.jsx';
 import Login from './pages/Login.jsx';
 import PainelProfessor from './pages/PainelProfessor.jsx';
 import PainelAluno from './pages/PainelAluno.jsx';
@@ -10,7 +11,7 @@ import cedupLogo from './assets/cedup.png';
 
 export default function App() {
   const [usuario, setUsuario] = useState(undefined);
-  // tela: { nome: 'inicio' } | { nome: 'plano', equipeId } | { nome: 'documento', equipeId }
+  // tela: { nome: 'inicio' } | { nome: 'servidores' } | { nome: 'plano', equipeId } | { nome: 'documento', equipeId }
   const [tela, setTela] = useState({ nome: 'inicio' });
 
   useEffect(() => onAuth((u) => {
@@ -34,10 +35,18 @@ export default function App() {
             <span>Projeto Interdisciplinar · Técnico em Administração</span>
           </div>
         </div>
+        {usuario.papel === 'professor' && tela.nome !== 'plano' && (
+          <nav className="menu-topo">
+            <button className={tela.nome === 'inicio' ? 'ativo' : ''} onClick={() => setTela({ nome: 'inicio' })}>Turmas</button>
+            {pode(usuario, 'verServidores') && (
+              <button className={tela.nome === 'servidores' ? 'ativo' : ''} onClick={() => setTela({ nome: 'servidores' })}>Professores</button>
+            )}
+          </nav>
+        )}
         <div className="usuario">
           {MODO_DEMO && <span className="selo-demo">modo demonstração</span>}
           <span>
-            {usuario.nome} <em>· {usuario.papel === 'professor' ? 'Professor(a)' : 'Aluno(a)'}</em>
+            {usuario.nome} <em>· {usuario.papel === 'professor' ? usuario.tipo || 'Professor' : 'Aluno(a)'}</em>
           </span>
           <button className="sec" onClick={sair}>
             Sair
@@ -45,7 +54,9 @@ export default function App() {
         </div>
       </header>
       <main>
-        {tela.nome === 'plano' ? (
+        {tela.nome === 'servidores' ? (
+          <PainelServidores usuario={usuario} />
+        ) : tela.nome === 'plano' ? (
           <EditorPlano
             usuario={usuario}
             equipeId={tela.equipeId}

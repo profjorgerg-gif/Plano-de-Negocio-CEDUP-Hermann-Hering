@@ -17,7 +17,7 @@ export default function EditorPlano({ usuario, equipeId, voltar, abrirDocumento 
   const [comentario, setComentario] = useState('');
   const [editarProf, setEditarProf] = useState(false);
   const somenteLeitura = professor && !editarProf;
-  const [disc] = useDisciplinaProfessor();
+  const [disc] = useDisciplinaProfessor(usuario);
   const [soMinha, setSoMinha] = useState(professor && disc !== 'TODAS');
   const pendentes = useRef({});
   const timer = useRef(null);
