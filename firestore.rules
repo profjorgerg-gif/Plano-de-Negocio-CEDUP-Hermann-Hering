@@ -8,7 +8,8 @@ service cloud.firestore {
     function logado() { return request.auth != null; }
     function professor() {
       return logado() && request.auth.token.email.lower() in [
-        'seu.email@gmail.com'
+        'profjorge.rg@gmail.com',
+        '623251@profe.sed.sc.gov.br'
       ];
     }
     function soMudou(campos) {
