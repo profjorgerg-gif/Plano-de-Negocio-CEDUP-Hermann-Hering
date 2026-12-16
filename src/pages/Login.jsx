@@ -4,6 +4,19 @@ import { MODO_DEMO, ESCOLA } from '../config.js';
 import cedupLogo from '../assets/cedup.png';
 import brasao from '../assets/brasao-sc.png';
 
+const ERROS = {
+  'auth/unauthorized-domain': 'Este endereço ainda não foi autorizado no Firebase (Authentication › Configurações › Domínios autorizados).',
+  'auth/popup-closed-by-user': 'A janela de login foi fechada antes de terminar. Tente novamente.',
+  'auth/cancelled-popup-request': 'A janela de login foi fechada antes de terminar. Tente novamente.',
+  'auth/popup-blocked': 'O navegador bloqueou a janela de login. Permita pop-ups para este site e tente de novo.',
+  'auth/network-request-failed': 'Sem conexão com a internet. Verifique a rede e tente de novo.',
+  'auth/operation-not-allowed': 'O login com Google não está ativado no Firebase (Authentication › Método de login).',
+};
+const traduzir = (e) => {
+  const cod = (e?.code || String(e?.message || '').match(/auth\/[a-z-]+/)?.[0] || '').trim();
+  return ERROS[cod] || 'Não foi possível entrar. ' + (cod ? `(${cod})` : '');
+};
+
 export default function Login() {
   const [erro, setErro] = useState('');
   const [nome, setNome] = useState('');
@@ -13,7 +26,7 @@ export default function Login() {
     try {
       await entrarGoogle();
     } catch (e) {
-      setErro(e.message || 'Não foi possível entrar.');
+      setErro(traduzir(e));
     }
   };
 
