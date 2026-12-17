@@ -361,3 +361,46 @@ button.perigo-cheio:hover:not(:disabled) { background: #a51f1f; }
 .bk-hist { background: #fff; border: 1px solid var(--borda); border-radius: 10px; padding: 10px 14px; margin-bottom: 8px; }
 .bk-hist summary { cursor: pointer; font-weight: 600; }
 .bk-hist-turma { margin-top: 12px; display: grid; gap: 6px; }
+
+/* ---------- plano financeiro ---------- */
+.formula { background: #f8f9fe; border: 1px dashed #c8cbe6; border-radius: 6px; padding: 8px 12px; margin: 10px 0 0; font-size: 13.5px; color: var(--azul); white-space: pre-line; font-family: ui-monospace, Consolas, monospace; }
+.alertas { display: grid; gap: 6px; }
+.alerta { border-radius: 8px; padding: 9px 12px; font-size: 14px; border: 1px solid; }
+.alerta.rose { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+.alerta.gold { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+.alerta.emerald { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+.graf-pizza { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; background: #fff; border: 1px solid var(--borda); border-radius: 10px; padding: 12px; }
+.legenda-graf { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; font-size: 14px; }
+.legenda-graf li { display: grid; grid-template-columns: 14px 1fr auto; gap: 4px 8px; align-items: center; }
+.legenda-graf li .mini { grid-column: 2 / 4; }
+.legenda-graf .cor { width: 12px; height: 12px; border-radius: 3px; }
+.graf-barras { display: grid; gap: 8px; background: #fff; border: 1px solid var(--borda); border-radius: 10px; padding: 12px; }
+.linha-barra { display: grid; grid-template-columns: minmax(110px, 200px) 1fr auto; gap: 10px; align-items: center; font-size: 13.5px; }
+.linha-barra .rot { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.linha-barra .val { font-weight: 600; white-space: nowrap; min-width: 100px; text-align: right; }
+.trilho { background: #f1f3f9; border-radius: 6px; height: 18px; position: relative; overflow: hidden; }
+.barra-g { height: 100%; border-radius: 6px; }
+.trilho.com-neg .barra-g { position: absolute; left: 50%; }
+.trilho.com-neg .barra-g.neg { left: auto; right: 50%; }
+.graf-linha { width: 100%; max-width: 760px; background: #fff; border: 1px solid var(--borda); border-radius: 10px; }
+.tipo-acao { margin-bottom: -6px; }
+.doc-graf { margin: 8px 0 14px; break-inside: avoid; }
+.doc-graf .graf-pizza, .doc-graf .graf-barras, .doc-graf .graf-linha { border-color: #000; }
+
+.sumario { line-height: 1.9; }
+.sum-item { font-weight: 700; }
+.sum-sub { padding-left: 1.2cm; }
+.sum-sub .sum-item { margin-left: -1.2cm; }
+.doc-secao h3.h-sub { font-size: 12pt; font-weight: 700; margin: 22px 0 8px; }
+.doc-subsecao { break-inside: auto; }
+.doc-secao .tabela-wrap { border-color: #000; border-radius: 0; }
+.doc-secao .tabela { font-size: 10pt; }
+.doc-secao .tabela th { background: #f0f0f0; color: #000; border: 1px solid #000; }
+.doc-secao .tabela td { border: 1px solid #000; }
+.doc-secao .tabela .calc { color: #000; background: #fff; }
+.doc-secao .alerta { break-inside: avoid; }
+.documento { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.doc-secao .tabela-wrap { overflow: visible; }
+.doc-secao .tabela { font-size: 8.5pt; table-layout: auto; }
+.doc-secao .tabela th, .doc-secao .tabela td { padding: 3px 4px; }
+.doc-secao .tabela .calc { white-space: normal; }

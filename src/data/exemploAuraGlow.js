@@ -2,6 +2,30 @@
 // "Plano de Negócio Aura Glow" — ADM 202, CEDUP Hermann Hering, 2026.
 // Os nomes das alunas foram trocados por nomes fictícios; dados pessoais omitidos.
 
+import { lancamentosAuraGlow as L } from '../financeiro/exemploAuraGlowFinanceiro.js';
+
+// números com vírgula, como o aluno digita
+const t = (v) => String(v).replace('.', ',');
+const objT = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, t(v)]));
+const financeiroAuraGlow = {
+  fin_m1: { itens: L.m1.itens.map((i) => ({ id: i.id, nome: i.nome, categoria: i.categoria, qtd: t(i.qtd), valorUnit: t(i.valorUnit) })) },
+  fin_m2: objT(L.m2),
+  fin_m3: { itens: L.m3.itens.map((i) => ({ id: i.id, nome: i.nome, valor: t(i.valor) })) },
+  fin_m4: { pctProprio: '30', fontes: ['Empréstimo bancário', 'Investidor-anjo'] },
+  fin_m5: { itens: L.m5.itens.map((i) => ({ id: i.id, nome: i.nome, qtd: t(i.qtd), precoUnit: t(i.precoUnit) })) },
+  fin_m7: { modoImposto: 'simples', tipoAtividade: 'comercio', pctComissao: '5' },
+  fin_m8: { pctLucro: '5', custosUnit: objT(L.m8.custosUnit) },
+  fin_m9: { regimeEncargos: 'simples', prolabore: L.m9.prolabore.map((i) => ({ id: i.id, funcao: i.funcao, qtd: '1', valor: t(i.valor) })) },
+  fin_m10: { vidasUteis: objT(L.m10.vidasUteis) },
+  fin_m11: { itens: L.m11.itens.map((i) => ({ id: i.id, nome: i.nome, valor: t(i.valor) })) },
+  fin_fluxo: { tma: '12' },
+  fin_cenarios: { cenarios: [{ id: 'c1', nome: 'Pessimista', fat: '-10', cv: '0', cf: '0' }, { id: 'c2', nome: 'Otimista', fat: '10', cv: '0', cf: '0' }] },
+  fin_parecer: {
+    parecer: 'VIÁVEL COM RESSALVAS',
+    analise: 'O plano é lucrativo, mas com folga pequena e retorno lento. Recomenda-se elevar a margem (preços, custo das mercadorias e custos fixos) e garantir o capital de giro para os meses de caixa negativo.',
+  },
+};
+
 export const exemploAuraGlow = {
   capa: {
     nomeEmpresa: 'AURA GLOW',
@@ -140,48 +164,7 @@ export const exemploAuraGlow = {
     reclamacoes: 'Procedimentos para trocas, devoluções e reclamações respeitando o Código de Defesa do Consumidor.',
     ambiente: 'Embalagens recicláveis, coleta seletiva, lâmpadas LED e uso consciente de água e energia.',
   },
-  custos: {
-    gastos: [
-      { gasto: 'Pró-labore (2 sócias)', tipo: 'Despesa', comportamento: 'Fixo', valor: '6000,00' },
-      { gasto: 'Depreciação', tipo: 'Despesa', comportamento: 'Fixo', valor: '203,96' },
-      { gasto: 'Embalagens e-commerce', tipo: 'Despesa', comportamento: 'Fixo', valor: '504,59' },
-      { gasto: 'Juros do financiamento', tipo: 'Despesa', comportamento: 'Fixo', valor: '302,37' },
-      { gasto: 'Meta / Instagram', tipo: 'Despesa', comportamento: 'Fixo', valor: '210,25' },
-      { gasto: 'Plano Omie', tipo: 'Despesa', comportamento: 'Fixo', valor: '176,19' },
-      { gasto: 'Contador', tipo: 'Despesa', comportamento: 'Fixo', valor: '147,17' },
-      { gasto: 'Água, energia, internet, seguro, manutenção, etiquetas', tipo: 'Despesa', comportamento: 'Fixo', valor: '316,93' },
-    ],
-    pctImpostos: '4,84',
-    pctComissoes: '5',
-    pctDespFixas: '39',
-    pctLucro: '5,2',
-    produtos: [
-      { produto: 'Bracelete estruturado', custo: '14,75', qtd: '70', preco: '32,10' },
-      { produto: 'Brinco básico', custo: '10,06', qtd: '94', preco: '21,90' },
-      { produto: 'Colar pedrarias', custo: '17,37', qtd: '45', preco: '37,80' },
-      { produto: 'Colar simples', custo: '13,35', qtd: '58', preco: '29,05' },
-      { produto: 'Brinco festa', custo: '20,73', qtd: '33', preco: '45,10' },
-      { produto: 'Clutch bolsa festa', custo: '28,78', qtd: '23', preco: '62,62' },
-      { produto: 'Anel simples', custo: '7,31', qtd: '58', preco: '15,91' },
-      { produto: 'Lenços', custo: '6,71', qtd: '45', preco: '14,60' },
-    ],
-  },
-  financeiro: {
-    ppfnEmpresa: 'Aura Glow',
-    investFixo: '15183,66',
-    capitalGiro: '76295,73',
-    preOperacional: '8862,20',
-    pctProprio: '30',
-    fontesTerceiros: 'Empréstimo bancário e investidor-anjo',
-    faturamento: '20142,98',
-    custosVariaveis: '11239,60',
-    custosFixos: '7861,46',
-    vpl: '-46373,18',
-    tir: '0,5',
-    parecer: 'VIÁVEL COM RESSALVAS',
-    analise:
-      'O plano é lucrativo, mas com folga pequena e retorno lento. Recomenda-se elevar a margem (preços, custo das mercadorias e custos fixos) e garantir o capital de giro para os meses de caixa negativo.',
-  },
+  ...financeiroAuraGlow,
   referencias: {
     lista: [
       'AGUIAR, Titta. Acessórios: por que, quando e como usá-los. 4. ed. São Paulo: Senac São Paulo, 2022.',

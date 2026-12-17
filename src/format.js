@@ -5,6 +5,10 @@ export const fmt = (v, formato) => {
       return n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
     case 'pct':
       return n.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+    case 'pctInt':
+      return n.toLocaleString('pt-BR', { maximumFractionDigits: 0 }) + '%';
+    case 'texto':
+      return String(v ?? '');
     case 'num0':
       return n.toLocaleString('pt-BR', { maximumFractionDigits: 0 });
     case 'num1':

@@ -1,17 +1,20 @@
 [Vinheta]
-Olá! Neste vídeo você vai preencher a seção do plano financeiro.
+Olá! Neste vídeo você vai conhecer o plano financeiro, que agora é feito aqui mesmo, dentro do plano de negócio.
 
-[Link da PPFN]
-O plano financeiro completo é feito na Plataforma do Plano Financeiro, a P P F N. O link fica no alto desta seção.
+[Módulo 1: investimentos fixos]
+Nos módulos 1 a 4, a equipe registra os investimentos: os bens, o capital de giro e os gastos antes da abertura. O investimento total é calculado.
 
-[Campos de investimento e resultado]
-Depois de concluir na P P F N, transcreva aqui os investimentos, o faturamento e os custos mensais.
+[Botão de trazer dados de outra seção]
+Muitos dados vêm de outras seções. Por exemplo, o botão "Trazer os custos da tabela de legalização" copia os custos de abertura para o módulo 3.
 
-[Indicadores calculados]
-A lucratividade, a rentabilidade, o prazo de retorno e o ponto de equilíbrio são calculados automaticamente.
+[Módulo 5: faturamento]
+No módulo 5, de Marketing, informe os produtos, as quantidades e os preços de venda: é o faturamento mensal.
 
-[Parecer e análise]
-Informe o V P L e a T I R da P P F N, escolha o parecer de viabilidade e escreva a análise, com as recomendações da equipe.
+[Análise do negócio com gráficos]
+Com os módulos preenchidos, a plataforma calcula a DRE, os indicadores e a análise do negócio, com os gráficos.
+
+[Fluxo de caixa, VPL e TIR]
+No fluxo de caixa, veja em quanto tempo o investimento retorna, o V P L e a T I R. Por fim, a equipe escreve o parecer de viabilidade.
 
 [Próximo tutorial]
 No próximo vídeo, você vai enviar as seções para a revisão do professor. Até lá!

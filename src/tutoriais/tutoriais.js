@@ -64,14 +64,14 @@ export const TUTORIAIS = [
     ],
   },
   {
-    id: 'A6', trilha: 'aluno', duracao: '3 min', video: true,
-    titulo: 'Custos: mark-up, preço de venda e margem de contribuição',
+    id: 'A6', trilha: 'aluno', duracao: '1 min', video: true,
+    titulo: 'Custos: impostos, CMV, formação do preço e custos fixos',
     passos: [
-      'Na tabela de gastos, cadastre cada gasto mensal e classifique como custo ou despesa, fixo ou variável.',
-      'Informe os percentuais de impostos, comissões e taxas, despesas fixas e lucro desejado: o mark-up é calculado.',
-      'Na tabela de produtos, informe o custo unitário e a quantidade por mês: o preço sugerido aparece.',
-      'Informe o preço praticado (se for diferente do sugerido) e acompanhe a margem de contribuição de cada produto.',
-      'Confira no fim da seção a margem média e o ponto de equilíbrio.',
+      'Módulo 7: escolha "Simples Nacional (automático)" e o tipo de atividade; a alíquota efetiva é calculada. Informe as comissões e taxas.',
+      'Módulo 8: informe o custo unitário de cada produto do faturamento; CMV e margem de contribuição são calculados.',
+      'No ranking do módulo 8, veja os produtos que mais contribuem e o preço sugerido pelo mark-up (informe o lucro desejado).',
+      'Módulo 10: informe a vida útil de cada bem; a depreciação é calculada.',
+      'Módulo 11: cadastre os custos fixos do mês; mão de obra e depreciação entram automaticamente.',
     ],
   },
   {
@@ -85,13 +85,14 @@ export const TUTORIAIS = [
     ],
   },
   {
-    id: 'A8', trilha: 'aluno', duracao: '2 min', video: true,
-    titulo: 'Plano financeiro: trazer os números da PPFN',
+    id: 'A8', trilha: 'aluno', duracao: '1 min', video: true,
+    titulo: 'Plano financeiro: investimentos, faturamento e análises',
     passos: [
-      'Elabore o plano financeiro completo na Plataforma do Plano Financeiro (PPFN), pelo link da seção.',
-      'Volte à plataforma do Plano de Negócio e transcreva os investimentos, o faturamento e os custos mensais.',
-      'Lucratividade, rentabilidade, prazo de retorno e ponto de equilíbrio são calculados automaticamente.',
-      'Informe VPL e TIR da PPFN, escolha o parecer de viabilidade e escreva a análise.',
+      'Módulos 1 a 4: registre os bens, o capital de giro e os gastos pré-operacionais; o investimento total é calculado.',
+      'Use os botões "Trazer…" para copiar dados de outras seções (legalização, quadro de pessoal, sócios).',
+      'Módulo 5: informe os produtos, as quantidades e os preços de venda.',
+      'DRE, indicadores, análise do negócio, cenários e fluxo de caixa são calculados, com gráficos.',
+      'No fim, escolha o parecer de viabilidade e escreva a análise da equipe.',
     ],
   },
   {

@@ -33,5 +33,13 @@ console.log('Alertas:', alertasNegocio(calc).map((a) => a.texto).join(' | '));
 const s = calcularSimples('comercio', calc.faturamento * 12);
 if (s) console.log(`Simples Nacional (${s.nome}): alíquota efetiva ${(s.aliquotaEfetiva * 100).toFixed(2)}%`);
 
+// Mesmo plano digitado nas seções da plataforma (números com vírgula, Simples automático)
+const { contextoFinanceiro } = await import('./adaptador.js');
+const { exemploAuraGlow } = await import('../data/exemploAuraGlow.js');
+const ctx = contextoFinanceiro(exemploAuraGlow);
+console.log('\nPelas seções do plano (como o aluno preenche):');
+for (const k of ['investimentoTotal', 'cmv', 'custoFixoTotal', 'resultadoOperacional', 'pontoEquilibrio']) linha(k, ctx.calc[k], resultadosEsperadosAuraGlow[k], 0.02);
+linha('alíquota Simples (%)', ctx.lanc.m7.pctImpostos, 4.84, 0.001);
+
 console.log(falhas ? `\n${falhas} diferença(s) encontrada(s).` : '\nTodos os valores conferem com o trabalho publicado.');
 process.exit(falhas ? 1 : 0);

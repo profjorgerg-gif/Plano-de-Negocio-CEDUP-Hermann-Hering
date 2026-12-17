@@ -14,8 +14,9 @@ As equipes preenchem o plano por seções. Cada seção pertence a uma disciplin
 | Aluno | entra com o código da turma e cria a empresa, ou entra na equipe do colega com o código `E-…`. Preenche as seções (com salvamento automático) e envia cada uma para revisão |
 | Documento final | monta o trabalho com capa, folha de rosto, sumário, seções numeradas, tabelas e o cabeçalho oficial do CEDUP. Imprime ou salva em PDF pelo navegador |
 
-Cálculos automáticos: ponto de pedido (Logística), capacidade e uso da capacidade (Produção), mark-up, preço sugerido, margem de contribuição e ponto de equilíbrio (Custos), além de lucratividade, rentabilidade e payback (Financeiro).
-O plano financeiro completo continua na **PPFN** (ppfn.com.br), e a seção de Administração Financeira recebe os números-resumo.
+Cálculos automáticos: ponto de pedido (Logística), capacidade e uso da capacidade (Produção) e o **plano financeiro completo**, feito dentro da própria plataforma: módulos 1 a 11 (investimentos, capital de giro, pré-operacionais, faturamento, matéria-prima, comercialização com Simples Nacional, CMV e formação do preço, mão de obra com encargos, depreciação e custos fixos), DRE, indicadores, análise do negócio com gráficos, cenários, fluxo de caixa, VPL e TIR.
+
+O motor de cálculo (`src/financeiro/calculos.js`) é uma **cópia independente** do motor da Plataforma do Plano Financeiro (PPFN): os dois sistemas não se comunicam. Conferência com o plano da Aura Glow: `npm run conferir`.
 
 **Modo demonstração**: sem as chaves do Firebase, a plataforma abre com acesso de teste e uma turma de exemplo (equipe *Aura Glow*). Os dados ficam apenas no navegador.
 

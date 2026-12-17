@@ -3,11 +3,12 @@ import { num } from '../plano/secoes.js';
 import { fmt } from '../format.js';
 import { GERADORES, gerarCnpj } from '../plano/geradores.js';
 import BuscaCnae from './BuscaCnae.jsx';
+import { Grafico } from './Graficos.jsx';
 
 const ehNumerico = (t) => t === 'numero' || t === 'moeda' || t === 'percentual';
 const sufixo = (t) => (t === 'percentual' ? '%' : t === 'moeda' ? 'R$' : '');
 
-function Entrada({ tipo, valor, onChange, opcoes, placeholder, desabilitado, linhasTexto = 4 }) {
+function Entrada({ tipo, valor, onChange, opcoes, rotulos, placeholder, desabilitado, linhasTexto = 4 }) {
   if (tipo === 'textoLongo')
     return (
       <textarea
@@ -23,7 +24,7 @@ function Entrada({ tipo, valor, onChange, opcoes, placeholder, desabilitado, lin
       <select value={valor ?? ''} disabled={desabilitado} onChange={(e) => onChange(e.target.value)}>
         <option value="">— selecione —</option>
         {opcoes.map((o) => (
-          <option key={o}>{o}</option>
+          <option key={o} value={o}>{rotulos?.[o] || o}</option>
         ))}
       </select>
     );
@@ -171,19 +172,19 @@ function Checks({ valor, onChange, opcoes, desabilitado }) {
   );
 }
 
-export const valorColuna = (col, linha, dados) =>
-  col.tipo === 'calc' ? col.calc(linha, dados) : linha[col.id];
+export const valorColuna = (col, linha, dados, ctx) =>
+  col.tipo === 'calc' ? col.calc(linha, dados, ctx) : linha[col.id];
 
-export const totalColuna = (col, linhas, dados) =>
-  linhas.reduce((s, l) => s + (col.tipo === 'calc' ? col.calc(l, dados) : num(l[col.id])), 0);
+export const totalColuna = (col, linhas, dados, ctx) =>
+  linhas.reduce((s, l) => s + (col.tipo === 'calc' ? col.calc(l, dados, ctx) || 0 : num(l[col.id])), 0);
 
 const formatoColuna = (col) =>
   col.formato || (col.tipo === 'moeda' ? 'moeda' : col.tipo === 'percentual' ? 'pct' : 'num');
 
-function Tabela({ campo, valor, onChange, dados, desabilitado }) {
+function Tabela({ campo, valor, onChange, dados, desabilitado, ctx }) {
   const linhas = Array.isArray(valor) ? valor : [];
   const set = (i, col, v) => onChange(linhas.map((l, j) => (j === i ? { ...l, [col]: v } : l)));
-  const novaLinha = () => onChange([...linhas, {}]);
+  const novaLinha = () => onChange([...linhas, { id: Math.random().toString(36).slice(2, 10) }]);
   return (
     <div className="tabela-wrap">
       <table className="tabela">
@@ -210,12 +211,13 @@ function Tabela({ campo, valor, onChange, dados, desabilitado }) {
               {campo.colunas.map((c) => (
                 <td key={c.id} className={c.tipo === 'calc' ? 'calc' : ''}>
                   {c.tipo === 'calc' ? (
-                    fmt(c.calc(l, dados), formatoColuna(c))
+                    fmt(c.calc(l, dados, ctx), formatoColuna(c))
                   ) : (
                     <Entrada
                       tipo={c.tipo}
                       valor={l[c.id]}
                       opcoes={c.opcoes}
+                      rotulos={c.rotulos}
                       desabilitado={desabilitado}
                       linhasTexto={2}
                       onChange={(v) => set(i, c.id, v)}
@@ -238,7 +240,7 @@ function Tabela({ campo, valor, onChange, dados, desabilitado }) {
             <tr>
               {campo.colunas.map((c, k) => (
                 <td key={c.id} className={c.tipo === 'calc' ? 'calc' : ''}>
-                  {campo.totais.includes(c.id) ? fmt(totalColuna(c, linhas, dados), formatoColuna(c)) : k === 0 ? 'Total' : ''}
+                  {campo.totais.includes(c.id) ? fmt(totalColuna(c, linhas, dados, ctx), formatoColuna(c)) : k === 0 ? 'Total' : ''}
                 </td>
               ))}
               {!desabilitado && <td />}
@@ -255,12 +257,30 @@ function Tabela({ campo, valor, onChange, dados, desabilitado }) {
   );
 }
 
-export function Campo({ campo, dados, onChange, desabilitado }) {
+export function Campo({ campo, dados, onChange, desabilitado, ctx }) {
   const valor = dados[campo.id];
   const set = (v) => onChange({ ...dados, [campo.id]: v });
   let corpo;
   if (campo.tipo === 'calc') {
-    corpo = <div className="calc-valor">{fmt(campo.calc(dados), campo.formato)}</div>;
+    corpo = <div className="calc-valor">{fmt(campo.calc(dados, ctx), campo.formato)}</div>;
+  } else if (campo.tipo === 'info') {
+    corpo = <div className="calc-valor">{ctx ? campo.texto(dados, ctx) : '—'}</div>;
+  } else if (campo.tipo === 'acao') {
+    corpo = (
+      <div>
+        <button className="sec pequeno" disabled={desabilitado || !ctx} onClick={() => onChange(campo.executar(dados, ctx))}>↧ {campo.label}</button>
+      </div>
+    );
+  } else if (campo.tipo === 'alertas') {
+    corpo = <Alertas lista={ctx?.alertas || []} />;
+  } else if (campo.tipo === 'grafico') {
+    corpo = ctx ? <Grafico {...campo.grafico(dados, ctx)} /> : null;
+  } else if (campo.tipo === 'tabelaCalc') {
+    corpo = <TabelaCalc colunas={campo.colunas} linhas={ctx ? campo.linhas(dados, ctx) : []} />;
+  } else if (campo.tipo === 'custosPorProduto') {
+    corpo = <PorItem itens={ctx?.lanc.m5.itens || []} valor={valor} onChange={set} desabilitado={desabilitado} rotuloItem="Produto (módulo 5)" rotuloValor="Custo unitário (R$)" extra={(p) => [['Preço de venda', fmt(p.precoUnit, 'moeda')], ['Qtde./mês', fmt(p.qtd, 'num0')]]} vazio="Cadastre primeiro os produtos no módulo 5 — Faturamento mensal." />;
+  } else if (campo.tipo === 'vidaUtilPorBem') {
+    corpo = <PorItem itens={ctx?.calc.depreciacaoLinhas || []} valor={valor} onChange={set} desabilitado={desabilitado} rotuloItem="Bem (módulo 1)" rotuloValor="Vida útil (anos)" numero placeholder="5" extra={(b) => [['Valor', fmt(b.valor, 'moeda')], ['Deprec. mensal', fmt(b.mensal, 'moeda')]]} vazio="Cadastre primeiro os bens no módulo 1 — Investimentos fixos." />;
   } else if (campo.tipo === 'lista') {
     corpo = <Lista valor={valor} onChange={set} desabilitado={desabilitado} rotuloItem={campo.rotuloItem} />;
   } else if (campo.tipo === 'cnae') {
@@ -270,13 +290,14 @@ export function Campo({ campo, dados, onChange, desabilitado }) {
   } else if (campo.tipo === 'checks') {
     corpo = <Checks valor={valor} onChange={set} opcoes={campo.opcoes} desabilitado={desabilitado} />;
   } else if (campo.tipo === 'tabela') {
-    corpo = <Tabela campo={campo} valor={valor} onChange={set} dados={dados} desabilitado={desabilitado} />;
+    corpo = <Tabela campo={campo} valor={valor} onChange={set} dados={dados} desabilitado={desabilitado} ctx={ctx} />;
   } else {
     corpo = (
       <Entrada
         tipo={campo.tipo}
         valor={valor}
         opcoes={campo.opcoes}
+        rotulos={campo.rotulos}
         placeholder={campo.placeholder}
         desabilitado={desabilitado}
         linhasTexto={5}
@@ -285,14 +306,79 @@ export function Campo({ campo, dados, onChange, desabilitado }) {
     );
   }
   const largura = campo.tipo === 'tabela' ? 'inteira' : campo.largura || 'inteira';
+  const auto = ['calc', 'info', 'tabelaCalc', 'grafico', 'alertas'].includes(campo.tipo);
   return (
     <div className={`campo w-${largura} tipo-${campo.tipo}`}>
-      <label className="rotulo">
-        {campo.label}
-        {campo.tipo === 'calc' && <span className="tag-calc">automático</span>}
-      </label>
+      {campo.tipo !== 'acao' && (
+        <label className="rotulo">
+          {campo.label}
+          {auto && <span className="tag-calc">automático</span>}
+        </label>
+      )}
       {corpo}
       {campo.ajuda && <small className="ajuda">{campo.ajuda}</small>}
+    </div>
+  );
+}
+
+// ---------- componentes do plano financeiro ----------
+export function Alertas({ lista }) {
+  return (
+    <div className="alertas">
+      {lista.map((a, i) => (
+        <div key={i} className={'alerta ' + a.tone}>⚠ {a.texto}</div>
+      ))}
+    </div>
+  );
+}
+
+export function TabelaCalc({ colunas, linhas }) {
+  return (
+    <div className="tabela-wrap">
+      <table className="tabela">
+        <thead>
+          <tr>{colunas.map((c) => <th key={c.id} className={c.formato !== 'texto' ? 'calc' : ''}>{c.label}</th>)}</tr>
+        </thead>
+        <tbody>
+          {linhas.map((l, i) => (
+            <tr key={i}>
+              {colunas.map((c) => (
+                <td key={c.id} className={c.formato !== 'texto' ? 'calc' : ''}>
+                  {c.formato === 'texto' ? l[c.id] : l[c.id] === null || l[c.id] === undefined ? '—' : fmt(l[c.id], c.formato)}
+                </td>
+              ))}
+            </tr>
+          ))}
+          {!linhas.length && <tr><td colSpan={colunas.length} className="vazio">Ainda sem dados: preencha os módulos anteriores.</td></tr>}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+// Um valor digitado para cada item de outro módulo (ex.: custo de cada produto, vida útil de cada bem)
+function PorItem({ itens, valor, onChange, desabilitado, rotuloItem, rotuloValor, extra, vazio, numero, placeholder }) {
+  const v = valor && typeof valor === 'object' ? valor : {};
+  if (!itens.length) return <p className="aviso">{vazio}</p>;
+  const ext = extra(itens[0]).map(([r]) => r);
+  return (
+    <div className="tabela-wrap">
+      <table className="tabela">
+        <thead>
+          <tr><th>{rotuloItem}</th>{ext.map((r) => <th key={r} className="calc">{r}</th>)}<th style={{ minWidth: 140 }}>{rotuloValor}</th></tr>
+        </thead>
+        <tbody>
+          {itens.map((it) => (
+            <tr key={it.id}>
+              <td>{it.nome || '(sem nome)'}</td>
+              {extra(it).map(([r, x]) => <td key={r} className="calc">{x}</td>)}
+              <td>
+                <Entrada tipo={numero ? 'numero' : 'moeda'} valor={v[it.id]} placeholder={placeholder} desabilitado={desabilitado} onChange={(x) => onChange({ ...v, [it.id]: x })} />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }

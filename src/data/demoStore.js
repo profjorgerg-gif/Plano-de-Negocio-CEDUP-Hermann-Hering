@@ -2,7 +2,7 @@
 import { gerarCodigo } from '../format.js';
 import { exemploAuraGlow } from './exemploAuraGlow.js';
 
-const KEY = 'pn-cedup-demo-v4';
+const KEY = 'pn-cedup-demo-v5';
 const agora = () => new Date().toISOString();
 const id = () => Math.random().toString(36).slice(2, 10);
 
@@ -36,7 +36,7 @@ function semente() {
   const plano = {
     equipeId: equipe.id,
     dados: exemploAuraGlow,
-    status: { capa: 'aprovado', identificacao: 'enviado', marketing: 'revisar', custos: 'enviado' },
+    status: { capa: 'aprovado', identificacao: 'enviado', marketing: 'revisar', fin_m8: 'enviado' },
     comentarios: {
       marketing: [
         {

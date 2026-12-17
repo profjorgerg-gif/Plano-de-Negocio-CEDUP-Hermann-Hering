@@ -2,22 +2,28 @@ import { useEffect, useState } from 'react';
 import * as store from '../data/store.js';
 import { ESCOLA, CURSOS, DISCIPLINAS } from '../config.js';
 import { secoesDoCurso } from '../plano/progresso.js';
-import { valorColuna, totalColuna } from '../components/Campos.jsx';
+import { valorColuna, totalColuna, TabelaCalc, Alertas } from '../components/Campos.jsx';
+import { Grafico } from '../components/Graficos.jsx';
+import { contextoFinanceiro } from '../financeiro/adaptador.js';
+import { NAO_EDITAVEIS } from '../plano/secoes.js';
 import { fmt } from '../format.js';
 import { num } from '../plano/secoes.js';
 import cedupLogo from '../assets/cedup.png';
 import brasao from '../assets/brasao-sc.png';
 import { Ajuda } from '../tutoriais/Tutoriais.jsx';
 
-const CURTOS = ['texto', 'data', 'selecao', 'numero', 'moeda', 'percentual', 'calc', 'cnae'];
+const CURTOS = ['texto', 'data', 'selecao', 'numero', 'moeda', 'percentual', 'calc', 'info', 'cnae'];
+const SEMPRE = ['calc', 'info'];
 const vazio = (v) =>
   v === undefined || v === null || (typeof v === 'object' && !Array.isArray(v) && !Object.keys(v).length) || (typeof v === 'string' && !v.trim()) ||
   (Array.isArray(v) && !v.some((x) => (typeof x === 'string' ? x.trim() : Object.values(x || {}).some((y) => String(y ?? '').trim()))));
 
 const formatoColuna = (c) => c.formato || (c.tipo === 'moeda' ? 'moeda' : c.tipo === 'percentual' ? 'pct' : 'num');
-const valorCurto = (c, dados) => {
-  const v = c.tipo === 'calc' ? c.calc(dados) : dados[c.id];
+const valorCurto = (c, dados, ctx) => {
+  if (c.tipo === 'info') return c.texto(dados, ctx);
+  const v = c.tipo === 'calc' ? c.calc(dados, ctx) : dados[c.id];
   if (c.tipo === 'calc') return fmt(v, c.formato);
+  if (c.tipo === 'selecao' && c.rotulos) return c.rotulos[v] || v;
   if (c.tipo === 'cnae') return (Array.isArray(v) ? v : [v]).filter((x) => x && x.c).map((x) => `${x.c} — ${x.d}`).join('; ');
   if (c.tipo === 'moeda') return fmt(num(v), 'moeda');
   if (c.tipo === 'percentual') return v + '%';
@@ -58,13 +64,13 @@ function Swot({ d }) {
   );
 }
 
-function CorpoSecao({ secao, dados, numero, pendencias }) {
+function CorpoSecao({ secao, dados, numero, pendencias, ctx }) {
   const blocos = [];
   let curtos = [];
   let sub = 0;
   const fecharCurtos = () => {
     if (!curtos.length) return;
-    const linhas = curtos.filter((c) => c.tipo === 'calc' || !vazio(dados[c.id]) || pendencias);
+    const linhas = curtos.filter((c) => SEMPRE.includes(c.tipo) || !vazio(dados[c.id]) || pendencias);
     if (linhas.length)
       blocos.push(
         <table key={'c' + blocos.length} className="doc-dados">
@@ -72,7 +78,7 @@ function CorpoSecao({ secao, dados, numero, pendencias }) {
             {linhas.map((c) => (
               <tr key={c.id}>
                 <th>{c.label}</th>
-                <td>{vazio(dados[c.id]) && c.tipo !== 'calc' ? <span className="pend">[a preencher]</span> : valorCurto(c, dados)}</td>
+                <td>{vazio(dados[c.id]) && !SEMPRE.includes(c.tipo) ? <span className="pend">[a preencher]</span> : valorCurto(c, dados, ctx)}</td>
               </tr>
             ))}
           </tbody>
@@ -85,8 +91,36 @@ function CorpoSecao({ secao, dados, numero, pendencias }) {
   if (secao.id === 'swot') blocos.push(<Swot key="swot" d={dados} />);
 
   campos.forEach((c) => {
+    if (c.tipo === 'acao') return;
     if (CURTOS.includes(c.tipo)) return curtos.push(c);
     fecharCurtos();
+    if (['grafico', 'tabelaCalc', 'alertas', 'custosPorProduto', 'vidaUtilPorBem'].includes(c.tipo)) {
+      if (!ctx) return;
+      sub += 1;
+      let corpoA;
+      if (c.tipo === 'grafico') corpoA = <div className="doc-graf"><p className="legenda">Gráfico — {c.label}</p><Grafico {...c.grafico(dados, ctx)} /><p className="fonte">Fonte: elaborado pela equipe.</p></div>;
+      else if (c.tipo === 'alertas') corpoA = <Alertas lista={ctx.alertas} />;
+      else if (c.tipo === 'tabelaCalc') corpoA = <><p className="legenda">Tabela — {c.label}</p><TabelaCalc colunas={c.colunas} linhas={c.linhas(dados, ctx)} /><p className="fonte">Fonte: elaborado pela equipe.</p></>;
+      else {
+        const prod = c.tipo === 'custosPorProduto';
+        const itens = prod ? ctx.lanc.m5.itens : ctx.calc.depreciacaoLinhas;
+        const v = dados[c.id] || {};
+        corpoA = (
+          <>
+            <p className="legenda">Tabela — {c.label}</p>
+            <TabelaCalc
+              colunas={prod
+                ? [{ id: 'nome', label: 'Produto', formato: 'texto' }, { id: 'qtd', label: 'Qtde./mês', formato: 'num0' }, { id: 'precoUnit', label: 'Preço', formato: 'moeda' }, { id: 'v', label: 'Custo unitário', formato: 'moeda' }]
+                : [{ id: 'nome', label: 'Bem', formato: 'texto' }, { id: 'valor', label: 'Valor', formato: 'moeda' }, { id: 'vidaUtil', label: 'Vida útil (anos)', formato: 'num0' }, { id: 'anual', label: 'Deprec. anual', formato: 'moeda' }, { id: 'mensal', label: 'Deprec. mensal', formato: 'moeda' }]}
+              linhas={itens.map((it) => ({ ...it, v: num(v[it.id]) }))}
+            />
+            <p className="fonte">Fonte: elaborado pela equipe.</p>
+          </>
+        );
+      }
+      blocos.push(<div key={c.id} className="doc-bloco">{secao.campos.length > 1 && numero ? <h3>{numero}.{sub} {c.label}</h3> : null}{corpoA}</div>);
+      return;
+    }
     const v = dados[c.id];
     if (vazio(v) && !pendencias) return;
     sub += 1;
@@ -107,7 +141,7 @@ function CorpoSecao({ secao, dados, numero, pendencias }) {
             {linhas.map((l, i) => (
               <tr key={i}>
                 {c.colunas.map((col) => {
-                  const val = valorColuna(col, l, dados);
+                  const val = valorColuna(col, l, dados, ctx);
                   const ehNum = ['moeda', 'numero', 'percentual', 'calc'].includes(col.tipo);
                   return (
                     <td key={col.id} className={ehNum ? 'n' : ''}>
@@ -123,7 +157,7 @@ function CorpoSecao({ secao, dados, numero, pendencias }) {
               <tr>
                 {c.colunas.map((col, k) => (
                   <td key={col.id} className="n">
-                    {c.totais.includes(col.id) ? fmt(totalColuna(col, linhas, dados), formatoColuna(col)) : k === 0 ? 'Total' : ''}
+                    {c.totais.includes(col.id) ? fmt(totalColuna(col, linhas, dados, ctx), formatoColuna(col)) : k === 0 ? 'Total' : ''}
                   </td>
                 ))}
               </tr>
@@ -209,7 +243,34 @@ export default function DocumentoFinal({ equipeId, voltar }) {
     ? capa.integrantes.filter((x) => x.trim())
     : equipe.membros.map((m) => m.nome);
   const secoes = secoesDoCurso(turma.curso).filter((s) => s.id !== 'capa');
-  const numeradas = secoes.filter((s) => s.id !== 'referencias');
+  const ctx = (() => {
+    try {
+      return contextoFinanceiro(D);
+    } catch (e) {
+      return null;
+    }
+  })();
+  // Numeração: as seções financeiras formam um capítulo "PLANO FINANCEIRO" com subseções.
+  const tit = (s) => s.titulo.replace(/^\d+\.\s*/, '');
+  const itensDoc = [];
+  let cap = 0, capFin = null, kFin = 0;
+  secoes.forEach((s) => {
+    if (s.id === 'referencias') return itensDoc.push({ s, num: null });
+    if (s.id.startsWith('fin_')) {
+      if (capFin === null) capFin = ++cap;
+      kFin += 1;
+      return itensDoc.push({ s, num: `${capFin}.${kFin}`, fin: true, inicioCap: kFin === 1 });
+    }
+    itensDoc.push({ s, num: String(++cap) });
+  });
+  // agrupa as seções financeiras consecutivas numa mesma folha
+  const grupos = [];
+  itensDoc.forEach((it) => {
+    const g = grupos[grupos.length - 1];
+    if (it.fin && g && g.fin) g.itens.push(it);
+    else grupos.push({ fin: !!it.fin, itens: [it] });
+  });
+  const vaziaSecao = (s) => s.campos.filter((c) => !NAO_EDITAVEIS.includes(c.tipo)).every((c) => vazio((D[s.id] || {})[c.id]));
 
   return (
     <div className="documento-wrap">
@@ -279,34 +340,40 @@ export default function DocumentoFinal({ equipeId, voltar }) {
 
         <section className="pagina">
           <h2 className="centro">SUMÁRIO</h2>
-          <ol className="sumario">
-            {numeradas.map((s) => (
-              <li key={s.id}>{s.titulo.toUpperCase()}</li>
+          <div className="sumario">
+            {itensDoc.filter((it) => it.num).map((it) => (
+              <div key={it.s.id} className={it.fin ? 'sum-sub' : 'sum-item'}>
+                {it.inicioCap && <div className="sum-item">{it.num.split('.')[0]} PLANO FINANCEIRO</div>}
+                {it.num} {it.fin ? tit(it.s) : tit(it.s).toUpperCase()}
+              </div>
             ))}
-          </ol>
+          </div>
           <p className="sumario-ref">REFERÊNCIAS</p>
         </section>
 
-        {secoes.map((s) => {
-          const n = numeradas.indexOf(s) + 1;
-          return (
-            <section key={s.id} className="doc-secao">
-              <h2>{s.id === 'referencias' ? 'REFERÊNCIAS' : `${n}. ${s.titulo.toUpperCase()}`}</h2>
-              {s.id === 'referencias' ? (
-                (D.referencias?.lista || []).filter((x) => x.trim()).sort((a, b) => a.localeCompare(b)).map((r, i) => (
-                  <p key={i} className="ref">{r}</p>
-                ))
-              ) : (
-                <>
-                  {!pendencias && s.campos.filter((c) => c.tipo !== 'calc').every((c) => vazio((D[s.id] || {})[c.id])) && (
-                    <p className="secao-vazia">[seção ainda não preenchida]</p>
-                  )}
-                  <CorpoSecao secao={s} dados={D[s.id] || {}} numero={n} pendencias={pendencias} />
-                </>
-              )}
-            </section>
-          );
-        })}
+        {grupos.map((g, gi) => (
+          <section key={gi} className="doc-secao">
+            {g.itens.map(({ s, num, fin, inicioCap }) => (
+              <div key={s.id} className={fin ? 'doc-subsecao' : ''}>
+                {inicioCap && <h2>{num.split('.')[0]} PLANO FINANCEIRO</h2>}
+                {s.id === 'referencias' ? (
+                  <>
+                    <h2>REFERÊNCIAS</h2>
+                    {(D.referencias?.lista || []).filter((x) => x.trim()).sort((a, b) => a.localeCompare(b)).map((r, i) => (
+                      <p key={i} className="ref">{r}</p>
+                    ))}
+                  </>
+                ) : (
+                  <>
+                    {fin ? <h3 className="h-sub">{num} {tit(s)}</h3> : <h2>{num} {tit(s).toUpperCase()}</h2>}
+                    {!pendencias && vaziaSecao(s) && !fin && <p className="secao-vazia">[seção ainda não preenchida]</p>}
+                    <CorpoSecao secao={s} dados={D[s.id] || {}} numero={num} pendencias={pendencias} ctx={ctx} />
+                  </>
+                )}
+              </div>
+            ))}
+          </section>
+        ))}
       </div>
     </div>
   );

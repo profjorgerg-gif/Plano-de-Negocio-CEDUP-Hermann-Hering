@@ -7,6 +7,7 @@ import { Campo } from '../components/Campos.jsx';
 import { dataHora } from '../format.js';
 import { Barra, useDisciplinaProfessor } from './PainelProfessor.jsx';
 import { Ajuda } from '../tutoriais/Tutoriais.jsx';
+import { contextoFinanceiro } from '../financeiro/adaptador.js';
 
 export default function EditorPlano({ usuario, equipeId, voltar, abrirDocumento }) {
   const professor = usuario.papel === 'professor';
@@ -35,6 +36,14 @@ export default function EditorPlano({ usuario, equipeId, voltar, abrirDocumento 
   }, [equipeId]);
 
   const secoes = useMemo(() => (turma ? secoesDoCurso(turma.curso) : []), [turma]);
+  const ctx = useMemo(() => {
+    try {
+      return contextoFinanceiro(plano?.dados || {});
+    } catch (e) {
+      console.error(e);
+      return null;
+    }
+  }, [plano?.dados]);
   const visiveis = soMinha && disc !== 'TODAS' ? secoes.filter((s) => s.disciplina === disc) : secoes;
 
   useEffect(() => {
@@ -149,18 +158,10 @@ export default function EditorPlano({ usuario, equipeId, voltar, abrirDocumento 
           <span className="tag-disc" style={{ background: d.cor }}>{d.nome}</span>
           <h2>
             {secao.titulo}{' '}
-            <Ajuda id={({ identificacao: 'A5', custos: 'A6', logistica: 'A7', producao: 'A7', financeiro: 'A8' })[secao.id] || (professor ? 'P5' : 'A4')} />
+            <Ajuda id={({ identificacao: 'A5', logistica: 'A7', producao: 'A7' })[secao.id] || (/^fin_m(6|7|8|10|11)$/.test(secao.id) ? 'A6' : secao.id.startsWith('fin_') ? 'A8' : professor ? 'P5' : 'A4')} />
           </h2>
           <p className="orientacao">{secao.orientacao}</p>
-          {secao.ppfn && (
-            <p className="ppfn">
-              Elabore os cálculos completos na{' '}
-              <a href={PPFN_URL} target="_blank" rel="noreferrer">
-                Plataforma do Plano Financeiro (PPFN)
-              </a>{' '}
-              e transcreva aqui os principais resultados.
-            </p>
-          )}
+          {secao.formula && <p className="formula">{secao.formula}</p>}
         </div>
 
         {professor && (
@@ -175,7 +176,7 @@ export default function EditorPlano({ usuario, equipeId, voltar, abrirDocumento 
 
         <div className="campos">
           {secao.campos.map((c) => (
-            <Campo key={c.id} campo={c} dados={dados} onChange={alterar} desabilitado={somenteLeitura} />
+            <Campo key={c.id} campo={c} dados={dados} onChange={alterar} desabilitado={somenteLeitura} ctx={ctx} />
           ))}
         </div>
 

@@ -11,6 +11,8 @@
 // Campos/colunas "calc" são calculados automaticamente (somente leitura).
 // =====================================================================
 
+import { SECOES_FINANCEIRAS } from './secoesFinanceiras.js';
+
 export const num = (v) => {
   if (v === null || v === undefined || v === '') return 0;
   if (typeof v === 'number') return isFinite(v) ? v : 0;
@@ -19,25 +21,6 @@ export const num = (v) => {
 };
 const linhas = (d, id) => (Array.isArray(d?.[id]) ? d[id] : []);
 const soma = (arr, f) => arr.reduce((s, x) => s + f(x), 0);
-
-// ---------- Contabilidade de Custos: mark-up ----------
-// Mark-up divisor = 1 − (impostos + comissões/taxas + despesas fixas + lucro)/100
-export const markupDivisor = (d) =>
-  1 - (num(d.pctImpostos) + num(d.pctComissoes) + num(d.pctDespFixas) + num(d.pctLucro)) / 100;
-const pctVariaveis = (d) => (num(d.pctImpostos) + num(d.pctComissoes)) / 100;
-const precoSugerido = (l, d) => {
-  const div = markupDivisor(d);
-  return div > 0 ? num(l.custo) / div : 0;
-};
-const precoPraticado = (l, d) => (num(l.preco) > 0 ? num(l.preco) : precoSugerido(l, d));
-const mcUnit = (l, d) => precoPraticado(l, d) * (1 - pctVariaveis(d)) - num(l.custo);
-const faturamentoCustos = (d) => soma(linhas(d, 'produtos'), (l) => precoPraticado(l, d) * num(l.qtd));
-const mcTotal = (d) => soma(linhas(d, 'produtos'), (l) => mcUnit(l, d) * num(l.qtd));
-const custosFixos = (d) =>
-  soma(linhas(d, 'gastos').filter((g) => g.comportamento === 'Fixo'), (g) => num(g.valor));
-
-// ---------- Administração Financeira: indicadores ----------
-const lucroMensal = (d) => num(d.faturamento) - num(d.custosVariaveis) - num(d.custosFixos);
 
 export const SECOES = [
   // =================================================================
@@ -501,174 +484,8 @@ export const SECOES = [
     ],
   },
 
-  // ======================= CONTABILIDADE DE CUSTOS =================
-  {
-    id: 'custos',
-    titulo: 'Custos e formação do preço de venda',
-    disciplina: 'CUST',
-    orientacao:
-      'Classifique os gastos, defina os percentuais do mark-up e calcule o preço de cada produto. Se o preço praticado ficar em branco, a margem usa o preço sugerido.',
-    campos: [
-      {
-        id: 'gastos',
-        label: 'Classificação dos gastos mensais',
-        tipo: 'tabela',
-        totais: ['valor'],
-        colunas: [
-          { id: 'gasto', label: 'Gasto', tipo: 'texto', largura: 180 },
-          { id: 'tipo', label: 'Custo ou despesa', tipo: 'selecao', largura: 130, opcoes: ['Custo', 'Despesa'] },
-          { id: 'comportamento', label: 'Fixo ou variável', tipo: 'selecao', largura: 120, opcoes: ['Fixo', 'Variável'] },
-          { id: 'valor', label: 'Valor mensal (R$)', tipo: 'moeda', largura: 130 },
-        ],
-      },
-      { id: 'pctImpostos', label: 'Impostos sobre vendas (%)', tipo: 'percentual', largura: 'quarto' },
-      { id: 'pctComissoes', label: 'Comissões e taxas de cartão (%)', tipo: 'percentual', largura: 'quarto' },
-      { id: 'pctDespFixas', label: 'Despesas fixas sobre o faturamento (%)', tipo: 'percentual', largura: 'quarto' },
-      { id: 'pctLucro', label: 'Lucro desejado (%)', tipo: 'percentual', largura: 'quarto' },
-      {
-        id: 'markupDiv',
-        label: 'Mark-up divisor',
-        tipo: 'calc',
-        largura: 'meia',
-        formato: 'num4',
-        calc: (d) => markupDivisor(d),
-      },
-      {
-        id: 'markupMult',
-        label: 'Mark-up multiplicador',
-        tipo: 'calc',
-        largura: 'meia',
-        formato: 'num4',
-        calc: (d) => (markupDivisor(d) > 0 ? 1 / markupDivisor(d) : 0),
-      },
-      {
-        id: 'produtos',
-        label: 'Formação de preço e margem de contribuição por produto',
-        tipo: 'tabela',
-        totais: ['qtd', 'fat', 'mcTot'],
-        colunas: [
-          { id: 'produto', label: 'Produto / serviço', tipo: 'texto', largura: 170 },
-          { id: 'custo', label: 'Custo unit. (R$)', tipo: 'moeda', largura: 120 },
-          { id: 'qtd', label: 'Qtde./mês', tipo: 'numero', largura: 80 },
-          { id: 'sugerido', label: 'Preço sugerido', tipo: 'calc', formato: 'moeda', calc: (l, d) => precoSugerido(l, d) },
-          { id: 'preco', label: 'Preço praticado (R$)', tipo: 'moeda', largura: 125 },
-          { id: 'fat', label: 'Faturamento', tipo: 'calc', formato: 'moeda', calc: (l, d) => precoPraticado(l, d) * num(l.qtd) },
-          { id: 'mcUnit', label: 'MC unit.', tipo: 'calc', formato: 'moeda', calc: (l, d) => mcUnit(l, d) },
-          {
-            id: 'mcPct',
-            label: 'MC %',
-            tipo: 'calc',
-            formato: 'pct',
-            calc: (l, d) => (precoPraticado(l, d) > 0 ? (mcUnit(l, d) / precoPraticado(l, d)) * 100 : 0),
-          },
-          { id: 'mcTot', label: 'MC total', tipo: 'calc', formato: 'moeda', calc: (l, d) => mcUnit(l, d) * num(l.qtd) },
-        ],
-      },
-      { id: 'cfCalc', label: 'Custos fixos mensais (da tabela de gastos)', tipo: 'calc', largura: 'terco', formato: 'moeda', calc: (d) => custosFixos(d) },
-      {
-        id: 'mcMedia',
-        label: 'Margem de contribuição média',
-        tipo: 'calc',
-        largura: 'terco',
-        formato: 'pct',
-        calc: (d) => (faturamentoCustos(d) > 0 ? (mcTotal(d) / faturamentoCustos(d)) * 100 : 0),
-      },
-      {
-        id: 'peContabil',
-        label: 'Ponto de equilíbrio contábil (R$/mês)',
-        tipo: 'calc',
-        largura: 'terco',
-        formato: 'moeda',
-        calc: (d) => {
-          const mc = faturamentoCustos(d) > 0 ? mcTotal(d) / faturamentoCustos(d) : 0;
-          return mc > 0 ? custosFixos(d) / mc : 0;
-        },
-      },
-      { id: 'analise', label: 'Análise dos custos e preços (compare com a concorrência)', tipo: 'textoLongo' },
-    ],
-  },
-
-  // ======================= ADMINISTRAÇÃO FINANCEIRA ================
-  {
-    id: 'financeiro',
-    titulo: 'Plano financeiro',
-    disciplina: 'FIN',
-    orientacao:
-      'O plano financeiro completo é elaborado na Plataforma do Plano Financeiro (PPFN). Aqui a equipe registra os números-resumo e a análise de viabilidade.',
-    ppfn: true,
-    campos: [
-      { id: 'ppfnEmpresa', label: 'Empresa cadastrada na PPFN (nome ou código)', tipo: 'texto' },
-      { id: 'investFixo', label: 'Investimentos fixos (R$)', tipo: 'moeda', largura: 'terco' },
-      { id: 'capitalGiro', label: 'Capital de giro (R$)', tipo: 'moeda', largura: 'terco' },
-      { id: 'preOperacional', label: 'Investimentos pré-operacionais (R$)', tipo: 'moeda', largura: 'terco' },
-      {
-        id: 'investTotal',
-        label: 'Investimento total',
-        tipo: 'calc',
-        largura: 'terco',
-        formato: 'moeda',
-        calc: (d) => num(d.investFixo) + num(d.capitalGiro) + num(d.preOperacional),
-      },
-      { id: 'pctProprio', label: 'Recursos próprios (%)', tipo: 'percentual', largura: 'terco' },
-      { id: 'fontesTerceiros', label: 'Fontes de terceiros', tipo: 'texto', largura: 'terco' },
-      { id: 'faturamento', label: 'Faturamento mensal (R$)', tipo: 'moeda', largura: 'terco' },
-      { id: 'custosVariaveis', label: 'Custos variáveis mensais (R$)', tipo: 'moeda', largura: 'terco' },
-      { id: 'custosFixos', label: 'Custos fixos mensais (R$)', tipo: 'moeda', largura: 'terco' },
-      { id: 'lucro', label: 'Resultado operacional mensal', tipo: 'calc', largura: 'terco', formato: 'moeda', calc: lucroMensal },
-      {
-        id: 'pe',
-        label: 'Ponto de equilíbrio (R$/ano)',
-        tipo: 'calc',
-        largura: 'terco',
-        formato: 'moeda',
-        calc: (d) => {
-          const mc = num(d.faturamento) > 0 ? 1 - num(d.custosVariaveis) / num(d.faturamento) : 0;
-          return mc > 0 ? (num(d.custosFixos) / mc) * 12 : 0;
-        },
-      },
-      {
-        id: 'lucratividade',
-        label: 'Lucratividade',
-        tipo: 'calc',
-        largura: 'terco',
-        formato: 'pct',
-        calc: (d) => (num(d.faturamento) > 0 ? (lucroMensal(d) / num(d.faturamento)) * 100 : 0),
-      },
-      {
-        id: 'rentabilidade',
-        label: 'Rentabilidade (ao ano)',
-        tipo: 'calc',
-        largura: 'terco',
-        formato: 'pct',
-        calc: (d) => {
-          const inv = num(d.investFixo) + num(d.capitalGiro) + num(d.preOperacional);
-          return inv > 0 ? ((lucroMensal(d) * 12) / inv) * 100 : 0;
-        },
-      },
-      {
-        id: 'payback',
-        label: 'Prazo de retorno (anos)',
-        tipo: 'calc',
-        largura: 'terco',
-        formato: 'num1',
-        calc: (d) => {
-          const inv = num(d.investFixo) + num(d.capitalGiro) + num(d.preOperacional);
-          return lucroMensal(d) > 0 ? inv / (lucroMensal(d) * 12) : 0;
-        },
-      },
-      { id: 'vpl', label: 'VPL (da PPFN, R$)', tipo: 'moeda', largura: 'terco' },
-      { id: 'tir', label: 'TIR (da PPFN, % a.a.)', tipo: 'percentual', largura: 'terco' },
-      {
-        id: 'parecer',
-        label: 'Parecer de viabilidade',
-        tipo: 'selecao',
-        largura: 'terco',
-        opcoes: ['VIÁVEL', 'VIÁVEL COM RESSALVAS', 'INVIÁVEL'],
-      },
-      { id: 'analise', label: 'Análise de viabilidade e recomendações', tipo: 'textoLongo' },
-      { id: 'cenarios', label: 'Análise de cenários (otimista, pessimista)', tipo: 'textoLongo' },
-    ],
-  },
+  // ======================= PLANO FINANCEIRO (módulos 1 a 11 e análises)
+  ...SECOES_FINANCEIRAS,
 
   // ======================= FECHAMENTO ==============================
   {
@@ -688,13 +505,14 @@ export const SECOES = [
 ];
 
 // Progresso: proporção de campos editáveis preenchidos na seção.
+export const NAO_EDITAVEIS = ['calc', 'tabelaCalc', 'grafico', 'alertas', 'acao', 'info'];
 export function progressoSecao(secao, dados = {}) {
-  const editaveis = secao.campos.filter((c) => c.tipo !== 'calc' && !c.opcional);
+  const editaveis = secao.campos.filter((c) => !NAO_EDITAVEIS.includes(c.tipo) && !c.opcional);
   if (!editaveis.length) return 0;
   const preenchidos = editaveis.filter((c) => {
     const v = dados[c.id];
     if (Array.isArray(v)) return v.some((x) => (typeof x === 'string' ? x.trim() : Object.values(x || {}).some((y) => String(y ?? '').trim())));
-    if (v && typeof v === 'object') return Object.keys(v).length > 0;
+    if (v && typeof v === 'object') return Object.values(v).some((x) => String(x ?? '').trim() !== '');
     return v !== undefined && v !== null && String(v).trim() !== '';
   }).length;
   return preenchidos / editaveis.length;

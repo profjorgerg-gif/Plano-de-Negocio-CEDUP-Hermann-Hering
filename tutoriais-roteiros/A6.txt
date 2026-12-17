@@ -1,20 +1,20 @@
 [Vinheta]
-Olá! Neste vídeo você vai calcular os custos e o preço de venda dos produtos.
+Olá! Neste vídeo você vai preencher os custos do plano financeiro, que ficam com a disciplina de Contabilidade de Custos.
 
-[Tabela de gastos]
-Na seção de custos, comece pela tabela de gastos. Cadastre cada gasto mensal e classifique como custo ou despesa, fixo ou variável.
+[Módulo 7: tipo de atividade e alíquota]
+No módulo 7, escolha como calcular o imposto. No Simples Nacional, basta escolher o tipo de atividade: a alíquota efetiva é calculada pelo faturamento anual. Informe também o percentual de comissões e taxas.
 
-[Percentuais e mark-up]
-Depois, informe os percentuais de impostos, de comissões e taxas, de despesas fixas e de lucro desejado. Com eles, a plataforma calcula o mark-up.
+[Módulo 8: custo de cada produto]
+No módulo 8, a tabela já traz os produtos do faturamento. Informe o custo unitário de cada um: o CMV e a margem de contribuição são calculados.
 
-[Tabela de produtos]
-Na tabela de produtos, informe o custo unitário e a quantidade vendida por mês. O preço sugerido aparece na hora.
+[Módulo 8: ranking e preço sugerido]
+No ranking, veja quais produtos mais contribuem para o resultado. A coluna de preço sugerido usa o mark-up, com o lucro desejado que a equipe informar.
 
-[Preço praticado e margem]
-Se a empresa praticar outro preço, informe na coluna "preço praticado" e acompanhe a margem de contribuição de cada produto.
+[Módulo 10: vida útil dos bens]
+No módulo 10, informe a vida útil de cada bem do investimento fixo. A depreciação mensal é calculada.
 
-[Ponto de equilíbrio]
-No fim da seção, confira a margem de contribuição média e o ponto de equilíbrio. Use esses números na análise dos custos e dos preços.
+[Módulo 11: custos fixos]
+No módulo 11, cadastre os custos fixos do mês. A mão de obra e a depreciação entram automaticamente no total.
 
 [Próximo tutorial]
 No próximo vídeo, você vai preencher a logística e a produção. Até lá!
