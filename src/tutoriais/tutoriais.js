@@ -12,7 +12,7 @@ export const TRILHAS = {
 export const TUTORIAIS = [
   // ---------------------------- ALUNO ----------------------------
   {
-    id: 'A1', trilha: 'aluno', duracao: '1 min', video: false,
+    id: 'A1', trilha: 'aluno', duracao: '1 min', video: true,
     titulo: 'Primeiro acesso: entrar com Google e informar a matrícula',
     passos: [
       'Abra a plataforma e clique em "Entrar com Google". Escolha a sua conta.',
@@ -22,7 +22,7 @@ export const TUTORIAIS = [
     ],
   },
   {
-    id: 'A2', trilha: 'aluno', duracao: '1,5 min', video: false,
+    id: 'A2', trilha: 'aluno', duracao: '1,5 min', video: true,
     titulo: 'Criar a empresa da equipe e convidar o colega',
     passos: [
       'Depois de confirmar a matrícula, digite o nome da empresa e clique em "Criar empresa". Só um integrante da equipe faz isso.',
@@ -117,7 +117,7 @@ export const TUTORIAIS = [
 
   // -------------------------- PROFESSOR --------------------------
   {
-    id: 'P1', trilha: 'professor', duracao: '1 min', video: false,
+    id: 'P1', trilha: 'professor', duracao: '1 min', video: true,
     titulo: 'Primeiro acesso: vincular a matrícula de professor',
     passos: [
       'Peça à administração para cadastrar o seu nome e a sua matrícula na plataforma.',
@@ -127,7 +127,7 @@ export const TUTORIAIS = [
     ],
   },
   {
-    id: 'P2', trilha: 'professor', duracao: '2 min', video: false,
+    id: 'P2', trilha: 'professor', duracao: '2 min', video: true,
     titulo: 'Criar a turma pelo PDF "Estudantes da Turma" da SED',
     passos: [
       'No Professor Online (SED), abra a lista "Estudantes da Turma" e salve como PDF.',
@@ -138,7 +138,7 @@ export const TUTORIAIS = [
     ],
   },
   {
-    id: 'P3', trilha: 'professor', duracao: '1,5 min', video: false,
+    id: 'P3', trilha: 'professor', duracao: '1,5 min', video: true,
     titulo: 'Aba Alunos: acessos, vínculos e atualização da lista',
     passos: [
       'Abra a turma e clique na aba "Alunos".',

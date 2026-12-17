@@ -2,7 +2,7 @@
 import { gerarCodigo } from '../format.js';
 import { exemploAuraGlow } from './exemploAuraGlow.js';
 
-const KEY = 'pn-cedup-demo-v3';
+const KEY = 'pn-cedup-demo-v4';
 const agora = () => new Date().toISOString();
 const id = () => Math.random().toString(36).slice(2, 10);
 
@@ -17,9 +17,9 @@ function semente() {
     },
   };
   const servidores = {
-    '100001': { nome: 'PROFESSOR ADMINISTRADOR (DEMO)', matricula: '100001', tipo: 'Administrador', disciplinas: ['FIN', 'CUST'], ativo: true, uid: 'prof-demo', emailVinculado: 'prof-demo@demo' },
-    '100002': { nome: 'COORDENADORA (DEMO)', matricula: '100002', tipo: 'Coordenador', disciplinas: [], ativo: true },
-    '100003': { nome: 'PROFESSORA DE MARKETING (DEMO)', matricula: '100003', tipo: 'Professor', disciplinas: ['MKT'], ativo: true },
+    '100001': { nome: 'MARCOS OLIVEIRA', matricula: '100001', tipo: 'Administrador', disciplinas: ['FIN', 'CUST'], ativo: true, uid: 'prof-demo', emailVinculado: 'prof-demo@demo' },
+    '100002': { nome: 'FERNANDA COSTA', matricula: '100002', tipo: 'Coordenador', disciplinas: [], ativo: true },
+    '100003': { nome: 'JULIANA ROCHA', matricula: '100003', tipo: 'Professor', disciplinas: ['MKT'], ativo: true },
   };
   const equipe = {
     id: 'equipe-aura',
@@ -40,7 +40,7 @@ function semente() {
     comentarios: {
       marketing: [
         {
-          autor: 'Professor (demo)',
+          autor: 'MARCOS OLIVEIRA',
           texto: 'A tabela de preços aparece duas vezes no trabalho original. Deixem só na seção de Custos e aqui expliquem a estratégia de preço.',
           data: agora(),
         },
