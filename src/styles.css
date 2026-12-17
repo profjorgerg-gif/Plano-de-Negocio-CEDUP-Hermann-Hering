@@ -477,3 +477,18 @@ select.demo-seg { margin-top: 8px; max-width: 420px; }
 svg.diagrama { user-select: none; -webkit-user-select: none; }
 svg.diagrama text { pointer-events: none; }
 .cap-tabela tr.gargalo td { background: #fff7ed !important; }
+
+/* ---------- vídeo institucional (administrador) ---------- */
+.inst-video { background: #fff; border: 1px solid var(--borda); border-radius: var(--raio); padding: 16px; margin: 10px 0 18px; }
+.inst-cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 10px; }
+.inst-cab h3 { margin: 0; color: var(--azul); }
+.inst-grade { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.inst-grade video { width: 100%; border-radius: 8px; background: #000; }
+.inst-envio { display: grid; gap: 8px; }
+.inst-envio label { display: grid; gap: 4px; font-size: 13px; color: var(--suave); }
+.inst-botoes { display: flex; flex-wrap: wrap; gap: 8px; }
+a.botao { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; border: 1px solid transparent; font-weight: 600; font-size: 14px; text-decoration: none; }
+a.botao.pri { background: var(--azul); color: #fff; }
+a.botao.sec { background: #fff; color: var(--azul); border-color: #c8cbe6; }
+a.botao.whats { color: #128c4a; border-color: #9fd9b6; }
+@media (max-width: 860px) { .inst-grade { grid-template-columns: 1fr; } }
