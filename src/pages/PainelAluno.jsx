@@ -3,6 +3,7 @@ import * as store from '../data/store.js';
 import { CURSOS } from '../config.js';
 import { resumoPlano } from '../plano/progresso.js';
 import { Barra } from './PainelProfessor.jsx';
+import { Ajuda } from '../tutoriais/Tutoriais.jsx';
 
 export default function PainelAluno({ usuario, abrirPlano }) {
   const [equipes, setEquipes] = useState(null);
@@ -144,7 +145,7 @@ export default function PainelAluno({ usuario, abrirPlano }) {
       )}
 
       <div className="entrar-codigo">
-        <h3>Entrar com código</h3>
+        <h3>Entrar com código <Ajuda id="A1" /> <Ajuda id="A2" /></h3>
         <p className="mini">
           Use o <strong>código da turma</strong> (T-…) para criar a empresa da sua equipe, ou o <strong>código da equipe</strong> (E-…)
           que o colega passou para entrar nela.
@@ -191,7 +192,7 @@ export default function PainelAluno({ usuario, abrirPlano }) {
           </button>
         ) : (
           <>
-            <h3>Acesso de professor</h3>
+            <h3>Acesso de professor <Ajuda id="P1" /></h3>
             <p className="mini">Informe a matrícula cadastrada pela administração. A sua conta Google ({usuario.email}) ficará vinculada a ela.</p>
             <div className="form-inline">
               <input inputMode="numeric" placeholder="Matrícula de servidor" value={prof.matricula} onChange={(e) => setProf({ ...prof, matricula: e.target.value.replace(/\s/g, ''), msg: '' })} />

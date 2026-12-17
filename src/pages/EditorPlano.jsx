@@ -6,6 +6,7 @@ import { secoesDoCurso, STATUS, resumoPlano, pct } from '../plano/progresso.js';
 import { Campo } from '../components/Campos.jsx';
 import { dataHora } from '../format.js';
 import { Barra, useDisciplinaProfessor } from './PainelProfessor.jsx';
+import { Ajuda } from '../tutoriais/Tutoriais.jsx';
 
 export default function EditorPlano({ usuario, equipeId, voltar, abrirDocumento }) {
   const professor = usuario.papel === 'professor';
@@ -113,7 +114,7 @@ export default function EditorPlano({ usuario, equipeId, voltar, abrirDocumento 
         <button className="link" onClick={async () => { await flush(); voltar(); }}>
           ← Voltar
         </button>
-        <h3>{equipe.nomeEmpresa}</h3>
+        <h3>{equipe.nomeEmpresa} <Ajuda id={professor ? 'P4' : 'A3'} /></h3>
         <p className="mini">{turma.nome} · {equipe.membros.map((m) => m.nome).join(', ')}</p>
         <Barra v={resumo.geral} />
         {professor && disc !== 'TODAS' && (
@@ -146,7 +147,10 @@ export default function EditorPlano({ usuario, equipeId, voltar, abrirDocumento 
       <section className="conteudo form-secao">
         <div className="cab-secao" style={{ borderColor: d.cor }}>
           <span className="tag-disc" style={{ background: d.cor }}>{d.nome}</span>
-          <h2>{secao.titulo}</h2>
+          <h2>
+            {secao.titulo}{' '}
+            <Ajuda id={({ identificacao: 'A5', custos: 'A6', logistica: 'A7', producao: 'A7', financeiro: 'A8' })[secao.id] || (professor ? 'P5' : 'A4')} />
+          </h2>
           <p className="orientacao">{secao.orientacao}</p>
           {secao.ppfn && (
             <p className="ppfn">
@@ -162,6 +166,7 @@ export default function EditorPlano({ usuario, equipeId, voltar, abrirDocumento 
         {professor && (
           <div className={'aviso-leitura' + (editarProf ? ' editando' : '')}>
             {editarProf ? 'Edição pelo professor ativada — as alterações ficam salvas no plano da equipe.' : 'Modo de acompanhamento: os campos estão somente para leitura.'}
+            <Ajuda id="P6" />
             <button className="sec pequeno" onClick={() => setEditarProf(!editarProf)}>
               {editarProf ? 'Voltar à leitura' : 'Habilitar edição'}
             </button>
@@ -177,6 +182,7 @@ export default function EditorPlano({ usuario, equipeId, voltar, abrirDocumento 
         <div className="barra-status">
           <span className="chip" style={{ background: STATUS[status].cor }}>{STATUS[status].rotulo}</span>
           {!somenteLeitura && <span className="mini salvo">{salvo}</span>}
+          <Ajuda id={professor ? 'P5' : 'A9'} />
           <div className="espaco" />
           {!professor && status !== 'aprovado' && status !== 'enviado' && (
             <button className="pri" onClick={() => mudarStatus('enviado')}>

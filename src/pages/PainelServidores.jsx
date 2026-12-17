@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import * as store from '../data/store.js';
 import { DISCIPLINAS, TIPOS_SERVIDOR, pode } from '../config.js';
+import { Ajuda } from '../tutoriais/Tutoriais.jsx';
 
 const vazio = { nome: '', matricula: '', tipo: 'Professor', disciplinas: [], emailPermitido: '', ativo: true };
 
@@ -51,7 +52,7 @@ export default function PainelServidores({ usuario }) {
 
   return (
     <div className="painel-servidores">
-      <h2>Professores e coordenação</h2>
+      <h2>Professores e coordenação <Ajuda id="C1" /></h2>
       <p className="mini">
         Cadastre nome e matrícula. No primeiro acesso, a pessoa entra com a conta Google e informa a matrícula; a conta fica
         vinculada a este cadastro. Opcionalmente, informe o e-mail Google permitido para impedir vínculo por outra conta.

@@ -1,0 +1,17 @@
+[Professor Online da SED, lista "Estudantes da Turma"]
+Olá, professor! Neste vídeo você vai criar uma turma na plataforma usando a lista de estudantes da SED.
+
+[Salvando a lista como PDF]
+No Professor Online, abra a lista "Estudantes da Turma" e salve a página como P D F. Esse arquivo traz o código da turma, os nomes e as matrículas.
+
+[Plataforma, menu Turmas, botão "Nova turma pela lista da SED"]
+Na plataforma, em Turmas, clique em "Nova turma pela lista da SED" e escolha o arquivo P D F.
+
+[Janela de conferência com turma, turno e lista de alunos]
+A plataforma lê o arquivo e mostra a turma, a descrição, o turno e todos os alunos com matrícula. Confira se está tudo certo.
+
+[Campos nome, curso e ano; clique em "Criar turma"]
+Se quiser, ajuste o nome da turma, o curso e o ano. O curso já vem sugerido pelo turno. Depois, clique em "Criar turma".
+
+[Código da turma no alto da tela]
+Pronto! No alto da tela aparece o código da turma, que começa com a letra T. Passe esse código para os alunos: com ele e a matrícula, cada um faz o primeiro acesso.

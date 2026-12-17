@@ -314,3 +314,27 @@ details.form-mini[open] { display: grid; gap: 8px; }
 .cartao { background: #fff; border: 1px solid var(--borda); border-radius: 12px; padding: 18px; margin-top: 14px; }
 .cartao h3 { margin-top: 0; }
 @media (max-width: 860px) { .menu-topo { margin-left: 0; } .topo { flex-wrap: wrap; gap: 6px; } }
+
+/* ---------- tutoriais ---------- */
+button.ajuda { display: inline-flex; align-items: center; gap: 6px; background: var(--azul-claro); color: var(--azul); border: 1px solid #c8cbe6; border-radius: 20px; min-width: 26px; height: 26px; padding: 0 8px; font-weight: 700; font-size: 14px; line-height: 1; vertical-align: middle; justify-content: center; }
+button.ajuda span { font-weight: 600; font-size: 12.5px; }
+button.ajuda:hover { background: var(--azul); color: #fff; }
+.pagina-tutoriais { max-width: 1150px; margin: 0 auto; padding: 24px; }
+.pagina-tutoriais h2 { color: var(--azul); margin-bottom: 4px; }
+.grade-tut { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; margin-top: 14px; }
+.card-tut { display: flex; flex-direction: column; text-align: left; padding: 0; background: #fff; border: 1px solid var(--borda); border-radius: 12px; overflow: hidden; color: var(--texto); }
+.card-tut:hover { box-shadow: 0 6px 20px rgba(38,42,122,.12); border-color: #b8bde3; }
+.card-tut.visto { border-color: #86efac; }
+.miniatura { position: relative; aspect-ratio: 16 / 9; background: linear-gradient(135deg, var(--azul), #4a4fb5); display: grid; place-items: center; color: #fff; font-size: 30px; font-weight: 800; }
+.miniatura img { width: 100%; height: 100%; object-fit: cover; }
+.miniatura .duracao { position: absolute; right: 8px; bottom: 8px; background: rgba(0,0,0,.65); color: #fff; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 10px; }
+.card-tut-txt { display: grid; gap: 4px; padding: 12px; font-size: 14.5px; }
+.card-tut.visto .card-tut-txt .mini { color: var(--ok); font-weight: 600; }
+.tutorial-modal { width: min(900px, 100%); }
+.tag-tut { background: var(--azul); color: #fff; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 10px; }
+.video-tut { width: 100%; border-radius: 8px; background: #000; aspect-ratio: 16 / 9; }
+.video-em-producao { background: var(--fundo); border: 1px dashed #c8cbe6; border-radius: 8px; padding: 22px; text-align: center; color: var(--suave); }
+.passos { display: grid; gap: 8px; padding-left: 22px; margin: 6px 0 4px; }
+.passos li { line-height: 1.45; }
+.check-assistido { display: flex; align-items: center; gap: 6px; margin-right: auto; font-size: 14px; }
+.check-assistido input { width: auto; }

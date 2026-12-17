@@ -7,6 +7,7 @@ import { fmt } from '../format.js';
 import { num } from '../plano/secoes.js';
 import cedupLogo from '../assets/cedup.png';
 import brasao from '../assets/brasao-sc.png';
+import { Ajuda } from '../tutoriais/Tutoriais.jsx';
 
 const CURTOS = ['texto', 'data', 'selecao', 'numero', 'moeda', 'percentual', 'calc', 'cnae'];
 const vazio = (v) =>
@@ -232,6 +233,7 @@ export default function DocumentoFinal({ equipeId, voltar }) {
           <button className={zoom === 'largura' ? 'ativo' : ''} onClick={() => setZoom('largura')} title="Ajustar à largura da janela">Largura</button>
           <button className={zoom === '100' ? 'ativo' : ''} onClick={() => setZoom('100')} title="Tamanho real">100%</button>
         </div>
+        <Ajuda id="A10" />
         <button className="pri" onClick={() => window.print()}>
           Imprimir / salvar em PDF
         </button>

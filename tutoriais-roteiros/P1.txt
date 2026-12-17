@@ -1,0 +1,17 @@
+[Tela de login]
+Olá, professor! Neste vídeo você vai fazer o seu primeiro acesso à Plataforma do Plano de Negócio.
+
+[Lista de professores no cadastro]
+Antes de tudo, a administração da plataforma cadastra o seu nome e a sua matrícula. Se ainda não foi cadastrado, procure a coordenação do curso.
+
+[Clique em "Entrar com Google"]
+Clique em "Entrar com Google" e escolha a sua conta, de preferência a conta institucional, a que termina em profe ponto sed ponto s c ponto gov ponto b r.
+
+[Fim da página: "Sou professor ou coordenador"]
+No primeiro acesso, a plataforma ainda trata você como aluno. Desça até o fim da página e clique em "Sou professor ou coordenador: vincular minha matrícula".
+
+[Digitação da matrícula e clique em Vincular]
+Digite a sua matrícula e clique em Vincular.
+
+[Menu de professor com Turmas e Tutoriais]
+Pronto! O menu de professor aparece, com as suas turmas e os tutoriais. Daqui em diante, é só entrar com a mesma conta. No próximo vídeo, você vai criar uma turma a partir da lista da SED.

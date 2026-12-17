@@ -1,0 +1,17 @@
+[Campo "nome da empresa" logo após confirmar a matrícula]
+Olá! Agora você vai criar a empresa da sua equipe. Combine com o colega: só um de vocês faz esta etapa.
+
+[Digitação do nome e clique em "Criar empresa"]
+Digite o nome da empresa e clique em "Criar empresa". Não se preocupe: o nome pode ser ajustado depois, na capa do plano.
+
+[Mensagem com o código da equipe e cartão da empresa]
+Repare no código da equipe. Ele começa com a letra E e um traço, e também fica no cartão da empresa. Envie esse código para o seu colega.
+
+[Tela do colega: "Entrar com código" com o código E-]
+O colega entra com a conta dele, digita o código da equipe em "Entrar com código" e confirma a própria matrícula. Assim, ele entra direto na mesma empresa.
+
+[Cartão da empresa com os dois integrantes]
+Pronto! Os dois integrantes aparecem no cartão e trabalham no mesmo plano. Clique no cartão para abrir o plano de negócio.
+
+[Encerramento]
+No próximo vídeo, você vai conhecer as seções do plano e como acompanhar o progresso. Bom trabalho!

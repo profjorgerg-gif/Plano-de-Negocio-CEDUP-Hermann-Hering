@@ -1,0 +1,17 @@
+[Tela de login da plataforma]
+Olá! Neste vídeo você vai fazer o seu primeiro acesso à Plataforma do Plano de Negócio do CEDUP Hermann Hering.
+
+[Clique em "Entrar com Google" e escolha da conta]
+Clique em "Entrar com Google" e escolha a sua conta. Use sempre a mesma conta, porque o seu trabalho fica ligado a ela.
+
+[Painel do aluno, campo "Entrar com código"]
+Na primeira vez, a página ainda não mostra nenhum plano. Em "Entrar com código", digite o código da turma que o professor passou. Ele começa com a letra T e um traço. Depois, clique em Continuar.
+
+[Campo de matrícula]
+Agora informe a sua matrícula, a mesma que aparece no boletim, e clique em Procurar.
+
+[Confirmação "Você é..."]
+Confira se o nome que aparece é o seu e clique em "Sim, sou eu". Pronto: a sua conta Google está ligada ao seu nome na lista oficial da turma.
+
+[Encerramento]
+No próximo vídeo, você vai criar a empresa da sua equipe e convidar o seu colega. Até lá!

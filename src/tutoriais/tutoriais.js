@@ -1,0 +1,214 @@
+// Tutoriais da plataforma.
+// Vídeo: coloque o .mp4 em public/tutoriais/ com o mesmo nome do id (ex.: A1.mp4)
+// e a miniatura .jpg com o mesmo nome (A1.jpg); depois preencha "video: true".
+// trilha: 'aluno' | 'professor' | 'admin'
+
+export const TRILHAS = {
+  aluno: { titulo: 'Tutoriais para alunos', descricao: 'Do primeiro acesso ao documento final do plano de negócio.' },
+  professor: { titulo: 'Tutoriais para professores', descricao: 'Turmas, acompanhamento das equipes e revisão das seções.' },
+  admin: { titulo: 'Administração', descricao: 'Cadastro de professores e coordenação, e manutenção das turmas.' },
+};
+
+export const TUTORIAIS = [
+  // ---------------------------- ALUNO ----------------------------
+  {
+    id: 'A1', trilha: 'aluno', duracao: '1 min', video: false,
+    titulo: 'Primeiro acesso: entrar com Google e informar a matrícula',
+    passos: [
+      'Abra a plataforma e clique em "Entrar com Google". Escolha a sua conta.',
+      'Em "Entrar com código", digite o código da turma que o professor passou (começa com T-) e clique em Continuar.',
+      'Informe a sua matrícula (a mesma do boletim) e clique em Procurar.',
+      'Confira o nome que aparece e clique em "Sim, sou eu". A sua conta fica ligada ao seu nome na lista da turma.',
+    ],
+  },
+  {
+    id: 'A2', trilha: 'aluno', duracao: '1,5 min', video: false,
+    titulo: 'Criar a empresa da equipe e convidar o colega',
+    passos: [
+      'Depois de confirmar a matrícula, digite o nome da empresa e clique em "Criar empresa". Só um integrante da equipe faz isso.',
+      'Anote o código da equipe que aparece (começa com E-). Ele também fica no cartão da empresa.',
+      'Passe o código para o colega. Ele entra com a própria conta, digita o código E- em "Entrar com código" e confirma a matrícula.',
+      'Pronto: os dois veem e editam o mesmo plano. Clique no cartão da empresa para abrir o plano.',
+    ],
+  },
+  {
+    id: 'A3', trilha: 'aluno', duracao: '1,5 min', video: false,
+    titulo: 'Conhecendo o plano: seções, disciplinas e progresso',
+    passos: [
+      'À esquerda ficam as seções do plano, agrupadas pela disciplina responsável. Cada disciplina tem uma cor.',
+      'O ponto colorido ao lado de cada seção mostra a situação: cinza (em elaboração), laranja (aguardando revisão), vermelho (revisar) e verde (aprovado).',
+      'O percentual mostra quanto da seção já foi preenchido; a barra no alto mostra o progresso do plano inteiro.',
+      'Use os botões no fim da página para ir para a seção anterior ou a próxima.',
+    ],
+  },
+  {
+    id: 'A4', trilha: 'aluno', duracao: '2 min', video: false,
+    titulo: 'Como preencher uma seção: campos, listas e tabelas',
+    passos: [
+      'Leia a orientação no alto da seção antes de começar.',
+      'Digite nos campos normalmente: a plataforma salva sozinha alguns segundos depois ("Salvo às …" aparece embaixo).',
+      'Nas listas, use "+ Incluir" para acrescentar itens, as setas para mudar a ordem e "Excluir" para apagar.',
+      'Nas tabelas, use "+ adicionar linha". As colunas em azul são calculadas automaticamente.',
+      'Campos marcados como "automático" não precisam ser digitados: eles são calculados a partir dos outros.',
+    ],
+  },
+  {
+    id: 'A5', trilha: 'aluno', duracao: '2 min', video: false,
+    titulo: 'Identificação do negócio: CNPJ e IE fictícios e pesquisa de CNAE',
+    passos: [
+      'No campo CNPJ, clique em "Gerar numérico" ou "Gerar alfanumérico" para criar um CNPJ fictício com dígito verificador válido.',
+      'Faça o mesmo na Inscrição Estadual (padrão de Santa Catarina) e na Inscrição Municipal.',
+      'Em "CNAE — atividade principal", clique em "Pesquisar CNAE" e digite uma palavra da atividade (ex.: padaria, semijoias).',
+      'Confira se a atividade é de comércio varejista ou atacadista, indústria ou serviço, e clique na subclasse correta.',
+      'Se a empresa tiver outras atividades, inclua-as em "atividades secundárias".',
+    ],
+  },
+  {
+    id: 'A6', trilha: 'aluno', duracao: '3 min', video: false,
+    titulo: 'Custos: mark-up, preço de venda e margem de contribuição',
+    passos: [
+      'Na tabela de gastos, cadastre cada gasto mensal e classifique como custo ou despesa, fixo ou variável.',
+      'Informe os percentuais de impostos, comissões e taxas, despesas fixas e lucro desejado: o mark-up é calculado.',
+      'Na tabela de produtos, informe o custo unitário e a quantidade por mês: o preço sugerido aparece.',
+      'Informe o preço praticado (se for diferente do sugerido) e acompanhe a margem de contribuição de cada produto.',
+      'Confira no fim da seção a margem média e o ponto de equilíbrio.',
+    ],
+  },
+  {
+    id: 'A7', trilha: 'aluno', duracao: '2 min', video: false,
+    titulo: 'Logística e Produção: ponto de pedido e capacidade',
+    passos: [
+      'Em Logística, cadastre os fornecedores e marque os métodos de controle de estoque.',
+      'Na tabela de ponto de pedido, informe consumo mensal, prazo de reposição e estoque de segurança: o ponto de pedido é calculado.',
+      'Em Produção, descreva o local, a estrutura física e as etapas do processo.',
+      'Informe pessoas, horas por dia, dias no mês, tempo por atendimento e demanda: a capacidade e o uso da capacidade são calculados.',
+    ],
+  },
+  {
+    id: 'A8', trilha: 'aluno', duracao: '2 min', video: false,
+    titulo: 'Plano financeiro: trazer os números da PPFN',
+    passos: [
+      'Elabore o plano financeiro completo na Plataforma do Plano Financeiro (PPFN), pelo link da seção.',
+      'Volte à plataforma do Plano de Negócio e transcreva os investimentos, o faturamento e os custos mensais.',
+      'Lucratividade, rentabilidade, prazo de retorno e ponto de equilíbrio são calculados automaticamente.',
+      'Informe VPL e TIR da PPFN, escolha o parecer de viabilidade e escreva a análise.',
+    ],
+  },
+  {
+    id: 'A9', trilha: 'aluno', duracao: '1,5 min', video: false,
+    titulo: 'Enviar para revisão e responder aos comentários do professor',
+    passos: [
+      'Quando terminar uma seção, clique em "Enviar para revisão do professor".',
+      'A seção fica laranja (aguardando revisão). Se precisar mudar algo antes, clique em "Retirar da revisão".',
+      'Os comentários do professor aparecem em "Orientações e comentários", no fim da seção.',
+      'Se a seção ficar vermelha (revisar), faça os ajustes, responda ao comentário e envie novamente.',
+    ],
+  },
+  {
+    id: 'A10', trilha: 'aluno', duracao: '1,5 min', video: false,
+    titulo: 'Documento final: visualizar, conferir pendências e salvar em PDF',
+    passos: [
+      'No plano, clique em "Ver documento final".',
+      'Marque "Mostrar campos não preenchidos" para encontrar o que ainda falta.',
+      'Use "1 página" ou "2 páginas" e os botões de tamanho para ler melhor.',
+      'Clique em "Imprimir / salvar em PDF" e, na janela do navegador, escolha "Salvar como PDF".',
+    ],
+  },
+
+  // -------------------------- PROFESSOR --------------------------
+  {
+    id: 'P1', trilha: 'professor', duracao: '1 min', video: false,
+    titulo: 'Primeiro acesso: vincular a matrícula de professor',
+    passos: [
+      'Peça à administração para cadastrar o seu nome e a sua matrícula na plataforma.',
+      'Entre com a sua conta Google (de preferência a conta @profe.sed.sc.gov.br).',
+      'No fim da página, clique em "Sou professor(a) ou coordenador(a): vincular minha matrícula".',
+      'Digite a matrícula e clique em Vincular. O menu de professor aparece e o vínculo fica permanente.',
+    ],
+  },
+  {
+    id: 'P2', trilha: 'professor', duracao: '2 min', video: false,
+    titulo: 'Criar a turma pelo PDF "Estudantes da Turma" da SED',
+    passos: [
+      'No Professor Online (SED), abra a lista "Estudantes da Turma" e salve como PDF.',
+      'Na plataforma, em Turmas, clique em "Nova turma pela lista da SED (PDF)" e escolha o arquivo.',
+      'Confira a turma, a descrição, o turno e a lista de alunos com matrícula.',
+      'Ajuste o nome da turma, o curso e o ano, se necessário, e clique em "Criar turma".',
+      'Passe aos alunos o código da turma (começa com T-) que aparece no alto da tela.',
+    ],
+  },
+  {
+    id: 'P3', trilha: 'professor', duracao: '1,5 min', video: false,
+    titulo: 'Aba Alunos: acessos, vínculos e atualização da lista',
+    passos: [
+      'Abra a turma e clique na aba "Alunos".',
+      'Veja quem já acessou (conta Google vinculada) e em qual equipe cada aluno está.',
+      'Se um aluno vinculou a conta errada, clique em "Desvincular": ele poderá vincular de novo.',
+      'Quando entrarem alunos novos, clique em "Atualizar lista pela SED (PDF)": os vínculos existentes são mantidos.',
+    ],
+  },
+  {
+    id: 'P4', trilha: 'professor', duracao: '2 min', video: false,
+    titulo: 'Acompanhar as equipes por disciplina',
+    passos: [
+      'Na aba "Equipes", cada linha mostra o progresso geral e o progresso por disciplina.',
+      'Em "Minha disciplina", escolha a sua para ver só as colunas que interessam.',
+      'A coluna "A revisar" mostra quantas seções da sua disciplina estão aguardando revisão.',
+      'Clique em "Abrir" para entrar no plano da equipe.',
+    ],
+  },
+  {
+    id: 'P5', trilha: 'professor', duracao: '2 min', video: false,
+    titulo: 'Revisar uma seção: comentar, pedir revisão e aprovar',
+    passos: [
+      'No plano da equipe, marque "Só (sua disciplina)" para ver só as suas seções.',
+      'Leia a seção. Escreva a orientação em "Orientações e comentários" e clique em "Enviar comentário".',
+      'Clique em "Solicitar revisão" quando a equipe precisar ajustar, ou em "Aprovar seção" quando estiver pronta.',
+      'A situação aparece para a equipe e no seu painel da turma.',
+    ],
+  },
+  {
+    id: 'P6', trilha: 'professor', duracao: '1 min', video: false,
+    titulo: 'Editar o plano como professor',
+    passos: [
+      'O plano abre em modo de leitura para o professor.',
+      'Para corrigir algo diretamente, clique em "Habilitar edição".',
+      'As alterações são salvas no plano da equipe. Clique em "Voltar à leitura" ao terminar.',
+    ],
+  },
+  {
+    id: 'P7', trilha: 'professor', duracao: '1 min', video: false,
+    titulo: 'Documento final: conferir e imprimir',
+    passos: [
+      'No plano da equipe, clique em "Ver documento final".',
+      'Marque "Mostrar campos não preenchidos" para ver as pendências.',
+      'Use "Imprimir / salvar em PDF" para gerar o arquivo com o cabeçalho do CEDUP.',
+    ],
+  },
+
+  // ---------------------------- ADMIN ----------------------------
+  {
+    id: 'C1', trilha: 'admin', duracao: '2 min', video: false,
+    titulo: 'Cadastrar professores e coordenadores',
+    passos: [
+      'No menu, clique em "Professores".',
+      'Informe nome completo, matrícula, tipo (Professor, Coordenador ou Administrador) e as disciplinas no projeto.',
+      'Se quiser, informe o e-mail Google permitido: só essa conta poderá ser vinculada à matrícula.',
+      'Clique em Cadastrar. Avise o professor para fazer o primeiro acesso (tutorial P1).',
+      'Use Editar, Desvincular ou Excluir na lista para manter o cadastro em dia.',
+    ],
+  },
+  {
+    id: 'C2', trilha: 'admin', duracao: '1 min', video: false,
+    titulo: 'Turma de exemplo e exclusão de turmas',
+    passos: [
+      'Em Turmas, clique em "+ Criar turma de exemplo (Aura Glow)" para mostrar um plano preenchido.',
+      'Ao fim do semestre, abra a turma e clique em "Excluir turma" (apaga alunos, equipes e planos).',
+      'Antes de excluir, salve em PDF os documentos finais que quiser guardar.',
+    ],
+  },
+];
+
+export const tutorial = (id) => TUTORIAIS.find((t) => t.id === id);
+export const trilhasDoUsuario = (u) =>
+  u?.papel !== 'professor' ? ['aluno'] : u.tipo === 'Professor' ? ['professor', 'aluno'] : ['professor', 'aluno', 'admin'];

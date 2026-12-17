@@ -1,0 +1,14 @@
+[Turma aberta, clique na aba "Alunos"]
+Olá, professor! Neste vídeo você vai conhecer a aba Alunos da turma.
+
+[Tabela de alunos com conta Google e equipe]
+Aqui aparece a lista oficial da SED. Para cada aluno, você vê a matrícula, a conta Google que ele usou e em qual equipe ele está. Quem ainda não acessou aparece como "sem acesso ainda".
+
+[Botão "Desvincular" em um aluno]
+Se um aluno entrou com a conta errada, clique em "Desvincular". Ele poderá fazer o vínculo de novo, com a conta certa.
+
+[Botão "Atualizar lista pela SED"]
+Quando entrarem alunos novos na turma, salve de novo a lista da SED e clique em "Atualizar lista pela SED". Os alunos novos são incluídos, e quem já tinha acesso continua vinculado.
+
+[Encerramento]
+Assim você acompanha quem já começou o trabalho. No próximo vídeo, você vai acompanhar o progresso das equipes por disciplina.

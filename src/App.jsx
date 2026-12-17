@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { onAuth, sair } from './data/store.js';
 import { MODO_DEMO, pode } from './config.js';
 import PainelServidores from './pages/PainelServidores.jsx';
+import PaginaTutoriais from './tutoriais/Tutoriais.jsx';
 import Login from './pages/Login.jsx';
 import PainelProfessor from './pages/PainelProfessor.jsx';
 import PainelAluno from './pages/PainelAluno.jsx';
@@ -35,9 +36,12 @@ export default function App() {
             <span>Projeto Interdisciplinar · Técnico em Administração</span>
           </div>
         </div>
-        {usuario.papel === 'professor' && tela.nome !== 'plano' && (
+        {tela.nome !== 'plano' && (
           <nav className="menu-topo">
-            <button className={tela.nome === 'inicio' ? 'ativo' : ''} onClick={() => setTela({ nome: 'inicio' })}>Turmas</button>
+            <button className={tela.nome === 'inicio' ? 'ativo' : ''} onClick={() => setTela({ nome: 'inicio' })}>
+              {usuario.papel === 'professor' ? 'Turmas' : 'Meus planos'}
+            </button>
+            <button className={tela.nome === 'tutoriais' ? 'ativo' : ''} onClick={() => setTela({ nome: 'tutoriais' })}>Tutoriais</button>
             {pode(usuario, 'verServidores') && (
               <button className={tela.nome === 'servidores' ? 'ativo' : ''} onClick={() => setTela({ nome: 'servidores' })}>Professores</button>
             )}
@@ -54,7 +58,9 @@ export default function App() {
         </div>
       </header>
       <main>
-        {tela.nome === 'servidores' ? (
+        {tela.nome === 'tutoriais' ? (
+          <PaginaTutoriais usuario={usuario} />
+        ) : tela.nome === 'servidores' ? (
           <PainelServidores usuario={usuario} />
         ) : tela.nome === 'plano' ? (
           <EditorPlano

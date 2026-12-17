@@ -5,6 +5,7 @@ import { resumoPlano, pct } from '../plano/progresso.js';
 import { dataHora } from '../format.js';
 import ImportarLista from '../components/ImportarLista.jsx';
 import { exemploAuraGlow } from '../data/exemploAuraGlow.js';
+import { Ajuda } from '../tutoriais/Tutoriais.jsx';
 
 export function useDisciplinaProfessor(usuario) {
   const [disc, setDisc] = useState(() => {
@@ -127,7 +128,7 @@ export default function PainelProfessor({ usuario, abrirPlano }) {
   return (
     <div className="painel">
       <aside className="lateral">
-        <h3>Turmas</h3>
+        <h3>Turmas <Ajuda id="P2" /></h3>
         <ul className="lista-turmas">
           {turmas.map((t) => (
             <li key={t.id} className={t.id === turmaId ? 'ativo' : ''} onClick={() => setTurmaId(t.id)}>
@@ -204,6 +205,7 @@ export default function PainelProfessor({ usuario, abrirPlano }) {
                     </select>
                   </label>
                   <span className="dica">Os alunos entram com o código da turma e a matrícula, criam a empresa e convidam o colega pelo código da equipe.</span>
+                  <Ajuda id="P4" rotulo="Como acompanhar" />
                 </div>
 
                 <div className="tabela-wrap">
@@ -278,6 +280,7 @@ export default function PainelProfessor({ usuario, abrirPlano }) {
                     <button className="sec" onClick={() => setImportar('atualizar')}>Atualizar lista pela SED (PDF)</button>
                   )}
                   <span className="dica">O aluno se identifica pela matrícula no primeiro acesso; a conta Google fica vinculada ao nome oficial.</span>
+                  <Ajuda id="P3" />
                 </div>
                 <div className="tabela-wrap">
                   <table className="tabela">
