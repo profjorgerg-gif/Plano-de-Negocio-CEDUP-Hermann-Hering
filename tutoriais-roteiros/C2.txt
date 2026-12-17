@@ -1,0 +1,11 @@
+[Vinheta]
+Olá! Neste vídeo você vai criar a turma de exemplo e aprender a excluir turmas.
+
+[Botão Criar turma de exemplo]
+Para apresentar a plataforma, clique em "Criar turma de exemplo". Ela traz o plano da Aura Glow já preenchido.
+
+[Turma de exemplo criada]
+A turma de exemplo aparece na lista, e você pode abrir o plano para mostrar aos alunos e professores.
+
+[Botão Excluir turma]
+Ao fim do semestre, abra a turma e clique em "Excluir turma". Isso apaga os alunos, as equipes e os planos. Por isso, salve antes em P D F os documentos que quiser guardar.

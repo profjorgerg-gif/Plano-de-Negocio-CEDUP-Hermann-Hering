@@ -1,0 +1,17 @@
+[Vinheta]
+Olá! Neste vídeo você vai preencher as seções de logística e de produção.
+
+[Tabela de fornecedores]
+Na seção de logística, cadastre os fornecedores e marque os métodos de controle de estoque que a empresa vai usar.
+
+[Tabela de ponto de pedido]
+Na tabela de ponto de pedido, informe o consumo mensal, o prazo de reposição e o estoque de segurança. O ponto de pedido é calculado: é a quantidade em que a empresa deve fazer uma nova compra.
+
+[Etapas do processo operacional]
+Na seção de produção, descreva o local, a estrutura física e as etapas do processo.
+
+[Capacidade calculada]
+Informe quantas pessoas atendem, as horas por dia, os dias no mês, o tempo de cada atendimento e a demanda prevista. A plataforma calcula a capacidade e o uso da capacidade.
+
+[Próximo tutorial]
+No próximo vídeo, você vai trazer os números do plano financeiro. Bom trabalho!

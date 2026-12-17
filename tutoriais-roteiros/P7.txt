@@ -1,0 +1,14 @@
+[Vinheta]
+Olá, professor! Neste vídeo você vai conferir o documento final de uma equipe.
+
+[Botão Ver documento final]
+No plano da equipe, clique em "Ver documento final".
+
+[Mostrar campos não preenchidos]
+Marque "Mostrar campos não preenchidos" para ver, em laranja, o que a equipe ainda precisa completar.
+
+[Imprimir ou salvar em PDF]
+Para guardar ou imprimir, clique em "Imprimir ou salvar em P D F". O documento sai com o cabeçalho do CEDUP e com as margens da ABNT.
+
+[Encerramento da trilha]
+Você concluiu a trilha do professor. Bom trabalho com as suas turmas!

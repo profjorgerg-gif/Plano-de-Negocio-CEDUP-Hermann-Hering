@@ -1,0 +1,20 @@
+[Vinheta]
+Olá! Neste vídeo você vai calcular os custos e o preço de venda dos produtos.
+
+[Tabela de gastos]
+Na seção de custos, comece pela tabela de gastos. Cadastre cada gasto mensal e classifique como custo ou despesa, fixo ou variável.
+
+[Percentuais e mark-up]
+Depois, informe os percentuais de impostos, de comissões e taxas, de despesas fixas e de lucro desejado. Com eles, a plataforma calcula o mark-up.
+
+[Tabela de produtos]
+Na tabela de produtos, informe o custo unitário e a quantidade vendida por mês. O preço sugerido aparece na hora.
+
+[Preço praticado e margem]
+Se a empresa praticar outro preço, informe na coluna "preço praticado" e acompanhe a margem de contribuição de cada produto.
+
+[Ponto de equilíbrio]
+No fim da seção, confira a margem de contribuição média e o ponto de equilíbrio. Use esses números na análise dos custos e dos preços.
+
+[Próximo tutorial]
+No próximo vídeo, você vai preencher a logística e a produção. Até lá!

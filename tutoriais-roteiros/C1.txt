@@ -1,0 +1,17 @@
+[Vinheta]
+Olá! Neste vídeo você vai cadastrar os professores e a coordenação na plataforma.
+
+[Menu Professores]
+No menu, clique em "Professores".
+
+[Formulário preenchido]
+Informe o nome completo, a matrícula, o tipo, que pode ser professor, coordenador ou administrador, e as disciplinas do professor no projeto.
+
+[E-mail Google permitido]
+Se quiser mais segurança, informe o e-mail Google permitido. Assim, só essa conta poderá ser ligada à matrícula.
+
+[Novo cadastro na lista]
+Clique em "Cadastrar" e avise o professor para fazer o primeiro acesso, como mostra o tutorial P1.
+
+[Botões de manutenção]
+Na lista, use "Editar", "Desvincular" ou "Excluir" para manter o cadastro em dia.

@@ -1,0 +1,14 @@
+[Vinheta]
+Olá, professor! Neste vídeo você vai acompanhar o progresso das equipes.
+
+[Tabela de equipes]
+Na aba Equipes, cada linha é uma empresa. Você vê o progresso geral e o progresso de cada disciplina.
+
+[Seleção de Minha disciplina]
+Em "Minha disciplina", escolha a sua. A tabela passa a mostrar só as colunas que interessam a você, e a plataforma lembra da sua escolha.
+
+[Coluna A revisar]
+A coluna "A revisar" mostra quantas seções da sua disciplina estão aguardando a sua revisão.
+
+[Botão Abrir]
+Para ver o trabalho, clique em "Abrir". No próximo vídeo, você vai revisar uma seção.

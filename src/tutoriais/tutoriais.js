@@ -32,7 +32,7 @@ export const TUTORIAIS = [
     ],
   },
   {
-    id: 'A3', trilha: 'aluno', duracao: '1,5 min', video: false,
+    id: 'A3', trilha: 'aluno', duracao: '1,5 min', video: true,
     titulo: 'Conhecendo o plano: seções, disciplinas e progresso',
     passos: [
       'À esquerda ficam as seções do plano, agrupadas pela disciplina responsável. Cada disciplina tem uma cor.',
@@ -42,7 +42,7 @@ export const TUTORIAIS = [
     ],
   },
   {
-    id: 'A4', trilha: 'aluno', duracao: '2 min', video: false,
+    id: 'A4', trilha: 'aluno', duracao: '2 min', video: true,
     titulo: 'Como preencher uma seção: campos, listas e tabelas',
     passos: [
       'Leia a orientação no alto da seção antes de começar.',
@@ -53,7 +53,7 @@ export const TUTORIAIS = [
     ],
   },
   {
-    id: 'A5', trilha: 'aluno', duracao: '2 min', video: false,
+    id: 'A5', trilha: 'aluno', duracao: '2 min', video: true,
     titulo: 'Identificação do negócio: CNPJ e IE fictícios e pesquisa de CNAE',
     passos: [
       'No campo CNPJ, clique em "Gerar numérico" ou "Gerar alfanumérico" para criar um CNPJ fictício com dígito verificador válido.',
@@ -64,7 +64,7 @@ export const TUTORIAIS = [
     ],
   },
   {
-    id: 'A6', trilha: 'aluno', duracao: '3 min', video: false,
+    id: 'A6', trilha: 'aluno', duracao: '3 min', video: true,
     titulo: 'Custos: mark-up, preço de venda e margem de contribuição',
     passos: [
       'Na tabela de gastos, cadastre cada gasto mensal e classifique como custo ou despesa, fixo ou variável.',
@@ -75,7 +75,7 @@ export const TUTORIAIS = [
     ],
   },
   {
-    id: 'A7', trilha: 'aluno', duracao: '2 min', video: false,
+    id: 'A7', trilha: 'aluno', duracao: '2 min', video: true,
     titulo: 'Logística e Produção: ponto de pedido e capacidade',
     passos: [
       'Em Logística, cadastre os fornecedores e marque os métodos de controle de estoque.',
@@ -85,7 +85,7 @@ export const TUTORIAIS = [
     ],
   },
   {
-    id: 'A8', trilha: 'aluno', duracao: '2 min', video: false,
+    id: 'A8', trilha: 'aluno', duracao: '2 min', video: true,
     titulo: 'Plano financeiro: trazer os números da PPFN',
     passos: [
       'Elabore o plano financeiro completo na Plataforma do Plano Financeiro (PPFN), pelo link da seção.',
@@ -95,7 +95,7 @@ export const TUTORIAIS = [
     ],
   },
   {
-    id: 'A9', trilha: 'aluno', duracao: '1,5 min', video: false,
+    id: 'A9', trilha: 'aluno', duracao: '1,5 min', video: true,
     titulo: 'Enviar para revisão e responder aos comentários do professor',
     passos: [
       'Quando terminar uma seção, clique em "Enviar para revisão do professor".',
@@ -105,7 +105,7 @@ export const TUTORIAIS = [
     ],
   },
   {
-    id: 'A10', trilha: 'aluno', duracao: '1,5 min', video: false,
+    id: 'A10', trilha: 'aluno', duracao: '1,5 min', video: true,
     titulo: 'Documento final: visualizar, conferir pendências e salvar em PDF',
     passos: [
       'No plano, clique em "Ver documento final".',
@@ -148,7 +148,7 @@ export const TUTORIAIS = [
     ],
   },
   {
-    id: 'P4', trilha: 'professor', duracao: '2 min', video: false,
+    id: 'P4', trilha: 'professor', duracao: '2 min', video: true,
     titulo: 'Acompanhar as equipes por disciplina',
     passos: [
       'Na aba "Equipes", cada linha mostra o progresso geral e o progresso por disciplina.',
@@ -158,7 +158,7 @@ export const TUTORIAIS = [
     ],
   },
   {
-    id: 'P5', trilha: 'professor', duracao: '2 min', video: false,
+    id: 'P5', trilha: 'professor', duracao: '2 min', video: true,
     titulo: 'Revisar uma seção: comentar, pedir revisão e aprovar',
     passos: [
       'No plano da equipe, marque "Só (sua disciplina)" para ver só as suas seções.',
@@ -168,7 +168,7 @@ export const TUTORIAIS = [
     ],
   },
   {
-    id: 'P6', trilha: 'professor', duracao: '1 min', video: false,
+    id: 'P6', trilha: 'professor', duracao: '1 min', video: true,
     titulo: 'Editar o plano como professor',
     passos: [
       'O plano abre em modo de leitura para o professor.',
@@ -177,7 +177,7 @@ export const TUTORIAIS = [
     ],
   },
   {
-    id: 'P7', trilha: 'professor', duracao: '1 min', video: false,
+    id: 'P7', trilha: 'professor', duracao: '1 min', video: true,
     titulo: 'Documento final: conferir e imprimir',
     passos: [
       'No plano da equipe, clique em "Ver documento final".',
@@ -188,7 +188,7 @@ export const TUTORIAIS = [
 
   // ---------------------------- ADMIN ----------------------------
   {
-    id: 'C1', trilha: 'admin', duracao: '2 min', video: false,
+    id: 'C1', trilha: 'admin', duracao: '2 min', video: true,
     titulo: 'Cadastrar professores e coordenadores',
     passos: [
       'No menu, clique em "Professores".',
@@ -199,7 +199,7 @@ export const TUTORIAIS = [
     ],
   },
   {
-    id: 'C2', trilha: 'admin', duracao: '1 min', video: false,
+    id: 'C2', trilha: 'admin', duracao: '1 min', video: true,
     titulo: 'Turma de exemplo e exclusão de turmas',
     passos: [
       'Em Turmas, clique em "+ Criar turma de exemplo (Aura Glow)" para mostrar um plano preenchido.',

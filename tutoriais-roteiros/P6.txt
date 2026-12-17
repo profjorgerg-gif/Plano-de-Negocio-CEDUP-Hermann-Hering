@@ -1,0 +1,11 @@
+[Vinheta]
+Olá, professor! Neste vídeo você vai ver como editar o plano de uma equipe.
+
+[Aviso de modo de leitura]
+Para o professor, o plano abre em modo de leitura, para evitar alterações por engano.
+
+[Edição habilitada]
+Se precisar corrigir algo diretamente, clique em "Habilitar edição". O aviso fica amarelo, e as alterações são salvas no plano da equipe.
+
+[Botão Voltar à leitura]
+Ao terminar, clique em "Voltar à leitura". No próximo vídeo, você vai conferir o documento final.

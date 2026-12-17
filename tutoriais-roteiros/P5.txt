@@ -1,0 +1,17 @@
+[Vinheta]
+Olá, professor! Neste vídeo você vai revisar uma seção do plano.
+
+[Filtro da disciplina no plano]
+No plano da equipe, marque "Só" e o nome da sua disciplina, para ver apenas as suas seções.
+
+[Comentário do professor]
+Leia a seção com atenção. Escreva a sua orientação em "Orientações e comentários" e clique em "Enviar comentário".
+
+[Botões Solicitar revisão e Aprovar]
+Depois, clique em "Solicitar revisão", quando a equipe precisar ajustar, ou em "Aprovar seção", quando estiver pronta.
+
+[Seção aprovada]
+A situação aparece na hora para a equipe e no painel da turma. As seções aprovadas ficam verdes.
+
+[Próximo tutorial]
+No próximo vídeo, você vai ver como editar o plano, quando for necessário.

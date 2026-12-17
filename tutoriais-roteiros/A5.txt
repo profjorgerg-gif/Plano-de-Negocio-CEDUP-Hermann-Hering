@@ -1,0 +1,17 @@
+[Vinheta]
+Olá! Neste vídeo você vai preencher a identificação do negócio.
+
+[Campo CNPJ com os botões de gerar]
+O CNPJ da empresa é fictício. Clique em "Gerar numérico" ou em "Gerar alfanumérico", o novo formato usado pela Receita Federal desde julho de dois mil e vinte e seis. O número já sai com o dígito verificador válido.
+
+[Inscrição estadual e municipal]
+Faça o mesmo na inscrição estadual, no padrão de Santa Catarina, e na inscrição municipal.
+
+[Janela de pesquisa do CNAE]
+Em "CNAE, atividade principal", clique em "Pesquisar CNAE" e digite uma palavra da atividade, por exemplo, bijuteria. A pesquisa usa a tabela oficial do IBGE.
+
+[Escolha da subclasse]
+Confira se a atividade é de comércio varejista ou atacadista, de indústria ou de serviço, e clique na subclasse correta.
+
+[Atividades secundárias]
+Se a empresa tiver outras atividades, inclua também as atividades secundárias. No próximo vídeo, você vai calcular os custos e o preço de venda.

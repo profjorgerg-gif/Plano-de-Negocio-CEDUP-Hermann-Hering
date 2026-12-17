@@ -1,0 +1,17 @@
+[Vinheta]
+Olá! Neste vídeo você vai gerar o documento final do plano de negócio.
+
+[Botão Ver documento final]
+Quando o plano estiver adiantado, clique em "Ver documento final".
+
+[Mostrar campos não preenchidos]
+Marque "Mostrar campos não preenchidos" para encontrar, em laranja, tudo o que ainda falta.
+
+[Visualização em duas páginas]
+Use "1 página" ou "2 páginas" e os botões de tamanho para ler com conforto.
+
+[Imprimir ou salvar em PDF]
+Para entregar, clique em "Imprimir ou salvar em P D F" e, na janela do navegador, escolha "Salvar como P D F". O documento sai com o cabeçalho do CEDUP e com as margens da ABNT.
+
+[Encerramento da trilha]
+Você concluiu a trilha do aluno. Bom trabalho e sucesso no seu plano de negócio!

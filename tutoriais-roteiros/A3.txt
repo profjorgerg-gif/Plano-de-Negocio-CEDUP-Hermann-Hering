@@ -1,0 +1,17 @@
+[Vinheta]
+Olá! Neste vídeo você vai conhecer a estrutura do plano de negócio na plataforma.
+
+[Menu lateral com as seções]
+À esquerda ficam as seções do plano, agrupadas pela disciplina responsável. Cada disciplina tem uma cor própria.
+
+[Ponto colorido de uma seção]
+O ponto colorido mostra a situação de cada seção: cinza, em elaboração; laranja, aguardando revisão; vermelho, revisar; e verde, aprovado.
+
+[Barra de progresso do plano]
+O percentual ao lado de cada seção mostra quanto já foi preenchido, e a barra no alto mostra o progresso do plano inteiro.
+
+[Botões de navegação no fim da seção]
+No fim de cada seção, use os botões para ir para a seção anterior ou para a próxima.
+
+[Próximo tutorial]
+No próximo vídeo, você vai aprender a preencher os campos, as listas e as tabelas. Até lá!

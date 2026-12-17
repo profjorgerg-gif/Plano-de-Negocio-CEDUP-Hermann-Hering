@@ -1,0 +1,20 @@
+[Vinheta]
+Olá! Neste vídeo você vai aprender a preencher uma seção do plano.
+
+[Orientação no alto da seção]
+Comece sempre lendo a orientação no alto da seção. Ela explica o que a disciplina espera daquela parte do plano.
+
+[Campo de texto e mensagem "Salvo às"]
+Digite normalmente nos campos. A plataforma salva sozinha, poucos segundos depois, e mostra a mensagem "Salvo às", com o horário.
+
+[Lista de objetivos específicos]
+Nas listas, como a dos objetivos específicos, use "Incluir" para acrescentar itens, as setas para mudar a ordem e "Excluir" para apagar um item.
+
+[Tabela com colunas calculadas]
+Nas tabelas, use "adicionar linha" para incluir uma nova linha. As colunas em azul são calculadas automaticamente.
+
+[Campo automático]
+Os campos marcados como "automático" não precisam ser digitados: a plataforma calcula a partir dos outros valores.
+
+[Próximo tutorial]
+No próximo vídeo, você vai preencher a identificação do negócio. Bom trabalho!

@@ -24,6 +24,20 @@ TITULOS = {
     'P2': ('Trilha do professor', 'Criar a turma pelo PDF "Estudantes da Turma" da SED'),
     'P3': ('Trilha do professor', 'Aba Alunos: acessos, vínculos e atualização da lista'),
     'P4': ('Trilha do professor', 'Acompanhar as equipes por disciplina'),
+    'A4': ('Trilha do aluno', 'Como preencher uma seção: campos, listas e tabelas'),
+    'A5': ('Trilha do aluno', 'Identificação do negócio: CNPJ e IE fictícios e pesquisa de CNAE'),
+    'A6': ('Trilha do aluno', 'Custos: mark-up, preço de venda e margem de contribuição'),
+    'A7': ('Trilha do aluno', 'Logística e Produção: ponto de pedido e capacidade'),
+    'A8': ('Trilha do aluno', 'Plano financeiro: trazer os números da PPFN'),
+    'A9': ('Trilha do aluno', 'Enviar para revisão e responder aos comentários do professor'),
+    'A10': ('Trilha do aluno', 'Documento final: visualizar, conferir pendências e salvar em PDF'),
+    'P5': ('Trilha do professor', 'Revisar uma seção: comentar, pedir revisão e aprovar'),
+    'P6': ('Trilha do professor', 'Editar o plano como professor'),
+    'P7': ('Trilha do professor', 'Documento final: conferir e imprimir'),
+    'C1': ('Administração', 'Cadastrar professores e coordenadores'),
+    'C2': ('Administração', 'Turma de exemplo e exclusão de turmas'),
+    'FIMA': ('Trilha do aluno', 'Você concluiu a trilha do aluno'),
+    'FIMP': ('Trilha do professor', 'Você concluiu a trilha do professor'),
 }
 # imagem de cada cena (na ordem dos parágrafos do roteiro); 'titulo' e 'fim:ID' são vinhetas
 CENAS = {
@@ -32,6 +46,20 @@ CENAS = {
     'P1': ['titulo', 'P1-02', 'P1-03', 'P1-04', 'P1-05', 'P1-06'],
     'P2': ['titulo', 'P2-02', 'P2-03', 'P2-04', 'P2-05', 'P2-06'],
     'P3': ['titulo', 'P3-02', 'P3-03', 'P3-04', 'fim:P4'],
+    'A3': ['titulo', 'A3-02', 'A3-03', 'A3-04', 'A3-05', 'fim:A4'],
+    'A4': ['titulo', 'A4-02', 'A4-03', 'A4-04', 'A4-05', 'A4-06', 'fim:A5'],
+    'A5': ['titulo', 'A5-02', 'A5-03', 'A5-04', 'A5-05', 'A5-06'],
+    'A6': ['titulo', 'A6-02', 'A6-03', 'A6-04', 'A6-05', 'A6-06', 'fim:A7'],
+    'A7': ['titulo', 'A7-02', 'A7-03', 'A7-04', 'A7-05', 'fim:A8'],
+    'A8': ['titulo', 'A8-02', 'A8-03', 'A8-04', 'A8-05', 'fim:A9'],
+    'A9': ['titulo', 'A9-02', 'A9-03', 'A9-04', 'A9-05', 'fim:A10'],
+    'A10': ['titulo', 'A10-02', 'A10-03', 'A10-04', 'A10-05', 'fim:FIMA'],
+    'P4': ['titulo', 'P4-02', 'P4-03', 'P4-04', 'P4-05'],
+    'P5': ['titulo', 'P5-02', 'P5-03', 'P5-04', 'P5-05', 'fim:P6'],
+    'P6': ['titulo', 'P6-02', 'P6-03', 'P6-04'],
+    'P7': ['titulo', 'P7-02', 'P7-03', 'P7-04', 'fim:FIMP'],
+    'C1': ['titulo', 'C1-02', 'C1-03', 'C1-04', 'C1-05', 'C1-06'],
+    'C2': ['titulo', 'C2-02', 'C2-03', 'C2-04'],
 }
 
 def b64(p):
@@ -63,7 +91,7 @@ async def vinhetas():
             for tipo in ('titulo', 'fim'):
                 html = VINHETA.format(
                     logo=LOGO, brasao=BRASAO, trilha=trilha,
-                    rotulo=('Tutorial ' + tid) if tipo == 'titulo' else 'Próximo tutorial: ' + tid,
+                    rotulo=('Tutorial ' + tid) if tipo == 'titulo' else ('Bom trabalho!' if tid.startswith('FIM') else 'Próximo tutorial: ' + tid),
                     titulo=titulo, tam=60 if len(titulo) < 50 else 52,
                     rodape='Projeto Interdisciplinar · Técnico em Administração' if tipo == 'titulo' else 'Disponível no menu Tutoriais da plataforma',
                 )
@@ -84,7 +112,7 @@ def ler_roteiro(tid):
 
 def para_tela(texto):
     """Texto da legenda: desfaz as grafias escritas para a pronúncia."""
-    t = texto.replace('P D F', 'PDF').replace('profe ponto sed ponto s c ponto gov ponto b r', 'profe.sed.sc.gov.br')
+    t = texto.replace('P D F', 'PDF').replace('P P F N', 'PPFN').replace('V P L', 'VPL').replace('T I R', 'TIR').replace('dois mil e vinte e seis', '2026').replace('profe ponto sed ponto s c ponto gov ponto b r', 'profe.sed.sc.gov.br')
     return t
 
 
@@ -173,5 +201,5 @@ def montar(tid):
 
 if __name__ == '__main__':
     asyncio.run(vinhetas())
-    for tid in (sys.argv[1:] or CENAS):
+    for tid in (sys.argv[1:] or [k for k in CENAS]):
         montar(tid)

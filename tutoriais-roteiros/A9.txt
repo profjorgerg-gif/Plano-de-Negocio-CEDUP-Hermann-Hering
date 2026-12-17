@@ -1,0 +1,17 @@
+[Vinheta]
+Olá! Neste vídeo você vai enviar as seções para a revisão do professor.
+
+[Botão Enviar para revisão]
+Quando terminar uma seção, clique em "Enviar para revisão do professor".
+
+[Situação aguardando revisão]
+A seção fica laranja, aguardando revisão. Se precisar mudar alguma coisa antes, clique em "Retirar da revisão".
+
+[Comentários do professor]
+Os comentários do professor aparecem em "Orientações e comentários", no fim da seção.
+
+[Resposta ao comentário]
+Se a seção ficar vermelha, com a situação "Revisar", faça os ajustes, responda ao comentário e envie a seção novamente.
+
+[Próximo tutorial]
+No próximo vídeo, você vai gerar o documento final do plano. Bom trabalho!
