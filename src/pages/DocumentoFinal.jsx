@@ -152,6 +152,44 @@ function CorpoSecao({ secao, dados, numero, pendencias }) {
 export default function DocumentoFinal({ equipeId, voltar }) {
   const [estado, setEstado] = useState(null);
   const [pendencias, setPendencias] = useState(false);
+  // visualização: 1 ou 2 páginas lado a lado; zoom em % ou "ajustar" à largura da janela
+  const lerPref = (k, padrao) => {
+    try {
+      return localStorage.getItem(k) || padrao;
+    } catch (e) {
+      return padrao;
+    }
+  };
+  const [paginas, setPaginas] = useState(() => lerPref('pn-doc-paginas', '1'));
+  const [zoom, setZoom] = useState(() => lerPref('pn-doc-zoom', 'ajustar'));
+  const [largura, setLargura] = useState(window.innerWidth);
+  const [altura, setAltura] = useState(window.innerHeight);
+  useEffect(() => {
+    const r = () => {
+      setLargura(window.innerWidth);
+      setAltura(window.innerHeight);
+    };
+    window.addEventListener('resize', r);
+    return () => window.removeEventListener('resize', r);
+  }, []);
+  useEffect(() => {
+    try {
+      localStorage.setItem('pn-doc-paginas', paginas);
+      localStorage.setItem('pn-doc-zoom', String(zoom));
+    } catch (e) {}
+  }, [paginas, zoom]);
+  const A4 = 793.7; // 210 mm em pixels
+  const larguraConteudo = paginas === '2' ? A4 * 2 + 24 : A4;
+  const A4_ALT = 1122.5; // 297 mm em pixels
+  const zLargura = Math.min(1.5, Math.max(0.3, (largura - 48) / larguraConteudo));
+  const zPagina = Math.min(zLargura, Math.max(0.3, (altura - 110) / A4_ALT));
+  const escala = zoom === 'ajustar' ? zPagina : zoom === 'largura' ? zLargura : Number(zoom) / 100;
+  const passo = (d) => {
+    const atual = Math.round(escala * 100);
+    const lista = [30, 40, 50, 60, 70, 80, 90, 100, 110, 125, 150, 175, 200];
+    const prox = d > 0 ? lista.find((z) => z > atual) || 200 : [...lista].reverse().find((z) => z < atual) || 30;
+    setZoom(String(prox));
+  };
 
   useEffect(() => {
     (async () => {
@@ -182,12 +220,24 @@ export default function DocumentoFinal({ equipeId, voltar }) {
           <input type="checkbox" checked={pendencias} onChange={(e) => setPendencias(e.target.checked)} /> Mostrar campos não
           preenchidos
         </label>
+        <div className="grupo-botoes" role="group" aria-label="Páginas">
+          <button className={paginas === '1' ? 'ativo' : ''} onClick={() => setPaginas('1')} title="Uma página por vez">1 página</button>
+          <button className={paginas === '2' ? 'ativo' : ''} onClick={() => setPaginas('2')} title="Duas páginas lado a lado">2 páginas</button>
+        </div>
+        <div className="grupo-botoes" role="group" aria-label="Zoom">
+          <button onClick={() => passo(-1)} title="Diminuir">−</button>
+          <span className="zoom-valor">{Math.round(escala * 100)}%</span>
+          <button onClick={() => passo(1)} title="Aumentar">+</button>
+          <button className={zoom === 'ajustar' ? 'ativo' : ''} onClick={() => setZoom('ajustar')} title="Mostrar a página inteira na janela">Página inteira</button>
+          <button className={zoom === 'largura' ? 'ativo' : ''} onClick={() => setZoom('largura')} title="Ajustar à largura da janela">Largura</button>
+          <button className={zoom === '100' ? 'ativo' : ''} onClick={() => setZoom('100')} title="Tamanho real">100%</button>
+        </div>
         <button className="pri" onClick={() => window.print()}>
           Imprimir / salvar em PDF
         </button>
       </div>
 
-      <div className="documento">
+      <div className={'documento' + (paginas === '2' ? ' duas' : '')} style={{ zoom: escala }}>
         <section className="pagina capa">
           <Cabecalho />
           <div className="capa-titulo">

@@ -224,8 +224,18 @@ button.pequeno { padding: 6px 11px; font-size: 13.5px; white-space: nowrap; }
 .documento-wrap { background: #e5e7eb; min-height: 100vh; padding-bottom: 40px; }
 .doc-barra { position: sticky; top: 0; background: #fff; display: flex; gap: 16px; align-items: center; justify-content: center; padding: 10px; border-bottom: 1px solid var(--borda); z-index: 3; }
 .doc-barra label { display: flex; gap: 6px; align-items: center; font-size: 14px; }
+.doc-barra { flex-wrap: wrap; }
+.grupo-botoes { display: flex; align-items: center; border: 1px solid #c8cbe6; border-radius: 7px; overflow: hidden; background: #fff; }
+.grupo-botoes button { border: none; border-radius: 0; background: #fff; color: var(--azul); padding: 7px 11px; font-size: 14px; border-right: 1px solid #e3e6f3; }
+.grupo-botoes button:last-child { border-right: none; }
+.grupo-botoes button:hover { background: var(--azul-claro); }
+.grupo-botoes button.ativo { background: var(--azul); color: #fff; }
+.zoom-valor { min-width: 52px; text-align: center; font-size: 13.5px; font-weight: 600; color: var(--texto); border-right: 1px solid #e3e6f3; padding: 7px 4px; }
+.documento.duas { width: calc(420mm + 24px); display: grid; grid-template-columns: 210mm 210mm; gap: 24px; align-items: start; }
+.documento.duas > section { margin: 0; }
+
 .doc-barra input { width: auto; }
-.documento { width: 210mm; max-width: 100%; margin: 24px auto; font-family: 'Times New Roman', Times, serif; font-size: 12pt; line-height: 1.5; color: #000; }
+.documento { width: 210mm; margin: 24px auto; font-family: 'Times New Roman', Times, serif; font-size: 12pt; line-height: 1.5; color: #000; }
 /* cada página/seção é uma folha A4 separada na tela */
 .documento > section { background: #fff; box-sizing: border-box; width: 100%; min-height: 297mm; padding: 30mm 20mm 20mm 30mm; margin: 0 0 24px; box-shadow: 0 4px 18px rgba(0,0,0,.14); overflow-wrap: break-word; }
 .documento h1, .documento h2, .documento h3 { font-family: inherit; color: #000; }
@@ -266,7 +276,7 @@ button.pequeno { padding: 6px 11px; font-size: 13.5px; white-space: nowrap; }
   body { background: #fff; }
   .nao-imprimir { display: none !important; }
   .documento-wrap { background: #fff; padding: 0; }
-  .documento { margin: 0; width: auto; max-width: none; }
+  .documento, .documento.duas { margin: 0; width: auto; max-width: none; zoom: 1 !important; display: block; }
   .documento > section { box-shadow: none; margin: 0; padding: 0; min-height: 0; width: auto; }
   .pagina { min-height: 245mm !important; }
   .documento > section:last-child { break-after: auto; }
@@ -276,8 +286,7 @@ button.pequeno { padding: 6px 11px; font-size: 13.5px; white-space: nowrap; }
   .painel, .editor { grid-template-columns: 1fr; }
   .nav-secoes { position: static; height: auto; }
   .conteudo { padding: 16px; }
-  .documento { width: 100%; margin: 12px 0; }
-  .documento > section { padding: 14mm 10mm; min-height: 0; }
+
 }
 
 /* ---------- v0.3 ---------- */
