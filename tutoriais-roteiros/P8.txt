@@ -1,0 +1,14 @@
+[Vinheta]
+Olá, professor! Neste vídeo você vai fazer o backup de uma turma.
+
+[Escolha da turma]
+No menu, clique em "Backup" e escolha a turma.
+
+[Baixar backup]
+Clique em "Baixar backup" para guardar a turma, a lista de alunos, as equipes e os planos completos.
+
+[Baixar Excel dos resultados]
+Clique em "Baixar Excel dos resultados" para ter, numa planilha, o progresso de cada equipe por disciplina e as seções aprovadas.
+
+[Restaurar turma]
+Se precisar recuperar uma turma, escolha o arquivo em "Restaurar o backup de uma turma" e clique em "Restaurar turma".

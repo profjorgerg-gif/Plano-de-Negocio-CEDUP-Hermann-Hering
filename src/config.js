@@ -70,6 +70,9 @@ export const pode = (u, acao) => {
     verServidores: ['Coordenador'],
     gerirTurmas: ['Coordenador', 'Professor'],
     excluirTurma: ['Coordenador'],
+    backupCompleto: ['Coordenador'],
+    encerrarAno: [],
+    restaurarCompleto: [],
   };
   return (regras[acao] || []).includes(t);
 };

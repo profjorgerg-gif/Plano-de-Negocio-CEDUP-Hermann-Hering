@@ -1,0 +1,14 @@
+[Vinheta]
+Olá! Neste vídeo você vai fazer o backup completo e encerrar o ano letivo.
+
+[Backup completo]
+Em "Baixar o backup completo", baixe o arquivo com todos os dados da plataforma e a planilha de resultados. Guarde os dois em local seguro.
+
+[Encerrar o ano letivo]
+No fim do ano, marque "Já baixei e guardei o backup deste ano" e clique em "Encerrar ano letivo e zerar". Para confirmar, digite a palavra encerrar.
+
+[Histórico]
+As turmas, os alunos, as equipes e os planos são apagados, mas os professores e os vínculos de conta Google ficam. O resumo do ano vai para o Histórico.
+
+[Restaurar um backup]
+Para consultar um ano anterior ou desfazer um encerramento, escolha o arquivo em "Restaurar um backup" e clique em "Restaurar backup".

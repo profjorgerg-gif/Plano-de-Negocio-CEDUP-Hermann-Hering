@@ -57,6 +57,13 @@ service cloud.firestore {
       allow delete: if admin();
     }
 
+    // Histórico dos anos letivos encerrados (resumo, sem dados completos)
+    match /historico/{id} {
+      allow read: if professor();
+      allow create: if admin();
+      allow delete: if admin();
+    }
+
     // Turmas: professores criam; alunos leem para localizar pelo código.
     match /turmas/{tid} {
       allow read: if logado();

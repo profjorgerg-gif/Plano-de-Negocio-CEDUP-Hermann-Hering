@@ -2,7 +2,7 @@
 import asyncio, os
 from playwright.async_api import async_playwright
 
-URL = 'http://localhost:8770/'
+URL = 'http://localhost:8771/'
 OUT = '/home/claude/videos/telas'
 os.makedirs(OUT, exist_ok=True)
 

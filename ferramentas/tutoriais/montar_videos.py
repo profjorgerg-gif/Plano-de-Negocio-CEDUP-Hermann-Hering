@@ -36,6 +36,9 @@ TITULOS = {
     'P7': ('Trilha do professor', 'Documento final: conferir e imprimir'),
     'C1': ('Administração', 'Cadastrar professores e coordenadores'),
     'C2': ('Administração', 'Turma de exemplo e exclusão de turmas'),
+    'A11': ('Trilha do aluno', 'Backup do plano: guardar e restaurar'),
+    'P8': ('Trilha do professor', 'Backup da turma e planilha de resultados'),
+    'C3': ('Administração', 'Backup completo e encerramento do ano letivo'),
     'FIMA': ('Trilha do aluno', 'Você concluiu a trilha do aluno'),
     'FIMP': ('Trilha do professor', 'Você concluiu a trilha do professor'),
 }
@@ -60,6 +63,9 @@ CENAS = {
     'P7': ['titulo', 'P7-02', 'P7-03', 'P7-04', 'fim:FIMP'],
     'C1': ['titulo', 'C1-02', 'C1-03', 'C1-04', 'C1-05', 'C1-06'],
     'C2': ['titulo', 'C2-02', 'C2-03', 'C2-04'],
+    'A11': ['titulo', 'A11-02', 'A11-03', 'A11-04', 'A11-05'],
+    'P8': ['titulo', 'P8-02', 'P8-03', 'P8-04', 'P8-05'],
+    'C3': ['titulo', 'C3-02', 'C3-03', 'C3-04', 'C3-05'],
 }
 
 def b64(p):
@@ -112,7 +118,7 @@ def ler_roteiro(tid):
 
 def para_tela(texto):
     """Texto da legenda: desfaz as grafias escritas para a pronúncia."""
-    t = texto.replace('P D F', 'PDF').replace('P P F N', 'PPFN').replace('V P L', 'VPL').replace('T I R', 'TIR').replace('dois mil e vinte e seis', '2026').replace('profe ponto sed ponto s c ponto gov ponto b r', 'profe.sed.sc.gov.br')
+    t = texto.replace('P D F', 'PDF').replace('P P F N', 'PPFN').replace('V P L', 'VPL').replace('T I R', 'TIR').replace('dois mil e vinte e seis', '2026').replace('digite a palavra encerrar', 'digite a palavra ENCERRAR').replace('profe ponto sed ponto s c ponto gov ponto b r', 'profe.sed.sc.gov.br')
     return t
 
 

@@ -1,0 +1,14 @@
+[Vinheta]
+Olá! Neste vídeo você vai guardar uma cópia de segurança do plano da sua equipe.
+
+[Menu Backup]
+No menu, clique em "Backup".
+
+[Botão Baixar backup]
+Clique em "Baixar backup". O arquivo traz tudo o que a equipe preencheu, a situação das seções e os comentários do professor. Guarde em local seguro, como o Google Drive ou um pen drive.
+
+[Restaurar um backup]
+Se alguma coisa for apagada por engano, escolha o arquivo em "Restaurar um backup" e clique em "Restaurar backup". Atenção: o conteúdo atual do plano é substituído pelo do arquivo.
+
+[Encerramento]
+Faça um backup sempre que terminar uma etapa importante do trabalho. Bom trabalho!

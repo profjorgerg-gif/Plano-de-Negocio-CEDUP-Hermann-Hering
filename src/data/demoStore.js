@@ -291,3 +291,61 @@ export async function comentar(equipeId, secaoId, comentario) {
   (p.comentarios[secaoId] ||= []).push({ ...comentario, data: agora() });
   gravar(d);
 }
+
+// ---------- backup, restauração e encerramento do ano letivo ----------
+const copia = (x) => JSON.parse(JSON.stringify(x));
+export async function exportarPlano(equipeId) {
+  return { equipe: copia(await obterEquipe(equipeId)), plano: await obterPlano(equipeId) };
+}
+export async function exportarTurma(turmaId) {
+  const d = db();
+  const turma = d.turmas.find((t) => t.id === turmaId);
+  const equipes = d.equipes.filter((e) => e.turmaId === turmaId);
+  return copia({
+    turmas: [{ ...turma, alunos: Object.values(d.alunos[turmaId] || {}) }],
+    equipes,
+    planos: Object.fromEntries(equipes.map((e) => [e.id, d.planos[e.id]])),
+  });
+}
+export async function exportarTudo() {
+  const d = db();
+  const partes = await Promise.all(d.turmas.map((t) => exportarTurma(t.id)));
+  return copia({
+    turmas: partes.flatMap((p) => p.turmas),
+    equipes: partes.flatMap((p) => p.equipes),
+    planos: Object.assign({}, ...partes.map((p) => p.planos)),
+    servidores: Object.values(d.servidores),
+    historico: d.historico || [],
+  });
+}
+export async function restaurarBackup(b, { servidores = false } = {}) {
+  const d = db();
+  (b.turmas || []).forEach((t) => {
+    const { alunos = [], ...turma } = t;
+    d.turmas = d.turmas.filter((x) => x.id !== t.id).concat({ ...turma, totalAlunos: alunos.length || turma.totalAlunos || 0 });
+    d.alunos[t.id] = Object.fromEntries(alunos.map((a) => [a.matricula, a]));
+  });
+  (b.equipes || []).forEach((e) => (d.equipes = d.equipes.filter((x) => x.id !== e.id).concat(e)));
+  Object.entries(b.planos || {}).forEach(([id, p]) => (d.planos[id] = p));
+  if (servidores) (b.servidores || []).forEach((s) => (d.servidores[s.matricula] = s));
+  gravar(d);
+  return { turmas: (b.turmas || []).length, equipes: (b.equipes || []).length };
+}
+export async function restaurarPlano(equipeId, plano) {
+  const d = db();
+  const p = garantir(d, equipeId);
+  Object.assign(p, { dados: plano.dados || {}, status: plano.status || {}, comentarios: plano.comentarios || {}, atualizadoEm: agora() });
+  gravar(d);
+}
+export async function listarHistorico() {
+  return [...(db().historico || [])].reverse();
+}
+export async function encerrarAnoLetivo(resumo) {
+  const d = db();
+  (d.historico ||= []).push({ id: 'h-' + id(), ...resumo, encerradoEm: agora(), encerradoPor: 'demo' });
+  d.turmas = [];
+  d.equipes = [];
+  d.planos = {};
+  d.alunos = {};
+  gravar(d);
+}

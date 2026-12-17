@@ -65,3 +65,11 @@ export const buscarAluno = call('buscarAluno');
 export const meuVinculoAluno = call('meuVinculoAluno');
 export const vincularAluno = call('vincularAluno');
 export const desvincularAluno = call('desvincularAluno');
+
+export const exportarPlano = call('exportarPlano');
+export const exportarTurma = call('exportarTurma');
+export const exportarTudo = call('exportarTudo');
+export const restaurarBackup = call('restaurarBackup');
+export const restaurarPlano = call('restaurarPlano');
+export const listarHistorico = call('listarHistorico');
+export const encerrarAnoLetivo = call('encerrarAnoLetivo');

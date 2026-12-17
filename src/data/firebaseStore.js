@@ -244,3 +244,82 @@ export async function comentar(equipeId, secaoId, comentario) {
     [`comentarios.${secaoId}`]: arrayUnion({ ...comentario, data: agora() }),
   });
 }
+
+// ---------- backup, restauração e encerramento do ano letivo ----------
+async function gravarEmLotes(ops) {
+  for (let i = 0; i < ops.length; i += 400) {
+    const b = writeBatch(db);
+    ops.slice(i, i + 400).forEach((op) => (op.tipo === 'del' ? b.delete(op.ref) : b.set(op.ref, op.dados)));
+    await b.commit();
+  }
+}
+const semId = ({ id, ...resto }) => resto;
+
+export async function exportarPlano(equipeId) {
+  const [equipe, plano] = await Promise.all([obterEquipe(equipeId), obterPlano(equipeId)]);
+  return { equipe, plano };
+}
+export async function exportarTurma(turmaId) {
+  const [turma, alunos, equipes] = await Promise.all([obterTurma(turmaId), listarAlunos(turmaId), listarEquipes(turmaId)]);
+  const planos = {};
+  await Promise.all(equipes.map(async (e) => (planos[e.id] = await obterPlano(e.id))));
+  return { turmas: [{ ...turma, alunos }], equipes, planos };
+}
+export async function exportarTudo() {
+  const turmas = await listarTurmas();
+  const partes = await Promise.all(turmas.map((t) => exportarTurma(t.id)));
+  const servidores = await listarServidores().catch(() => []);
+  const historico = await listarHistorico().catch(() => []);
+  return {
+    turmas: partes.flatMap((p) => p.turmas),
+    equipes: partes.flatMap((p) => p.equipes),
+    planos: Object.assign({}, ...partes.map((p) => p.planos)),
+    servidores,
+    historico,
+  };
+}
+// Recoloca turmas, alunos, equipes e planos de um backup (mesmo id = substitui).
+export async function restaurarBackup(b, { servidores = false } = {}) {
+  const ops = [];
+  (b.turmas || []).forEach((t) => {
+    const { alunos = [], ...turma } = t;
+    ops.push({ ref: doc(db, 'turmas', t.id), dados: { ...semId(turma), totalAlunos: alunos.length || turma.totalAlunos || 0 } });
+    alunos.forEach((a) => ops.push({ ref: doc(db, 'turmas', t.id, 'alunos', a.matricula), dados: semId(a) }));
+  });
+  (b.equipes || []).forEach((e) => ops.push({ ref: doc(db, 'equipes', e.id), dados: semId(e) }));
+  Object.entries(b.planos || {}).forEach(([id, p]) => {
+    const eq = (b.equipes || []).find((e) => e.id === id);
+    ops.push({ ref: doc(db, 'planos', id), dados: { ...p, equipeId: id, membrosUids: eq?.membrosUids || p.membrosUids || [] } });
+  });
+  if (servidores) (b.servidores || []).forEach((s) => ops.push({ ref: doc(db, 'servidores', s.matricula), dados: semId(s) }));
+  await gravarEmLotes(ops);
+  return { turmas: (b.turmas || []).length, equipes: (b.equipes || []).length };
+}
+// O aluno recoloca no plano da sua equipe os dados de um backup do plano.
+export async function restaurarPlano(equipeId, plano) {
+  await updateDoc(doc(db, 'planos', equipeId), {
+    dados: plano.dados || {},
+    status: plano.status || {},
+    comentarios: plano.comentarios || {},
+    atualizadoEm: agora(),
+  });
+}
+export async function listarHistorico() {
+  return lista(await getDocs(collection(db, 'historico'))).sort((a, b) => (b.encerradoEm || '').localeCompare(a.encerradoEm || ''));
+}
+// Apaga turmas, alunos, equipes e planos; guarda o resumo do ano no histórico.
+// Professores, coordenação e vínculos de conta Google são mantidos.
+export async function encerrarAnoLetivo(resumo) {
+  const tudo = await exportarTudo();
+  await addDoc(collection(db, 'historico'), { ...resumo, encerradoEm: agora(), encerradoPor: auth.currentUser?.email || '' });
+  const ops = [];
+  tudo.turmas.forEach((t) => {
+    (t.alunos || []).forEach((a) => ops.push({ tipo: 'del', ref: doc(db, 'turmas', t.id, 'alunos', a.matricula) }));
+    ops.push({ tipo: 'del', ref: doc(db, 'turmas', t.id) });
+  });
+  tudo.equipes.forEach((e) => {
+    ops.push({ tipo: 'del', ref: doc(db, 'planos', e.id) });
+    ops.push({ tipo: 'del', ref: doc(db, 'equipes', e.id) });
+  });
+  await gravarEmLotes(ops);
+}

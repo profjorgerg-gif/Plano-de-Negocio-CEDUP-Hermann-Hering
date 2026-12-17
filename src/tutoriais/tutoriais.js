@@ -115,6 +115,17 @@ export const TUTORIAIS = [
     ],
   },
 
+  {
+    id: 'A11', trilha: 'aluno', duracao: '1 min', video: true,
+    titulo: 'Backup do plano: guardar e restaurar',
+    passos: [
+      'No menu, clique em "Backup".',
+      'Clique em "Baixar backup (.json)" e guarde o arquivo em local seguro (Google Drive, pen drive).',
+      'Para recuperar o plano, escolha o arquivo em "Restaurar um backup" e clique em "Restaurar backup".',
+      'Atenção: a restauração substitui o conteúdo atual do plano da equipe.',
+    ],
+  },
+
   // -------------------------- PROFESSOR --------------------------
   {
     id: 'P1', trilha: 'professor', duracao: '1 min', video: true,
@@ -186,6 +197,17 @@ export const TUTORIAIS = [
     ],
   },
 
+  {
+    id: 'P8', trilha: 'professor', duracao: '1 min', video: true,
+    titulo: 'Backup da turma e planilha de resultados',
+    passos: [
+      'No menu, clique em "Backup" e escolha a turma.',
+      'Clique em "Baixar backup (.json)" para guardar a turma, os alunos, as equipes e os planos.',
+      'Clique em "Baixar Excel dos resultados" para ter o progresso de cada equipe por disciplina.',
+      'Para recuperar uma turma, escolha o arquivo em "Restaurar o backup de uma turma".',
+    ],
+  },
+
   // ---------------------------- ADMIN ----------------------------
   {
     id: 'C1', trilha: 'admin', duracao: '2 min', video: true,
@@ -205,6 +227,17 @@ export const TUTORIAIS = [
       'Em Turmas, clique em "+ Criar turma de exemplo (Aura Glow)" para mostrar um plano preenchido.',
       'Ao fim do semestre, abra a turma e clique em "Excluir turma" (apaga alunos, equipes e planos).',
       'Antes de excluir, salve em PDF os documentos finais que quiser guardar.',
+    ],
+  },
+  {
+    id: 'C3', trilha: 'admin', duracao: '1,5 min', video: true,
+    titulo: 'Backup completo e encerramento do ano letivo',
+    passos: [
+      'No menu, clique em "Backup".',
+      'Em "Baixar o backup completo", baixe o arquivo (.json) e a planilha de resultados e guarde em local seguro.',
+      'No fim do ano, marque "Já baixei e guardei o backup deste ano" e clique em "Encerrar ano letivo e zerar". Digite ENCERRAR para confirmar.',
+      'Turmas, alunos, equipes e planos são apagados; professores e vínculos de conta Google ficam. O resumo do ano vai para o Histórico.',
+      'Para consultar um ano anterior ou desfazer um encerramento, use "Restaurar um backup".',
     ],
   },
 ];

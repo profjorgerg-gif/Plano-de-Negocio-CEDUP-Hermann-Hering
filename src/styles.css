@@ -338,3 +338,26 @@ button.ajuda:hover { background: var(--azul); color: #fff; }
 .passos li { line-height: 1.45; }
 .check-assistido { display: flex; align-items: center; gap: 6px; margin-right: auto; font-size: 14px; }
 .check-assistido input { width: auto; }
+
+/* ---------- backup ---------- */
+.painel-backup { max-width: 1250px; margin: 0 auto; padding: 24px; }
+.painel-backup h2 { color: var(--azul); margin-bottom: 4px; }
+.bk-grade { display: grid; gap: 16px; margin: 16px 0; }
+.bk-grade.tres { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+.bk-grade.dois { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.bk-cartao { background: #fff; border: 1px solid var(--borda); border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.bk-cartao h3 { margin: 0; font-size: 18px; }
+.bk-cartao p { margin: 0; color: #475569; line-height: 1.5; font-size: 14.5px; }
+.bk-cartao select { max-width: 100%; }
+.bk-arquivo { display: flex; align-items: center; gap: 10px; border: 1px solid #cfd4e0; border-radius: 8px; padding: 6px; width: 100%; cursor: pointer; background: #fff; }
+.bk-arquivo input { display: none; }
+.bk-botao-arq { background: var(--azul-claro); color: var(--azul); border-radius: 6px; padding: 6px 10px; font-weight: 600; font-size: 14px; white-space: nowrap; }
+.bk-nome-arq { font-size: 13.5px; color: var(--suave); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bk-check { display: flex; align-items: center; gap: 8px; font-size: 14.5px; }
+.bk-check input { width: auto; }
+button.perigo-cheio { background: var(--vermelho); color: #fff; }
+button.perigo-cheio:hover:not(:disabled) { background: #a51f1f; }
+.bk-sub { color: var(--azul); margin: 26px 0 6px; }
+.bk-hist { background: #fff; border: 1px solid var(--borda); border-radius: 10px; padding: 10px 14px; margin-bottom: 8px; }
+.bk-hist summary { cursor: pointer; font-weight: 600; }
+.bk-hist-turma { margin-top: 12px; display: grid; gap: 6px; }

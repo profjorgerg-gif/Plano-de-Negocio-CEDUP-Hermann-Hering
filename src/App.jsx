@@ -3,6 +3,7 @@ import { onAuth, sair } from './data/store.js';
 import { MODO_DEMO, pode } from './config.js';
 import PainelServidores from './pages/PainelServidores.jsx';
 import PaginaTutoriais from './tutoriais/Tutoriais.jsx';
+import PainelBackup from './pages/PainelBackup.jsx';
 import Login from './pages/Login.jsx';
 import PainelProfessor from './pages/PainelProfessor.jsx';
 import PainelAluno from './pages/PainelAluno.jsx';
@@ -42,6 +43,7 @@ export default function App() {
               {usuario.papel === 'professor' ? 'Turmas' : 'Meus planos'}
             </button>
             <button className={tela.nome === 'tutoriais' ? 'ativo' : ''} onClick={() => setTela({ nome: 'tutoriais' })}>Tutoriais</button>
+            <button className={tela.nome === 'backup' ? 'ativo' : ''} onClick={() => setTela({ nome: 'backup' })}>Backup</button>
             {pode(usuario, 'verServidores') && (
               <button className={tela.nome === 'servidores' ? 'ativo' : ''} onClick={() => setTela({ nome: 'servidores' })}>Professores</button>
             )}
@@ -58,7 +60,9 @@ export default function App() {
         </div>
       </header>
       <main>
-        {tela.nome === 'tutoriais' ? (
+        {tela.nome === 'backup' ? (
+          <PainelBackup usuario={usuario} />
+        ) : tela.nome === 'tutoriais' ? (
           <PaginaTutoriais usuario={usuario} />
         ) : tela.nome === 'servidores' ? (
           <PainelServidores usuario={usuario} />
