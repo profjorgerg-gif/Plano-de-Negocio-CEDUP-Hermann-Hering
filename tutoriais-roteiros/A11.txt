@@ -12,3 +12,6 @@ Se alguma coisa for apagada por engano, escolha o arquivo em "Restaurar um backu
 
 [Encerramento]
 Faça um backup sempre que terminar uma etapa importante do trabalho. Bom trabalho!
+
+[Encerramento da trilha]
+Você concluiu a trilha do aluno. Bom trabalho e sucesso no seu plano de negócio!

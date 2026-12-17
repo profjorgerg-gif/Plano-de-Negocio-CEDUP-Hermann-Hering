@@ -10,5 +10,5 @@ Marque "Mostrar campos não preenchidos" para ver, em laranja, o que a equipe ai
 [Imprimir ou salvar em PDF]
 Para guardar ou imprimir, clique em "Imprimir ou salvar em P D F". O documento sai com o cabeçalho do CEDUP e com as margens da ABNT.
 
-[Encerramento da trilha]
-Você concluiu a trilha do professor. Bom trabalho com as suas turmas!
+[Próximo tutorial]
+No próximo vídeo, você vai fazer o backup da turma e baixar a planilha de resultados.

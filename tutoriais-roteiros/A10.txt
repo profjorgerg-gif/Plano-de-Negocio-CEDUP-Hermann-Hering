@@ -13,5 +13,5 @@ Use "1 página" ou "2 páginas" e os botões de tamanho para ler com conforto.
 [Imprimir ou salvar em PDF]
 Para entregar, clique em "Imprimir ou salvar em P D F" e, na janela do navegador, escolha "Salvar como P D F". O documento sai com o cabeçalho do CEDUP e com as margens da ABNT.
 
-[Encerramento da trilha]
-Você concluiu a trilha do aluno. Bom trabalho e sucesso no seu plano de negócio!
+[Próximo tutorial]
+No próximo vídeo, você vai aprender a guardar uma cópia de segurança do seu plano. Até lá!
