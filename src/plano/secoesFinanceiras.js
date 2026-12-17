@@ -7,6 +7,7 @@
 // =====================================================================
 import { n, idLinha } from '../financeiro/adaptador.js';
 import { TABELA_SIMPLES } from '../financeiro/calculos.js';
+import { sugestoes, TIPO_SIMPLES, MESES } from './segmentos.js';
 
 const CATEGORIAS = ['Máquinas', 'Equipamentos', 'Equipamentos de Informática', 'Móveis', 'Utensílios', 'Veículos', 'Instalações/Reformas', 'Sistema', 'Outros'];
 const legalizacaoParaM3 = (dados, ctx) => {
@@ -28,12 +29,28 @@ const sociosParaM9 = (dados, ctx) => {
   return { ...dados, prolabore: [...atuais, ...novas] };
 };
 
+
+// Sugestões do segmento: incluem só os nomes que ainda não estão na tabela (a equipe completa os valores).
+const segDe = (ctx) => ctx.D.identificacao?.segmento || '';
+const igual = (a, b) => String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase();
+const sugerir = (tabela, bloco, chave, montar) => (dados, ctx) => {
+  const atuais = dados[tabela] || [];
+  const novas = sugestoes(segDe(ctx))[bloco]
+    .filter((x) => !atuais.some((a) => igual(a[chave], Array.isArray(x) ? x[0] : x)))
+    .map((x) => ({ id: 'sg-' + Math.random().toString(36).slice(2, 8), ...montar(x) }));
+  return { ...dados, [tabela]: [...atuais, ...novas] };
+};
+const ajudaSeg = 'Traz nomes típicos do segmento escolhido na Identificação do negócio. São só sugestões: exclua o que não serve e complete quantidades e valores.';
+const fx = (v) => (Math.round(v * 10) / 10).toLocaleString('pt-BR');
+const situacao = (v, min, max) => (v === null || !Number.isFinite(v) ? '—' : v < min ? 'abaixo da faixa' : max !== undefined && v > max ? 'acima da faixa' : 'dentro da faixa');
+
 export const SECOES_FINANCEIRAS = [
   {
     id: 'fin_m1', titulo: '1. Investimentos fixos', disciplina: 'FIN',
     orientacao: 'Bens que a empresa precisa comprar para funcionar: máquinas, equipamentos, móveis, utensílios e veículos. Combine com a estrutura física e o layout da seção de Produção.',
     formula: 'Total = Σ (Quantidade × Valor unitário)',
     campos: [
+      { id: 'sugerir', label: 'Sugerir bens típicos do segmento', tipo: 'acao', executar: sugerir('itens', 'm1', 'nome', ([nome, categoria]) => ({ nome, categoria })), ajuda: ajudaSeg },
       {
         id: 'itens', label: 'Bens', tipo: 'tabela', totais: ['total'],
         colunas: [
@@ -55,6 +72,7 @@ export const SECOES_FINANCEIRAS = [
       { id: 'prazoVendasDias', label: 'Prazo médio de vendas (dias)', tipo: 'numero', largura: 'quarto' },
       { id: 'prazoEstoqueDias', label: 'Prazo médio de estoque (dias)', tipo: 'numero', largura: 'quarto' },
       { id: 'prazoComprasDias', label: 'Prazo médio de compras (dias)', tipo: 'numero', largura: 'quarto' },
+      { id: 'prazosSeg', label: 'Prazos típicos do segmento (referência)', tipo: 'info', texto: (d, c) => { const r = c.refs; return `Vendas de ${r.pvMin} a ${r.pvMax} dias · estoque de ${r.peMin} a ${r.peMax} dias · compras até ${r.pcMax} dias (empresa nova)${c.segmento ? '' : ' — referência geral; escolha o segmento na Identificação'}`; } },
       { id: 'nld', label: 'Necessidade líquida (dias)', tipo: 'calc', largura: 'quarto', formato: 'num0', calc: (d, c) => c.calc.necessidadeLiquidaDias },
       { id: 'diario', label: 'Custo total diário', tipo: 'calc', largura: 'quarto', formato: 'moeda', calc: (d, c) => c.calc.custoTotalDiario },
       { id: 'caixa', label: 'Caixa mínimo', tipo: 'calc', largura: 'quarto', formato: 'moeda', calc: (d, c) => c.calc.caixaMinimo },
@@ -66,6 +84,7 @@ export const SECOES_FINANCEIRAS = [
     orientacao: 'Gastos feitos antes de a empresa começar a vender: legalização, reformas, divulgação de lançamento, treinamentos. Os custos de abertura podem ser trazidos da seção "Contrato social e legalização".',
     formula: 'Total = Σ dos gastos pré-operacionais',
     campos: [
+      { id: 'sugerir', label: 'Sugerir gastos típicos do segmento', tipo: 'acao', executar: sugerir('itens', 'm3', 'nome', (nome) => ({ nome })), ajuda: ajudaSeg },
       { id: 'importar', label: 'Trazer os custos da tabela de legalização', tipo: 'acao', executar: legalizacaoParaM3, ajuda: 'Inclui as etapas com custo da seção Contrato social e legalização que ainda não estão na tabela.' },
       {
         id: 'itens', label: 'Gastos pré-operacionais', tipo: 'tabela', totais: ['valor'],
@@ -96,6 +115,7 @@ export const SECOES_FINANCEIRAS = [
     orientacao: 'Estimativa da receita mensal: quantidade que a empresa espera vender por mês e preço de venda, de acordo com a pesquisa de mercado e a estratégia de preço do Marketing. Use o preço sugerido pelo mark-up no módulo 8 como referência.',
     formula: 'Faturamento = Σ (Quantidade × Preço de venda unitário)',
     campos: [
+      { id: 'sugerir', label: 'Sugerir categorias de produto do segmento', tipo: 'acao', executar: sugerir('itens', 'm5', 'nome', (nome) => ({ nome })), ajuda: 'Traz categorias típicas do segmento para a equipe detalhar em produtos ou serviços, com quantidade e preço.' },
       {
         id: 'itens', label: 'Produtos e serviços', tipo: 'tabela', totais: ['qtd', 'fat'],
         colunas: [
@@ -133,6 +153,7 @@ export const SECOES_FINANCEIRAS = [
     campos: [
       { id: 'modoImposto', label: 'Como calcular o imposto', tipo: 'selecao', largura: 'meia', opcoes: ['simples', 'manual'], rotulos: { simples: 'Simples Nacional (automático)', manual: 'Informar manualmente' } },
       { id: 'tipoAtividade', label: 'Tipo de atividade (Simples)', tipo: 'selecao', largura: 'meia', opcoes: Object.keys(TABELA_SIMPLES), rotulos: Object.fromEntries(Object.entries(TABELA_SIMPLES).map(([k, v]) => [k, `${v.nome} (${v.anexo})`])) },
+      { id: 'tipoSeg', label: 'Tipo de atividade típico do segmento', tipo: 'info', texto: (d, c) => (TIPO_SIMPLES[c.segmento] ? TABELA_SIMPLES[TIPO_SIMPLES[c.segmento]].nome + ' (' + TABELA_SIMPLES[TIPO_SIMPLES[c.segmento]].anexo + ') — confira com o CNAE da empresa' : 'Escolha o segmento na Identificação do negócio') },
       { id: 'pctImpostos', label: 'Impostos sobre vendas (%) — só no modo manual', tipo: 'percentual', largura: 'meia' },
       { id: 'pctComissao', label: 'Comissões e taxas (%)', tipo: 'percentual', largura: 'meia' },
       { id: 'aliquota', label: 'Alíquota de imposto usada', tipo: 'calc', largura: 'terco', formato: 'pct', calc: (d, c) => c.lanc.m7.pctImpostos },
@@ -185,6 +206,7 @@ export const SECOES_FINANCEIRAS = [
       { id: 'regimeEncargos', label: 'Regime para os encargos', tipo: 'selecao', largura: 'meia', opcoes: ['simples', 'lucroReal'], rotulos: { simples: 'Simples Nacional', lucroReal: 'Lucro Real / Presumido' } },
       { id: 'pctEnc', label: 'Encargos sobre a folha', tipo: 'info', largura: 'meia', texto: (d, c) => `${c.pctEncargos.toFixed(2).replace('.', ',')}% (grupos A, B, C e D)` },
       { id: 'importar', label: 'Trazer os cargos do quadro de pessoal', tipo: 'acao', executar: quadroParaM9 },
+      { id: 'sugerir', label: 'Sugerir funções típicas do segmento', tipo: 'acao', executar: sugerir('itens', 'm9', 'funcao', (funcao) => ({ funcao, qtd: '1' })), ajuda: ajudaSeg },
       {
         id: 'itens', label: 'Funcionários', tipo: 'tabela', totais: ['qtd', 'total'],
         colunas: [
@@ -224,6 +246,7 @@ export const SECOES_FINANCEIRAS = [
     orientacao: 'Gastos que não variam com as vendas: aluguel, água, energia, internet, contador, sistemas, divulgação. A mão de obra (módulo 9) e a depreciação (módulo 10) entram automaticamente.',
     formula: 'Custo fixo total = Σ custos fixos + Mão de obra + Depreciação',
     campos: [
+      { id: 'sugerir', label: 'Sugerir custos fixos típicos', tipo: 'acao', executar: sugerir('itens', 'm11', 'nome', (nome) => ({ nome })), ajuda: ajudaSeg },
       {
         id: 'itens', label: 'Custos fixos', tipo: 'tabela', totais: ['valor'],
         colunas: [
@@ -282,6 +305,22 @@ export const SECOES_FINANCEIRAS = [
       { id: 'res', label: 'Resultado operacional por mês', tipo: 'calc', largura: 'quarto', formato: 'moeda', calc: (d, c) => c.calc.resultadoOperacional },
       { id: 'prog', label: 'Módulos financeiros preenchidos', tipo: 'calc', largura: 'quarto', formato: 'pctInt', calc: (d, c) => c.calc.progresso },
       { id: 'alertas', label: 'Pontos de atenção', tipo: 'alertas' },
+      {
+        id: 'refSeg', label: 'Comparação com as referências do segmento', tipo: 'tabelaCalc',
+        colunas: [{ id: 'ind', label: 'Indicador', formato: 'texto' }, { id: 'plano', label: 'No plano', formato: 'texto' }, { id: 'faixa', label: 'Faixa típica do segmento', formato: 'texto' }, { id: 'sit', label: 'Situação', formato: 'texto' }],
+        linhas: (d, c) => {
+          const k = c.calc, r = c.refs, f = k.faturamento;
+          if (!(f > 0)) return [];
+          const cmv = (k.cmv / f) * 100, mo = (k.maoDeObra / f) * 100;
+          return [
+            { ind: 'Lucratividade', plano: fx(k.lucratividade) + '%', faixa: `${r.lucMin}% a ${r.lucMax}%`, sit: situacao(k.lucratividade, r.lucMin, r.lucMax) },
+            { ind: 'Rentabilidade (ao ano)', plano: fx(k.rentabilidade) + '%', faixa: `${r.rentMin}% a ${r.rentMax}%`, sit: situacao(k.rentabilidade, r.rentMin, r.rentMax) },
+            { ind: 'CMV sobre o faturamento', plano: fx(cmv) + '%', faixa: `a partir de ${r.cmvMin}%`, sit: situacao(cmv, r.cmvMin) },
+            { ind: 'Mão de obra sobre o faturamento', plano: fx(mo) + '%', faixa: `a partir de ${r.moMin}%`, sit: situacao(mo, r.moMin) },
+          ];
+        },
+        ajuda: 'Faixas didáticas de referência por segmento (adaptadas da Plataforma do Plano Financeiro). Fora da faixa não é erro: é um ponto para a equipe conferir e justificar.',
+      },
       { id: 'g1', label: 'Composição do investimento total', tipo: 'grafico', largura: 'meia', grafico: (d, c) => ({ tipo: 'pizza', dados: [['Investimentos fixos', c.calc.investFixo], ['Capital de giro', c.calc.capitalGiroTotal], ['Pré-operacionais', c.calc.investPreOp]] }) },
       { id: 'g2', label: 'Receita, custos e resultado mensal', tipo: 'grafico', largura: 'meia', grafico: (d, c) => ({ tipo: 'barras', dados: [['Receita', c.calc.faturamento], ['Custos variáveis', c.calc.custoVariavelTotal], ['Custos fixos', c.calc.custoFixoTotal], ['Resultado', c.calc.resultadoOperacional]] }) },
       {
@@ -313,11 +352,25 @@ export const SECOES_FINANCEIRAS = [
   },
   {
     id: 'fin_fluxo', titulo: '16. Fluxo de caixa, VPL e TIR', disciplina: 'FIN',
-    orientacao: 'Projeção do caixa a partir do investimento (mês 0) até o retorno, com o resultado de cada mês. O VPL usa a taxa mínima de atratividade (TMA): VPL positivo indica que o negócio paga a TMA e ainda gera valor.',
-    formula: 'Saldo acumulado = saldo anterior + resultado do mês\nVPL = Σ resultado do mês ÷ (1 + TMA mensal)^mês',
+    orientacao: 'Projeção do caixa a partir do investimento (mês 0) até o retorno, com o resultado de cada mês. Nos primeiros meses vale a curva de arranque (a empresa ainda está formando a clientela) e, se a equipe escolher, a sazonalidade do segmento. O VPL usa a taxa mínima de atratividade (TMA): VPL positivo indica que o negócio paga a TMA e ainda gera valor.',
+    formula: 'Receita do mês = Faturamento planejado × % do arranque × fator sazonal\nSaldo acumulado = saldo anterior + resultado do mês\nVPL = Σ resultado do mês ÷ (1 + TMA mensal)^mês',
     campos: [
       { id: 'crescimento', label: 'Crescimento das vendas no 1º ano (% ao mês)', tipo: 'percentual', largura: 'meia' },
       { id: 'tma', label: 'TMA — taxa mínima de atratividade (% ao ano)', tipo: 'percentual', largura: 'meia', placeholder: '12' },
+      { id: 'mesInicio', opcional: true, label: 'Mês de abertura da empresa', tipo: 'selecao', largura: 'terco', opcoes: MESES.map((_, i) => String(i + 1)), rotulos: Object.fromEntries(MESES.map((m, i) => [String(i + 1), m])), ajuda: 'Em branco, vale o mês do início das atividades (Identificação) ou janeiro.' },
+      { id: 'arranque', opcional: true, label: 'Curva de arranque nos primeiros meses', tipo: 'selecao', largura: 'terco', padrao: 'sim', opcoes: ['sim', 'nao'], rotulos: { sim: 'Considerar (recomendado)', nao: 'Não considerar' }, ajuda: 'Uma empresa nova não vende tudo o que planejou logo no 1º mês: a clientela se forma aos poucos.' },
+      { id: 'sazonalidade', opcional: true, label: 'Sazonalidade do segmento', tipo: 'selecao', largura: 'terco', padrao: 'nao', opcoes: ['nao', 'sim'], rotulos: { nao: 'Não considerar', sim: 'Considerar' }, ajuda: 'Meses mais fortes e mais fracos típicos do segmento, mantendo a média mensal do módulo 5.' },
+      { id: 'arr1', opcional: true, label: 'Faturamento do 1º mês (% do planejado)', tipo: 'percentual', largura: 'terco', placeholder: '40' },
+      { id: 'arr2', opcional: true, label: 'Faturamento do 2º mês (% do planejado)', tipo: 'percentual', largura: 'terco', placeholder: '60' },
+      { id: 'arr3', opcional: true, label: 'Faturamento do 3º mês (% do planejado)', tipo: 'percentual', largura: 'terco', placeholder: '80' },
+      { id: 'curvaUsada', label: 'Curva usada no fluxo', tipo: 'info', texto: (d, c) => {
+        const cv = c.curva;
+        if (!cv) return 'Sem curva: todos os meses com o faturamento planejado.';
+        const partes = [];
+        if (cv.arranque.length) partes.push('arranque ' + cv.arranque.map((x) => Math.round(x * 100) + '%').join(' → ') + ' → 100%');
+        if (cv.sazonal) partes.push(`sazonalidade de ${c.segmento || 'serviços (geral)'} a partir de ${MESES[(cv.mesInicio || 1) - 1].toLowerCase()}`);
+        return partes.join(' · ');
+      } },
       { id: 'ret', label: 'Retorno do investimento', tipo: 'info', largura: 'terco', texto: (d, c) => (c.resumo.mesRet ? `mês ${c.resumo.mesRet} (${(c.resumo.mesRet / 12).toFixed(1).replace('.', ',')} anos)` : 'não se paga em 10 anos') },
       { id: 'vpl', label: 'VPL', tipo: 'calc', largura: 'terco', formato: 'moeda', calc: (d, c) => c.vpl },
       { id: 'tir', label: 'TIR (ao ano)', tipo: 'info', largura: 'terco', texto: (d, c) => (c.tirAnual === null ? '—' : c.tirAnual.toFixed(1).replace('.', ',') + '%') },
@@ -326,6 +379,12 @@ export const SECOES_FINANCEIRAS = [
         colunas: [{ id: 'periodo', label: 'Período', formato: 'texto' }, { id: 'receita', label: 'Receita', formato: 'moeda' }, { id: 'custos', label: 'Custos', formato: 'moeda' }, { id: 'resultado', label: 'Resultado', formato: 'moeda' }, { id: 'saldo', label: 'Saldo acumulado', formato: 'moeda' }],
         linhas: (d, c) => (c.fluxoL.length ? [{ periodo: 'Início', receita: null, custos: null, resultado: c.fluxoL[0].resultado, saldo: c.fluxoL[0].saldo }, ...c.porAno.map((a) => ({ periodo: `Ano ${a.ano}`, ...a }))] : []),
       },
+      {
+        id: 'ano1', label: 'Fluxo de caixa mensal do 1º ano', tipo: 'tabelaCalc',
+        colunas: [{ id: 'periodo', label: 'Mês', formato: 'texto' }, { id: 'receita', label: 'Receita', formato: 'moeda' }, { id: 'custos', label: 'Custos', formato: 'moeda' }, { id: 'resultado', label: 'Resultado', formato: 'moeda' }, { id: 'saldo', label: 'Saldo acumulado', formato: 'moeda' }],
+        linhas: (d, c) => c.fluxoL.slice(1, 13).map((m) => ({ periodo: `${m.mes} · ${MESES[((c.curva?.mesInicio || 1) - 1 + m.mes - 1) % 12].slice(0, 3)}`, receita: m.receita, custos: m.custoVariavel + m.custoFixo, resultado: m.resultado, saldo: m.saldo })),
+      },
+      { id: 'grafAno1', label: 'Receita mensal no 1º ano', tipo: 'grafico', grafico: (d, c) => ({ tipo: 'barras', dados: c.fluxoL.slice(1, 13).map((m) => [`Mês ${m.mes}`, m.receita]) }) },
       { id: 'graf', label: 'Saldo acumulado ao fim de cada ano', tipo: 'grafico', grafico: (d, c) => ({ tipo: 'linha', dados: c.fluxoL.length ? [['Início', c.fluxoL[0].saldo], ...c.porAno.map((a) => [`Ano ${a.ano}`, a.saldo])] : [] }) },
     ],
   },

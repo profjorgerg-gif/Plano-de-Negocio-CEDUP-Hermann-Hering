@@ -46,13 +46,27 @@ export const DISCIPLINAS = {
 export const CURSOS = {
   POSMEDIO: {
     nome: 'Técnico em Administração — Pós-médio (noturno)',
+    curto: 'Pós-médio',
+    turno: 'Noturno',
+    periodicidade: 'semestral',
     disciplinas: ['GERAL', 'PRA', 'MKT', 'LOG', 'PROD', 'QUAL', 'CUST', 'FIN'],
   },
   EMIEP: {
     nome: 'Técnico em Administração — EMIEP (diurno)',
+    curto: 'EMIEP',
+    turno: 'Diurno',
+    periodicidade: 'anual',
+    // mesmas disciplinas por enquanto; ajustar quando a matriz do EMIEP for definida
     disciplinas: ['GERAL', 'PRA', 'MKT', 'LOG', 'PROD', 'QUAL', 'CUST', 'FIN'],
   },
 };
+export const cursoDe = (t) => CURSOS[t?.curso] || CURSOS.POSMEDIO;
+export const ehSemestral = (t) => cursoDe(t).periodicidade === 'semestral';
+export const semestreAtual = () => (new Date().getMonth() < 6 ? '1' : '2');
+// "2027/1" (pós-médio, semestral) ou "2027" (EMIEP, anual)
+export const periodoTurma = (t) => (ehSemestral(t) ? `${t?.ano || ''}/${t?.semestre || '1'}` : String(t?.ano || ''));
+export const periodoExtenso = (t) => (ehSemestral(t) ? `${t?.semestre || '1'}º semestre de ${t?.ano || ''}` : `ano letivo de ${t?.ano || ''}`);
+
 
 // Plataforma do Plano Financeiro, usada no módulo de Administração Financeira.
 export const PPFN_URL = 'https://ppfn.com.br';

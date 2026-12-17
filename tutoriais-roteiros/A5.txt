@@ -1,6 +1,12 @@
 [Vinheta]
 Olá! Neste vídeo você vai preencher a identificação do negócio.
 
+[Segmento do negócio]
+Comece escolhendo o segmento do negócio, por exemplo, semijoias e acessórios. Ele orienta as sugestões de itens do plano financeiro, as referências do segmento, a capacidade de produção e a sazonalidade do fluxo de caixa.
+
+[Logomarca]
+Se a equipe já tem a logomarca, clique em "Enviar imagem". A plataforma reduz a imagem antes de salvar, e ela aparece no documento final.
+
 [Campo CNPJ com os botões de gerar]
 O CNPJ da empresa é fictício. Clique em "Gerar numérico" ou em "Gerar alfanumérico", o novo formato usado pela Receita Federal desde julho de dois mil e vinte e seis. O número já sai com o dígito verificador válido.
 

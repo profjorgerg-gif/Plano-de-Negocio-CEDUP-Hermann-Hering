@@ -11,6 +11,8 @@
 // Campos/colunas "calc" são calculados automaticamente (somente leitura).
 // =====================================================================
 
+import { SEGMENTOS, CARACTERISTICAS } from './segmentos.js';
+import { TIPOS_ESPECIAIS, preenchidoEspecial } from './especiais.js';
 import { SECOES_FINANCEIRAS } from './secoesFinanceiras.js';
 
 export const num = (v) => {
@@ -106,6 +108,12 @@ export const SECOES = [
     campos: [
       { id: 'razaoSocial', label: 'Razão social', tipo: 'texto', largura: 'meia' },
       { id: 'nomeFantasia', label: 'Nome fantasia', tipo: 'texto', largura: 'meia' },
+      {
+        id: 'segmento', label: 'Segmento do negócio', tipo: 'selecao', largura: 'meia', opcoes: SEGMENTOS,
+        ajuda: 'Orienta as sugestões de itens, as referências do segmento, a capacidade de produção e a sazonalidade do fluxo de caixa.',
+      },
+      { id: 'caracteristicas', label: 'Características típicas do segmento', tipo: 'info', largura: 'meia', texto: (d) => CARACTERISTICAS[d.segmento] || 'Escolha o segmento ao lado.' },
+      { id: 'logomarca', label: 'Logomarca', tipo: 'imagem', max: 700, legenda: 'Logomarca da empresa', opcional: true },
       { id: 'endereco', label: 'Endereço completo (com CEP)', tipo: 'texto' },
       { id: 'cnpj', label: 'CNPJ (fictício)', tipo: 'texto', gerador: 'cnpj', largura: 'inteira', placeholder: '00.000.000/0001-00',
         ajuda: 'Desde julho/2026 a Receita também emite CNPJ alfanumérico (IN RFB nº 2.229/2024). Os dois formatos são válidos.' },
@@ -188,7 +196,7 @@ export const SECOES = [
     titulo: 'Pessoas e rotinas administrativas',
     disciplina: 'PRA',
     orientacao:
-      'Quadro de pessoal, organograma e as rotinas do escritório: quem faz, com que frequência e com qual documento ou ferramenta.',
+      'Quadro de pessoal, organograma e as rotinas do escritório: quem faz, com que frequência e com qual documento ou ferramenta. O organograma pode ser montado a partir do quadro de pessoal.',
     campos: [
       {
         id: 'quadro',
@@ -202,7 +210,8 @@ export const SECOES = [
           { id: 'subordinacao', label: 'Responde a', tipo: 'texto', largura: 130 },
         ],
       },
-      { id: 'organograma', label: 'Organograma (descreva a hierarquia ou cole o link da imagem)', tipo: 'textoLongo' },
+      { id: 'organogramaDiag', label: 'Organograma', tipo: 'organograma', legenda: 'Organograma da empresa' },
+      { id: 'organograma', label: 'Comentários sobre o organograma (opcional)', tipo: 'textoLongo', opcional: true },
       { id: 'rh', label: 'Recrutamento, seleção, treinamento e avaliação de desempenho', tipo: 'textoLongo' },
       { id: 'terceirizados', label: 'Serviços terceirizados (contabilidade, RH, limpeza etc.)', tipo: 'textoLongo' },
       {
@@ -374,7 +383,7 @@ export const SECOES = [
     titulo: 'Plano operacional e produção',
     disciplina: 'PROD',
     orientacao:
-      'Estrutura física, layout, fluxo do processo (produção ou prestação do serviço) e capacidade instalada.',
+      'Estrutura física, leiaute, fluxo do processo (produção ou prestação do serviço) e capacidade instalada, calculada pelos recursos da empresa (equipamentos e pessoas) para achar o gargalo.',
     campos: [
       { id: 'local', label: 'Descrição do local e justificativa da localização', tipo: 'textoLongo' },
       {
@@ -388,7 +397,8 @@ export const SECOES = [
           { id: 'finalidade', label: 'Finalidade / equipamentos', tipo: 'textoLongo' },
         ],
       },
-      { id: 'layout', label: 'Layout (descreva ou cole o link da planta)', tipo: 'textoLongo' },
+      { id: 'leiauteDiag', label: 'Leiaute (planta do espaço)', tipo: 'leiaute', legenda: 'Leiaute da empresa' },
+      { id: 'layout', label: 'Descrição do leiaute (opcional)', tipo: 'textoLongo', opcional: true },
       {
         id: 'processos',
         label: 'Processo operacional (etapas)',
@@ -401,35 +411,11 @@ export const SECOES = [
           { id: 'tempo', label: 'Tempo (min)', tipo: 'numero', largura: 90 },
         ],
       },
-      { id: 'fluxograma', label: 'Fluxograma (descreva ou cole o link da imagem)', tipo: 'textoLongo' },
+      { id: 'fluxogramaDiag', label: 'Fluxograma do processo', tipo: 'fluxograma', legenda: 'Fluxograma do processo operacional' },
+      { id: 'fluxograma', label: 'Descrição do fluxograma (opcional)', tipo: 'textoLongo', opcional: true },
       { id: 'horario', label: 'Horário de funcionamento', tipo: 'texto' },
-      { id: 'pessoasCap', label: 'Pessoas no atendimento/produção', tipo: 'numero', largura: 'terco' },
-      { id: 'horasDia', label: 'Horas produtivas por dia', tipo: 'numero', largura: 'terco' },
-      { id: 'diasMes', label: 'Dias de trabalho no mês', tipo: 'numero', largura: 'terco' },
-      { id: 'tempoUnidade', label: 'Tempo por atendimento/unidade (min)', tipo: 'numero', largura: 'terco' },
-      { id: 'demandaMes', label: 'Demanda prevista (atend./unid. por mês)', tipo: 'numero', largura: 'terco' },
-      {
-        id: 'capacidade',
-        label: 'Capacidade mensal (atend./unid.)',
-        tipo: 'calc',
-        largura: 'terco',
-        formato: 'num0',
-        calc: (d) =>
-          num(d.tempoUnidade) > 0
-            ? Math.floor((num(d.pessoasCap) * num(d.horasDia) * 60 * num(d.diasMes)) / num(d.tempoUnidade))
-            : 0,
-      },
-      {
-        id: 'ocupacao',
-        label: 'Uso da capacidade',
-        tipo: 'calc',
-        largura: 'terco',
-        formato: 'pct',
-        calc: (d) => {
-          const cap = num(d.tempoUnidade) > 0 ? (num(d.pessoasCap) * num(d.horasDia) * 60 * num(d.diasMes)) / num(d.tempoUnidade) : 0;
-          return cap > 0 ? (num(d.demandaMes) / cap) * 100 : 0;
-        },
-      },
+      { id: 'cap', label: 'Capacidade de produção / atendimento', tipo: 'capacidade' },
+      { id: 'fotos', label: 'Imagem complementar (fachada, ambiente ou produto)', tipo: 'imagem', legenda: 'Imagem complementar', opcional: true },
       { id: 'recursos', label: 'Recursos necessários (físicos, tecnológicos, materiais)', tipo: 'textoLongo' },
     ],
   },
@@ -511,6 +497,7 @@ export function progressoSecao(secao, dados = {}) {
   if (!editaveis.length) return 0;
   const preenchidos = editaveis.filter((c) => {
     const v = dados[c.id];
+    if (TIPOS_ESPECIAIS.includes(c.tipo)) return preenchidoEspecial(c.tipo, v);
     if (Array.isArray(v)) return v.some((x) => (typeof x === 'string' ? x.trim() : Object.values(x || {}).some((y) => String(y ?? '').trim())));
     if (v && typeof v === 'object') return Object.values(v).some((x) => String(x ?? '').trim() !== '');
     return v !== undefined && v !== null && String(v).trim() !== '';

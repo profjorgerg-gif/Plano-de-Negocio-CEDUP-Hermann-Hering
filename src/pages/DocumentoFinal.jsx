@@ -11,6 +11,9 @@ import { num } from '../plano/secoes.js';
 import cedupLogo from '../assets/cedup.png';
 import brasao from '../assets/brasao-sc.png';
 import { Ajuda } from '../tutoriais/Tutoriais.jsx';
+import { FiguraDiagrama, legendaDe } from '../components/Diagramas.jsx';
+import { CapacidadeDoc } from '../components/Capacidade.jsx';
+import { TIPOS_ESPECIAIS, preenchidoEspecial } from '../plano/especiais.js';
 
 const CURTOS = ['texto', 'data', 'selecao', 'numero', 'moeda', 'percentual', 'calc', 'info', 'cnae'];
 const SEMPRE = ['calc', 'info'];
@@ -70,7 +73,7 @@ function CorpoSecao({ secao, dados, numero, pendencias, ctx }) {
   let sub = 0;
   const fecharCurtos = () => {
     if (!curtos.length) return;
-    const linhas = curtos.filter((c) => SEMPRE.includes(c.tipo) || !vazio(dados[c.id]) || pendencias);
+    const linhas = curtos.filter((c) => SEMPRE.includes(c.tipo) || !vazio(dados[c.id]) || (pendencias && !c.opcional));
     if (linhas.length)
       blocos.push(
         <table key={'c' + blocos.length} className="doc-dados">
@@ -122,7 +125,26 @@ function CorpoSecao({ secao, dados, numero, pendencias, ctx }) {
       return;
     }
     const v = dados[c.id];
-    if (vazio(v) && !pendencias) return;
+    if (TIPOS_ESPECIAIS.includes(c.tipo)) {
+      const ok = preenchidoEspecial(c.tipo, v);
+      if (!ok && (!pendencias || c.opcional)) return;
+      sub += 1;
+      const tit = secao.campos.length > 1 && numero ? <h3>{numero}.{sub} {c.label}</h3> : null;
+      let fig;
+      if (!ok) fig = <p className="pend">[a preencher]</p>;
+      else if (c.tipo === 'capacidade') fig = <CapacidadeDoc cap={v} ctx={ctx} />;
+      else
+        fig = (
+          <figure className={'doc-fig fig-' + c.tipo}>
+            <p className="legenda">Figura — {legendaDe(c.tipo, v, c.legenda || c.label)}</p>
+            <FiguraDiagrama tipo={c.tipo} valor={v} />
+            <p className="fonte">Fonte: elaborado pela equipe.</p>
+          </figure>
+        );
+      blocos.push(<div key={c.id} className="doc-bloco">{tit}{fig}</div>);
+      return;
+    }
+    if (vazio(v) && (!pendencias || c.opcional)) return;
     sub += 1;
     const titulo = secao.campos.length > 1 && numero ? <h3 key={c.id + 'h'}>{numero}.{sub} {c.label}</h3> : null;
     let corpo;

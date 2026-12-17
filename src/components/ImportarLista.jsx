@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CURSOS } from '../config.js';
+import { CURSOS, ehSemestral, semestreAtual, cursoDe } from '../config.js';
 import { linhasDoPdf, interpretarLista } from '../plano/importarLista.js';
 
 // Modal para criar uma turma (ou atualizar a lista de uma turma existente)
@@ -9,7 +9,7 @@ export default function ImportarLista({ turma, fechar, concluir }) {
   const [erro, setErro] = useState('');
   const [texto, setTexto] = useState('');
   const [res, setRes] = useState(null);
-  const [form, setForm] = useState({ nome: '', curso: 'POSMEDIO', ano: String(new Date().getFullYear()) });
+  const [form, setForm] = useState({ nome: '', curso: 'POSMEDIO', ano: String(new Date().getFullYear()), semestre: semestreAtual() });
   const [salvando, setSalvando] = useState(false);
 
   const aplicar = (r) => {
@@ -21,10 +21,12 @@ export default function ImportarLista({ turma, fechar, concluir }) {
     setRes(r);
     const data = r.alunos.find((a) => a.enturmacao)?.enturmacao || '';
     const aa = data.split('/')[2];
+    const mm = Number(data.split('/')[1]);
     setForm({
       nome: r.codigoSED || '',
       curso: r.cursoSugerido,
       ano: aa ? (aa.length === 2 ? '20' + aa : aa) : String(new Date().getFullYear()),
+      semestre: mm ? (mm <= 6 ? '1' : '2') : semestreAtual(),
     });
   };
 
@@ -50,6 +52,7 @@ export default function ImportarLista({ turma, fechar, concluir }) {
           nome: form.nome.trim() || res.codigoSED || 'Turma',
           curso: form.curso,
           ano: form.ano,
+          semestre: ehSemestral(form) ? form.semestre : '',
           codigoSED: res.codigoSED,
           descricao: res.descricao,
           turno: res.turno,
@@ -109,8 +112,17 @@ export default function ImportarLista({ turma, fechar, concluir }) {
                     </select>
                   </div>
                   <div className="campo w-terco">
-                    <label className="rotulo">Ano</label>
-                    <input value={form.ano} onChange={(e) => setForm({ ...form, ano: e.target.value })} />
+                    <label className="rotulo">{ehSemestral(form) ? 'Ano e semestre' : 'Ano (projeto anual)'}</label>
+                    <div className="linha-2">
+                      <input value={form.ano} onChange={(e) => setForm({ ...form, ano: e.target.value })} />
+                      {ehSemestral(form) && (
+                        <select value={form.semestre} onChange={(e) => setForm({ ...form, semestre: e.target.value })}>
+                          <option value="1">1º semestre</option>
+                          <option value="2">2º semestre</option>
+                        </select>
+                      )}
+                    </div>
+                    <small className="ajuda">{cursoDe(form).curto}: turno {cursoDe(form).turno.toLowerCase()}, projeto {cursoDe(form).periodicidade}.</small>
                   </div>
                 </div>
               )}

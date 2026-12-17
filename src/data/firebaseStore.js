@@ -309,8 +309,10 @@ export async function listarHistorico() {
 }
 // Apaga turmas, alunos, equipes e planos; guarda o resumo do ano no histórico.
 // Professores, coordenação e vínculos de conta Google são mantidos.
-export async function encerrarAnoLetivo(resumo) {
-  const tudo = await exportarTudo();
+export async function encerrarAnoLetivo(resumo, turmaIds = null) {
+  const todo = await exportarTudo();
+  const dentro = (id) => !turmaIds || turmaIds.includes(id);
+  const tudo = { ...todo, turmas: todo.turmas.filter((t) => dentro(t.id)), equipes: todo.equipes.filter((e) => dentro(e.turmaId)) };
   await addDoc(collection(db, 'historico'), { ...resumo, encerradoEm: agora(), encerradoPor: auth.currentUser?.email || '' });
   const ops = [];
   tudo.turmas.forEach((t) => {

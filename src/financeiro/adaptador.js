@@ -2,6 +2,7 @@
 // (fin_m1 … fin_m11) para a estrutura de lançamentos usada pelo motor de
 // cálculo (calculos.js), e monta o "contexto" financeiro do plano.
 import { calcular, calcularSimples, totalEncargosGrupo, ENCARGOS_GRUPOS, alertasNegocio, calcularCenario, fluxoAteRetorno, resumoFluxoLongo, fluxoPorAno, calcularVPL, calcularTIRMensal } from './calculos.js';
+import { referencias, sazonalidade } from '../plano/segmentos.js';
 
 export const n = (v) => {
   if (v === null || v === undefined || v === '') return 0;
@@ -52,7 +53,10 @@ export function contextoFinanceiro(D = {}) {
   const fl = D.fin_fluxo || {};
   const taxa = n(fl.crescimento);
   const tmaAnual = fl.tma === undefined || fl.tma === '' ? 12 : n(fl.tma);
-  const fluxoL = calc.investimentoTotal > 0 ? fluxoAteRetorno(calc, taxa, null) : [];
+  const segmento = D.identificacao?.segmento || '';
+  const refs = referencias(segmento);
+  const curva = curvaDoPlano(fl, refs, segmento, D.identificacao?.inicio);
+  const fluxoL = calc.investimentoTotal > 0 ? fluxoAteRetorno(calc, taxa, curva) : [];
   const tmaMensal = Math.pow(1 + tmaAnual / 100, 1 / 12) - 1;
   const vpl = fluxoL.length ? calcularVPL(fluxoL, tmaMensal) : 0;
   const tirMensal = fluxoL.length ? calcularTIRMensal(fluxoL) : null;
@@ -69,7 +73,7 @@ export function contextoFinanceiro(D = {}) {
     maoDeObraLinha: (l) => n(l.qtd) * n(l.salario) * (1 + pctEncargos / 100) + n(l.qtd) * (n(l.vt) + n(l.vr)),
     prolaboreLinha: (l) => n(l.qtd) * n(l.valor) * (1 + inss / 100),
     cenarioDe: (l) => calcularCenario(calc, { variacaoFaturamento: n(l.fat), variacaoCustoVariavel: n(l.cv), variacaoCustoFixo: n(l.cf) }),
-    D, lanc, calc, simples: lanc.simples, fluxoL, porAno, vpl, tirAnual, tmaAnual, resumo, cenarios, margemSeguranca,
+    D, lanc, calc, simples: lanc.simples, segmento, refs, curva, fluxoL, porAno, vpl, tirAnual, tmaAnual, resumo, cenarios, margemSeguranca,
     alertas: alertasNegocio(calc),
     recursosProprios: (calc.investimentoTotal * lanc.m4.pctProprio) / 100,
   };
@@ -80,3 +84,20 @@ function linhasCenarios(D, calc) {
 }
 
 export { calcularCenario };
+
+// Curva do fluxo de caixa (só afeta o fluxo, o VPL e a TIR; os indicadores do mês médio não mudam).
+// Arranque: o faturamento dos primeiros meses fica abaixo do planejado enquanto a clientela se forma
+// (ligado por padrão, com 40% → 60% → 80% ou os valores informados). Sazonalidade: fatores típicos do
+// segmento mês a mês (desligada por padrão), a partir do mês de abertura.
+export function curvaDoPlano(fl = {}, refs = referencias(''), segmento = '', inicio = '') {
+  const comArranque = fl.arranque !== 'nao';
+  const comSaz = fl.sazonalidade === 'sim';
+  const pct = (v, padrao) => (v === undefined || v === '' ? padrao : n(v));
+  const arranque = comArranque
+    ? [pct(fl.arr1, refs.arr1), pct(fl.arr2, refs.arr2), pct(fl.arr3, refs.arr3)].map((x) => Math.min(1, Math.max(0.05, x / 100)))
+    : [];
+  while (arranque.length && arranque[arranque.length - 1] >= 1) arranque.pop();
+  const mesInicio = n(fl.mesInicio) || (/^\d{4}-\d{2}/.test(inicio || '') ? Number(inicio.slice(5, 7)) : 1);
+  if (!arranque.length && !comSaz) return null;
+  return { arranque, sazonal: comSaz ? sazonalidade(segmento) : null, mesInicio };
+}

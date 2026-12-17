@@ -2,12 +2,12 @@
 import { gerarCodigo } from '../format.js';
 import { exemploAuraGlow } from './exemploAuraGlow.js';
 
-const KEY = 'pn-cedup-demo-v5';
+const KEY = 'pn-cedup-demo-v6';
 const agora = () => new Date().toISOString();
 const id = () => Math.random().toString(36).slice(2, 10);
 
 function semente() {
-  const turma = { id: 'turma-demo', nome: 'ADM 202 — Demonstração', curso: 'POSMEDIO', ano: '2027', codigo: 'T-DEMO1', codigoSED: '0000-N-2', descricao: 'TURMA DE DEMONSTRAÇÃO', totalAlunos: 4, criadoEm: agora() };
+  const turma = { id: 'turma-demo', nome: 'ADM 202 — Demonstração', curso: 'POSMEDIO', ano: '2027', semestre: '1', codigo: 'T-DEMO1', codigoSED: '0000-N-2', descricao: 'TURMA DE DEMONSTRAÇÃO', totalAlunos: 4, criadoEm: agora() };
   const alunos = {
     [turma.id]: {
       '9000000001': { nome: 'ANA PAULA SOUZA', matricula: '9000000001', enturmacao: '03/08/26', uid: 'aluno-ana', emailVinculado: 'ana@demo' },
@@ -48,7 +48,8 @@ function semente() {
     },
     atualizadoEm: agora(),
   };
-  return { turmas: [turma], equipes: [equipe], planos: { [equipe.id]: plano }, alunos, servidores, vinculos: { 'prof-demo': '100001' }, usuario: null };
+  const turmaEmiep = { id: 'turma-emiep', nome: 'ADM 2ª série — EMIEP', curso: 'EMIEP', ano: '2027', semestre: '', codigo: 'T-DEMO2', codigoSED: '0000-M-2', descricao: 'TURMA DE DEMONSTRAÇÃO (DIURNO)', totalAlunos: 0, criadoEm: agora() };
+  return { turmas: [turma, turmaEmiep], equipes: [equipe], planos: { [equipe.id]: plano }, alunos, servidores, vinculos: { 'prof-demo': '100001' }, usuario: null };
 }
 
 function ler() {
@@ -340,12 +341,14 @@ export async function restaurarPlano(equipeId, plano) {
 export async function listarHistorico() {
   return [...(db().historico || [])].reverse();
 }
-export async function encerrarAnoLetivo(resumo) {
+export async function encerrarAnoLetivo(resumo, turmaIds = null) {
   const d = db();
   (d.historico ||= []).push({ id: 'h-' + id(), ...resumo, encerradoEm: agora(), encerradoPor: 'demo' });
-  d.turmas = [];
-  d.equipes = [];
-  d.planos = {};
-  d.alunos = {};
+  const sai = (tid) => !turmaIds || turmaIds.includes(tid);
+  const equipesFora = d.equipes.filter((e) => sai(e.turmaId)).map((e) => e.id);
+  d.turmas = d.turmas.filter((t) => !sai(t.id));
+  d.equipes = d.equipes.filter((e) => !sai(e.turmaId));
+  equipesFora.forEach((eid) => delete d.planos[eid]);
+  Object.keys(d.alunos || {}).forEach((tid) => { if (sai(tid)) delete d.alunos[tid]; });
   gravar(d);
 }

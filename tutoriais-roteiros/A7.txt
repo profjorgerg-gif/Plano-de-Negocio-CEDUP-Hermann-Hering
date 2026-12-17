@@ -1,17 +1,23 @@
 [Vinheta]
-Olá! Neste vídeo você vai preencher as seções de logística e de produção.
-
-[Tabela de fornecedores]
-Na seção de logística, cadastre os fornecedores e marque os métodos de controle de estoque que a empresa vai usar.
+Olá! Neste vídeo você vai preencher a logística e a produção, com o leiaute, o fluxograma e a capacidade.
 
 [Tabela de ponto de pedido]
-Na tabela de ponto de pedido, informe o consumo mensal, o prazo de reposição e o estoque de segurança. O ponto de pedido é calculado: é a quantidade em que a empresa deve fazer uma nova compra.
+Na logística, cadastre os fornecedores e, na tabela de ponto de pedido, informe o consumo mensal, o prazo de reposição e o estoque de segurança. O ponto de pedido é calculado.
 
-[Etapas do processo operacional]
-Na seção de produção, descreva o local, a estrutura física e as etapas do processo.
+[Leiaute]
+Na produção, desenhe o leiaute. Informe as medidas do espaço, clique nas peças da paleta, como balcão e vitrine, e arraste cada uma no desenho. Cada quadrado vale um metro quadrado.
 
-[Capacidade calculada]
-Informe quantas pessoas atendem, as horas por dia, os dias no mês, o tempo de cada atendimento e a demanda prevista. A plataforma calcula a capacidade e o uso da capacidade.
+[Fluxograma]
+No fluxograma, inclua as etapas e escolha o símbolo de cada uma: início, atividade, decisão, documento ou fim. Na decisão, o sim segue para a próxima etapa e o não vai para a etapa que você escolher.
+
+[Organograma e envio de imagem]
+O organograma, em Pessoas e rotinas, funciona do mesmo jeito: cada cargo informa a quem responde. Se preferir, clique em "Enviar uma imagem" e use um desenho feito em outro programa.
+
+[Capacidade: recursos]
+Na capacidade, informe o funcionamento e os recursos da empresa, como vendedores e caixas, com a quantidade e o ritmo de cada um.
+
+[Capacidade: resultado]
+A plataforma calcula a capacidade de cada recurso e mostra o gargalo, que é o recurso mais limitado, e a utilização média e no dia de pico, com sugestões de ajuste.
 
 [Próximo tutorial]
 No próximo vídeo, você vai trazer os números do plano financeiro. Bom trabalho!

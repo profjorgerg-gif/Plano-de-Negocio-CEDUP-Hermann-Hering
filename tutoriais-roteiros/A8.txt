@@ -1,8 +1,8 @@
 [Vinheta]
-Olá! Neste vídeo você vai conhecer o plano financeiro, que agora é feito aqui mesmo, dentro do plano de negócio.
+Olá! Neste vídeo você vai conhecer o plano financeiro, que é feito aqui mesmo, dentro do plano de negócio.
 
-[Módulo 1: investimentos fixos]
-Nos módulos 1 a 4, a equipe registra os investimentos: os bens, o capital de giro e os gastos antes da abertura. O investimento total é calculado.
+[Módulo 1 com as sugestões do segmento]
+Nos módulos 1 a 4, a equipe registra os investimentos. O botão "Sugerir bens típicos do segmento" traz exemplos do segmento escolhido na identificação. Depois, é só completar as quantidades e os valores.
 
 [Botão de trazer dados de outra seção]
 Muitos dados vêm de outras seções. Por exemplo, o botão "Trazer os custos da tabela de legalização" copia os custos de abertura para o módulo 3.
@@ -10,11 +10,14 @@ Muitos dados vêm de outras seções. Por exemplo, o botão "Trazer os custos da
 [Módulo 5: faturamento]
 No módulo 5, de Marketing, informe os produtos, as quantidades e os preços de venda: é o faturamento mensal.
 
-[Análise do negócio com gráficos]
-Com os módulos preenchidos, a plataforma calcula a DRE, os indicadores e a análise do negócio, com os gráficos.
+[Comparação com o segmento]
+Na análise do negócio, além dos gráficos, a plataforma compara a lucratividade, a rentabilidade, o CMV e a mão de obra com a faixa típica do segmento.
+
+[Curva de arranque]
+No fluxo de caixa, os primeiros meses seguem a curva de arranque: a empresa começa vendendo menos, enquanto forma a clientela. A sazonalidade do segmento também pode ser considerada.
 
 [Fluxo de caixa, VPL e TIR]
-No fluxo de caixa, veja em quanto tempo o investimento retorna, o V P L e a T I R. Por fim, a equipe escreve o parecer de viabilidade.
+Veja em quanto tempo o investimento retorna, o V P L e a T I R. Por fim, a equipe escreve o parecer de viabilidade.
 
 [Próximo tutorial]
 No próximo vídeo, você vai enviar as seções para a revisão do professor. Até lá!

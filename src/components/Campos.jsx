@@ -4,6 +4,8 @@ import { fmt } from '../format.js';
 import { GERADORES, gerarCnpj } from '../plano/geradores.js';
 import BuscaCnae from './BuscaCnae.jsx';
 import { Grafico } from './Graficos.jsx';
+import { CampoDiagrama, EnviarImagem, TIPOS_DIAGRAMA } from './Diagramas.jsx';
+import Capacidade from './Capacidade.jsx';
 
 const ehNumerico = (t) => t === 'numero' || t === 'moeda' || t === 'percentual';
 const sufixo = (t) => (t === 'percentual' ? '%' : t === 'moeda' ? 'R$' : '');
@@ -281,6 +283,12 @@ export function Campo({ campo, dados, onChange, desabilitado, ctx }) {
     corpo = <PorItem itens={ctx?.lanc.m5.itens || []} valor={valor} onChange={set} desabilitado={desabilitado} rotuloItem="Produto (módulo 5)" rotuloValor="Custo unitário (R$)" extra={(p) => [['Preço de venda', fmt(p.precoUnit, 'moeda')], ['Qtde./mês', fmt(p.qtd, 'num0')]]} vazio="Cadastre primeiro os produtos no módulo 5 — Faturamento mensal." />;
   } else if (campo.tipo === 'vidaUtilPorBem') {
     corpo = <PorItem itens={ctx?.calc.depreciacaoLinhas || []} valor={valor} onChange={set} desabilitado={desabilitado} rotuloItem="Bem (módulo 1)" rotuloValor="Vida útil (anos)" numero placeholder="5" extra={(b) => [['Valor', fmt(b.valor, 'moeda')], ['Deprec. mensal', fmt(b.mensal, 'moeda')]]} vazio="Cadastre primeiro os bens no módulo 1 — Investimentos fixos." />;
+  } else if (campo.tipo === 'imagem') {
+    corpo = <EnviarImagem valor={valor} onChange={set} desabilitado={desabilitado} max={campo.max || 1400} tamanhoPlano={ctx?.D ? JSON.stringify(ctx.D).length : 0} legendaPadrao={campo.legenda} />;
+  } else if (TIPOS_DIAGRAMA.includes(campo.tipo)) {
+    corpo = <CampoDiagrama tipo={campo.tipo} valor={valor} onChange={set} desabilitado={desabilitado} ctx={ctx} legenda={campo.legenda} />;
+  } else if (campo.tipo === 'capacidade') {
+    corpo = <Capacidade valor={valor} onChange={set} desabilitado={desabilitado} ctx={ctx} />;
   } else if (campo.tipo === 'lista') {
     corpo = <Lista valor={valor} onChange={set} desabilitado={desabilitado} rotuloItem={campo.rotuloItem} />;
   } else if (campo.tipo === 'cnae') {
@@ -295,7 +303,7 @@ export function Campo({ campo, dados, onChange, desabilitado, ctx }) {
     corpo = (
       <Entrada
         tipo={campo.tipo}
-        valor={valor}
+        valor={valor === undefined || valor === '' ? campo.padrao ?? valor : valor}
         opcoes={campo.opcoes}
         rotulos={campo.rotulos}
         placeholder={campo.placeholder}
@@ -305,7 +313,7 @@ export function Campo({ campo, dados, onChange, desabilitado, ctx }) {
       />
     );
   }
-  const largura = campo.tipo === 'tabela' ? 'inteira' : campo.largura || 'inteira';
+  const largura = ['tabela', 'imagem', 'capacidade', ...TIPOS_DIAGRAMA].includes(campo.tipo) ? 'inteira' : campo.largura || 'inteira';
   const auto = ['calc', 'info', 'tabelaCalc', 'grafico', 'alertas'].includes(campo.tipo);
   return (
     <div className={`campo w-${largura} tipo-${campo.tipo}`}>

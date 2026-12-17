@@ -52,6 +52,7 @@ export const exemploAuraGlow = {
   identificacao: {
     razaoSocial: 'AURA GLOW LTDA',
     nomeFantasia: 'Aura Glow Acessórios',
+    segmento: 'Semijoias / acessórios',
     endereco: 'Rua Professor Max Humpl, 145, Sala 2 – Salto do Norte, Blumenau/SC, 89065-501',
     cnpj: '56.076.007/0001-41',
     ie: '360.906.516',
@@ -97,6 +98,15 @@ export const exemploAuraGlow = {
       { cargo: 'Sócia — operacional e gerente de loja', qtd: '1', atribuicoes: 'Compras, layout, recrutamento e seleção', subordinacao: '—' },
       { cargo: 'Sócia — comercial e financeiro', qtd: '1', atribuicoes: 'Financeiro, estoque, divulgação, gestão da contabilidade terceirizada', subordinacao: '—' },
     ],
+    organogramaDiag: {
+      modo: 'desenhar',
+      nos: [
+        { id: 'o1', cargo: 'Sócia — operacional e gerente de loja', nome: 'Ana Paula Souza', superior: '' },
+        { id: 'o2', cargo: 'Sócia — comercial e financeiro', nome: 'Bruna Lima Costa', superior: '' },
+        { id: 'o3', cargo: 'Contabilidade e RH (terceirizados)', nome: '', superior: 'o2', assessoria: true },
+        { id: 'o4', cargo: 'Vendedora', nome: '', superior: 'o1' },
+      ],
+    },
     terceirizados: 'RH e contabilidade terceirizados (admissões, folha, ponto, encargos, rescisões, férias e 13º).',
   },
   mercado: {
@@ -154,11 +164,37 @@ export const exemploAuraGlow = {
       { etapa: 'Recebimento e conferência', descricao: 'Conferência com a nota fiscal e o pedido', responsavel: 'Bruna', tempo: '' },
       { etapa: 'Atendimento e venda', descricao: 'Apresentação dos produtos e registro da venda', responsavel: 'Vendedora', tempo: '15' },
     ],
-    pessoasCap: '2',
-    horasDia: '6',
-    diasMes: '26',
-    tempoUnidade: '15',
-    demandaMes: '352',
+    cap: {
+      funcionamento: { horasDia: '6', diasMes: '26', eficiencia: '85', pico: '1,4' },
+      recursos: { vend: { qtd: '2', duracao: '15' }, caixa: { qtd: '1', duracao: '4' } },
+      porCliente: '1,5',
+    },
+    fluxogramaDiag: {
+      modo: 'desenhar',
+      passos: [
+        { id: 'f1', tipo: 'inicio', texto: 'Cliente entra na loja' },
+        { id: 'f2', tipo: 'processo', texto: 'Recepção e apresentação dos produtos' },
+        { id: 'f3', tipo: 'decisao', texto: 'Cliente escolheu uma peça?', nao: 'f7' },
+        { id: 'f4', tipo: 'processo', texto: 'Registro da venda e pagamento' },
+        { id: 'f5', tipo: 'documento', texto: 'Emissão do cupom fiscal' },
+        { id: 'f6', tipo: 'processo', texto: 'Embalagem e entrega ao cliente' },
+        { id: 'f7', tipo: 'fim', texto: 'Fim do atendimento' },
+      ],
+    },
+    leiauteDiag: {
+      modo: 'desenhar', largura: '7', profundidade: '5',
+      itens: [
+        { id: 'l1', tipo: 'porta', nome: 'Porta', w: 1.2, h: 0.15, x: 2.9, y: 4.9, rot: false },
+        { id: 'l2', tipo: 'vitrine', nome: 'Vitrine', w: 1.2, h: 0.5, x: 0.2, y: 0.2, rot: false },
+        { id: 'l3', tipo: 'vitrine', nome: 'Vitrine', w: 1.2, h: 0.5, x: 1.6, y: 0.2, rot: false },
+        { id: 'l4', tipo: 'vitrine', nome: 'Vitrine', w: 1.2, h: 0.5, x: 3.0, y: 0.2, rot: false },
+        { id: 'l5', tipo: 'prateleira', nome: 'Arara de bolsas', w: 1.5, h: 0.4, x: 0.2, y: 2.0, rot: true },
+        { id: 'l6', tipo: 'balcao', nome: 'Balcão / caixa', w: 1.6, h: 0.6, x: 4.6, y: 2.4, rot: false },
+        { id: 'l7', tipo: 'equipamento', nome: 'Espelho', w: 0.8, h: 0.3, x: 2.2, y: 2.4, rot: false },
+        { id: 'l8', tipo: 'estoque', nome: 'Estoque', w: 2.0, h: 1.5, x: 4.8, y: 0.2, rot: false },
+        { id: 'l9', tipo: 'sofa', nome: 'Espera', w: 1.4, h: 0.6, x: 0.2, y: 4.2, rot: false },
+      ],
+    },
   },
   qualidade: {
     reclamacoes: 'Procedimentos para trocas, devoluções e reclamações respeitando o Código de Defesa do Consumidor.',

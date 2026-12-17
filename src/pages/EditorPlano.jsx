@@ -158,7 +158,7 @@ export default function EditorPlano({ usuario, equipeId, voltar, abrirDocumento 
           <span className="tag-disc" style={{ background: d.cor }}>{d.nome}</span>
           <h2>
             {secao.titulo}{' '}
-            <Ajuda id={({ identificacao: 'A5', logistica: 'A7', producao: 'A7' })[secao.id] || (/^fin_m(6|7|8|10|11)$/.test(secao.id) ? 'A6' : secao.id.startsWith('fin_') ? 'A8' : professor ? 'P5' : 'A4')} />
+            <Ajuda id={({ identificacao: 'A5', logistica: 'A7', producao: 'A7', rotinas: 'A7' })[secao.id] || (/^fin_m(6|7|8|10|11)$/.test(secao.id) ? 'A6' : secao.id.startsWith('fin_') ? 'A8' : professor ? 'P5' : 'A4')} />
           </h2>
           <p className="orientacao">{secao.orientacao}</p>
           {secao.formula && <p className="formula">{secao.formula}</p>}

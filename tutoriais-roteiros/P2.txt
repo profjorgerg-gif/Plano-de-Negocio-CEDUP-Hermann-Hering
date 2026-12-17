@@ -11,7 +11,7 @@ Na plataforma, em Turmas, clique em "Nova turma pela lista da SED" e escolha o a
 A plataforma lê o arquivo e mostra a turma, a descrição, o turno e todos os alunos com matrícula. Confira se está tudo certo.
 
 [Campos nome, curso e ano; clique em "Criar turma"]
-Se quiser, ajuste o nome da turma, o curso e o ano. O curso já vem sugerido pelo turno. Depois, clique em "Criar turma".
+Se quiser, ajuste o nome da turma, o curso, o ano e, no pós-médio, o semestre. O curso já vem sugerido pelo turno: pós-médio no noturno, com projeto semestral, e EMIEP no diurno, com projeto anual. Depois, clique em "Criar turma".
 
 [Código da turma no alto da tela]
 Pronto! No alto da tela aparece o código da turma, que começa com a letra T. Passe esse código para os alunos: com ele e a matrícula, cada um faz o primeiro acesso.

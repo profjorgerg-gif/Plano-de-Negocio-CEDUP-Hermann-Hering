@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import * as store from '../data/store.js';
-import { CURSOS, DISCIPLINAS, pode } from '../config.js';
+import { CURSOS, DISCIPLINAS, pode, cursoDe, periodoTurma, periodoExtenso } from '../config.js';
 import { resumoPlano, secoesDoCurso, pct } from '../plano/progresso.js';
 import { dataHora } from '../format.js';
 import { Ajuda } from '../tutoriais/Tutoriais.jsx';
@@ -32,7 +32,7 @@ async function lerArquivo(f) {
 // Planilha (CSV com ";" e acentos, abre direto no Excel)
 function planilhaResultados(dados) {
   const discs = Object.keys(DISCIPLINAS);
-  const cab = ['Turma', 'Curso', 'Ano', 'Empresa', 'Código da equipe', 'Integrantes', 'Matrículas', 'Progresso geral',
+  const cab = ['Turma', 'Curso', 'Período', 'Empresa', 'Código da equipe', 'Integrantes', 'Matrículas', 'Progresso geral',
     ...discs.map((d) => DISCIPLINAS[d].sigla + ' %'), 'Seções aprovadas', 'Aguardando revisão', 'Revisar', 'Total de seções', 'Atualizado em'];
   const linhas = [cab];
   dados.equipes.forEach((e) => {
@@ -42,7 +42,7 @@ function planilhaResultados(dados) {
     const secoes = secoesDoCurso(t.curso);
     const st = (s) => secoes.filter((x) => (p.status || {})[x.id] === s).length;
     linhas.push([
-      t.nome, (CURSOS[t.curso] || CURSOS.POSMEDIO).nome, t.ano, e.nomeEmpresa, e.codigo,
+      t.nome, cursoDe(t).nome, periodoTurma(t), e.nomeEmpresa, e.codigo,
       e.membros.map((m) => m.nome).join(', '), e.membros.map((m) => m.matricula || '').filter(Boolean).join(', '),
       pct(r.geral), ...discs.map((d) => (r.porDisc[d] ? pct(r.porDisc[d].pct) : '')),
       st('aprovado'), st('enviado'), st('revisar'), secoes.length, dataHora(p.atualizadoEm),
@@ -56,7 +56,7 @@ function planilhaResultados(dados) {
 function resumoDoAno(dados) {
   return {
     turmas: dados.turmas.map((t) => ({
-      nome: t.nome, curso: t.curso, ano: t.ano, codigoSED: t.codigoSED || '', alunos: (t.alunos || []).length,
+      nome: t.nome, curso: t.curso, ano: t.ano, semestre: t.semestre || '', codigoSED: t.codigoSED || '', alunos: (t.alunos || []).length,
       equipes: dados.equipes.filter((e) => e.turmaId === t.id).map((e) => {
         const p = dados.planos[e.id] || {};
         const secoes = secoesDoCurso(t.curso);
@@ -180,7 +180,7 @@ function BackupTurma({ usuario }) {
         {turmas.length ? (
           <>
             <select value={turmaId} onChange={(e) => setTurmaId(e.target.value)}>
-              {turmas.map((t) => <option key={t.id} value={t.id}>{t.nome} · {t.ano}</option>)}
+              {turmas.map((t) => <option key={t.id} value={t.id}>{t.nome} · {cursoDe(t).curto} {periodoTurma(t)}</option>)}
             </select>
             <p>Arquivo com a turma, a lista de alunos, as equipes e os planos completos, com situações e comentários.</p>
             <button className="pri" onClick={baixarTurma}>Baixar backup (.json)</button>
@@ -210,9 +210,14 @@ function BackupGeral({ usuario }) {
   const [msg, setMsg] = useState('');
   const [historico, setHistorico] = useState([]);
   const [ocupado, setOcupado] = useState(false);
+  const [escopo, setEscopo] = useState('');
+  const [periodos, setPeriodos] = useState([]);
 
   const carregar = async () => {
     const t = await store.exportarTudo();
+    const mapa = {};
+    t.turmas.forEach((x) => { const k = (x.curso || 'POSMEDIO') + '|' + periodoTurma(x); (mapa[k] ||= { k, rot: `${cursoDe(x).curto} — ${periodoExtenso(x)}`, n: 0 }).n += 1; });
+    setPeriodos(Object.values(mapa).sort((a, b) => a.rot.localeCompare(b.rot)));
     setResumo({ turmas: t.turmas.length, alunos: t.turmas.reduce((s, x) => s + (x.alunos || []).length, 0), equipes: t.equipes.length, servidores: t.servidores.length });
     setHistorico(await store.listarHistorico().catch(() => []));
   };
@@ -229,13 +234,18 @@ function BackupGeral({ usuario }) {
     baixar(`resultados-gerais_${carimbo()}.csv`, planilhaResultados(b), 'text/csv;charset=utf-8');
   };
   const encerrar = async () => {
-    if (!confirm('Encerrar o ano letivo? Todas as turmas, listas de alunos, equipes e planos serão apagados. Professores, coordenação e vínculos de conta Google são mantidos. Esta ação não pode ser desfeita (só por um backup).')) return;
+    const per = periodos.find((p) => p.k === escopo);
+    const alvo = per ? `as turmas de ${per.rot} (${per.n})` : 'todas as turmas';
+    if (!confirm(`Encerrar ${alvo}? As turmas, listas de alunos, equipes e planos delas serão apagados. Professores, coordenação, vínculos de conta Google e as demais turmas são mantidos. Esta ação não pode ser desfeita (só por um backup).`)) return;
     if (prompt('Para confirmar, digite ENCERRAR') !== 'ENCERRAR') return;
     setOcupado(true);
     try {
-      const b = await store.exportarTudo();
-      await store.encerrarAnoLetivo(resumoDoAno(b));
-      setMsg('Ano letivo encerrado. O resumo foi guardado no Histórico.');
+      const tudo = await store.exportarTudo();
+      const ids = tudo.turmas.filter((x) => !per || (x.curso || 'POSMEDIO') + '|' + periodoTurma(x) === escopo).map((x) => x.id);
+      const b = { ...tudo, turmas: tudo.turmas.filter((x) => ids.includes(x.id)), equipes: tudo.equipes.filter((e) => ids.includes(e.turmaId)) };
+      await store.encerrarAnoLetivo({ ...resumoDoAno(b), escopo: per ? per.rot : 'Todas as turmas' }, per ? ids : null);
+      setEscopo('');
+      setMsg(`${per ? per.rot : 'Período letivo'} encerrado. O resumo foi guardado no Histórico.`);
       setConfirmado(false);
       carregar();
     } catch (err) {
@@ -275,15 +285,22 @@ function BackupGeral({ usuario }) {
           <p className="mini">Recomendado também: salvar em PDF o documento final de cada equipe, para o arquivo da escola.</p>
         </Cartao>
         {pode(usuario, 'encerrarAno') && (
-          <Cartao titulo="2. Encerrar o ano letivo">
+          <Cartao titulo="2. Encerrar o período letivo">
             <p>
-              Apaga as turmas, as listas de alunos, as equipes e os planos, deixando a plataforma pronta para o próximo ano. O resumo do ano
-              (equipes, progresso e seções aprovadas) vai para o Histórico. <strong>Professores, coordenação e vínculos de conta Google são mantidos.</strong>
+              Apaga as turmas, as listas de alunos, as equipes e os planos do período escolhido. O pós-médio encerra a cada semestre e o EMIEP no fim do ano.
+              O resumo (equipes, progresso e seções aprovadas) vai para o Histórico. <strong>Professores, coordenação e vínculos de conta Google são mantidos.</strong>
             </p>
-            <label className="bk-check">
-              <input type="checkbox" checked={confirmado} onChange={(e) => setConfirmado(e.target.checked)} /> Já baixei e guardei o backup deste ano
+            <label className="bk-check bk-escopo">
+              Encerrar:
+              <select value={escopo} onChange={(e) => setEscopo(e.target.value)}>
+                <option value="">Todas as turmas (fim do ano letivo)</option>
+                {periodos.map((p) => <option key={p.k} value={p.k}>{p.rot} — {p.n} turma(s)</option>)}
+              </select>
             </label>
-            <button className="perigo-cheio" disabled={!confirmado || ocupado} onClick={encerrar}>Encerrar ano letivo e zerar</button>
+            <label className="bk-check">
+              <input type="checkbox" checked={confirmado} onChange={(e) => setConfirmado(e.target.checked)} /> Já baixei e guardei o backup
+            </label>
+            <button className="perigo-cheio" disabled={!confirmado || ocupado} onClick={encerrar}>{escopo ? 'Encerrar este período' : 'Encerrar ano letivo e zerar'}</button>
           </Cartao>
         )}
         {pode(usuario, 'restaurarCompleto') && (
@@ -299,16 +316,16 @@ function BackupGeral({ usuario }) {
       </div>
       {msg && <p className="aviso">{msg}</p>}
 
-      <h3 className="bk-sub">Histórico dos anos encerrados</h3>
-      {!historico.length && <p className="mini">Nenhum ano letivo encerrado ainda.</p>}
+      <h3 className="bk-sub">Histórico dos períodos encerrados</h3>
+      {!historico.length && <p className="mini">Nenhum período encerrado ainda.</p>}
       {historico.map((h) => (
         <details key={h.id} className="bk-hist">
           <summary>
-            Encerrado em {dataHora(h.encerradoEm)} {h.encerradoPor && `por ${h.encerradoPor}`} · {h.turmas?.length || 0} turma(s)
+            {h.escopo || 'Ano letivo'} · encerrado em {dataHora(h.encerradoEm)} {h.encerradoPor && `por ${h.encerradoPor}`} · {h.turmas?.length || 0} turma(s)
           </summary>
           {(h.turmas || []).map((t, i) => (
             <div key={i} className="bk-hist-turma">
-              <strong>{t.nome}</strong> <span className="mini">· {t.ano} · {t.alunos} aluno(s)</span>
+              <strong>{t.nome}</strong> <span className="mini">· {cursoDe(t).curto} · {periodoTurma(t)} · {t.alunos} aluno(s)</span>
               <table className="tabela">
                 <thead><tr><th>Empresa</th><th>Integrantes</th><th>Progresso</th><th>Seções aprovadas</th></tr></thead>
                 <tbody>
@@ -332,13 +349,13 @@ export default function PainelBackup({ usuario }) {
   return (
     <div className="painel-backup">
       <h2>
-        {aluno ? 'Backup do meu plano' : geral ? 'Backup e ano letivo' : 'Backup das turmas'} <Ajuda id={aluno ? 'A11' : geral ? 'C3' : 'P8'} />
+        {aluno ? 'Backup do meu plano' : geral ? 'Backup e período letivo' : 'Backup das turmas'} <Ajuda id={aluno ? 'A11' : geral ? 'C3' : 'P8'} />
       </h2>
       <p className="sub">
         {aluno
           ? 'Guarde uma cópia do plano da sua equipe e recupere o conteúdo se algo for apagado por engano.'
           : geral
-            ? 'Cópia de segurança de toda a plataforma, encerramento do ano letivo e restauração.'
+            ? 'Cópia de segurança de toda a plataforma, encerramento do período letivo (semestre ou ano) e restauração.'
             : 'Cópia de segurança das turmas, planilha de resultados e restauração.'}
       </p>
       {aluno ? <BackupAluno usuario={usuario} /> : geral ? (

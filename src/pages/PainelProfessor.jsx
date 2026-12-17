@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import * as store from '../data/store.js';
-import { CURSOS, DISCIPLINAS, pode } from '../config.js';
+import { CURSOS, DISCIPLINAS, pode, cursoDe, ehSemestral, semestreAtual, periodoTurma } from '../config.js';
 import { resumoPlano, pct } from '../plano/progresso.js';
 import { dataHora } from '../format.js';
 import ImportarLista from '../components/ImportarLista.jsx';
+import { EXEMPLOS, dadosDoExemplo } from '../plano/segmentos.js';
 import { exemploAuraGlow } from '../data/exemploAuraGlow.js';
 import { Ajuda } from '../tutoriais/Tutoriais.jsx';
 
@@ -31,7 +32,8 @@ export default function PainelProfessor({ usuario, abrirPlano }) {
   const [equipes, setEquipes] = useState([]);
   const [planos, setPlanos] = useState({});
   const [alunos, setAlunos] = useState([]);
-  const [nova, setNova] = useState({ nome: '', curso: 'POSMEDIO', ano: String(new Date().getFullYear() + 1) });
+  const [nova, setNova] = useState({ nome: '', curso: 'POSMEDIO', ano: String(new Date().getFullYear()), semestre: semestreAtual() });
+  const [filtroCurso, setFiltroCurso] = useState('');
   const [novaEquipe, setNovaEquipe] = useState('');
   const [importar, setImportar] = useState(null); // null | 'nova' | 'atualizar'
   const [msg, setMsg] = useState('');
@@ -67,7 +69,7 @@ export default function PainelProfessor({ usuario, abrirPlano }) {
 
   const criar = async () => {
     if (!nova.nome.trim()) return;
-    const t = await store.criarTurma({ ...nova, nome: nova.nome.trim() });
+    const t = await store.criarTurma({ ...nova, nome: nova.nome.trim(), semestre: ehSemestral(nova) ? nova.semestre : '' });
     setNova({ ...nova, nome: '' });
     await carregarTurmas(t.id);
   };
@@ -88,7 +90,7 @@ export default function PainelProfessor({ usuario, abrirPlano }) {
   };
   const criarExemplo = async () => {
     if (!confirm('Criar a turma "Exemplo — Aura Glow" com o plano de exemplo preenchido?')) return;
-    const t = await store.criarTurma({ nome: 'Exemplo — Aura Glow', curso: 'POSMEDIO', ano: String(new Date().getFullYear()), descricao: 'TURMA DE EXEMPLO PARA DEMONSTRAÇÃO' });
+    const t = await store.criarTurma({ nome: 'Exemplo — Aura Glow', curso: 'POSMEDIO', ano: String(new Date().getFullYear()), semestre: semestreAtual(), descricao: 'TURMA DE EXEMPLO PARA DEMONSTRAÇÃO' });
     await store.criarEquipe(t.id, 'Aura Glow', null, exemploAuraGlow);
     await carregarTurmas(t.id);
   };
@@ -100,6 +102,14 @@ export default function PainelProfessor({ usuario, abrirPlano }) {
     const t = await store.listarTurmas();
     setTurmas(t);
     if (t.length) setTurmaId(t[0].id);
+  };
+  const criarDemo = async (seg) => {
+    const d = dadosDoExemplo(seg);
+    if (!d || !turma) return;
+    const nome = EXEMPLOS[seg].nome;
+    await store.criarEquipe(turma.id, nome, null, { ...d, capa: { nomeEmpresa: nome.toUpperCase() }, identificacao: { nomeFantasia: nome, segmento: seg } });
+    await carregarTurma(turma.id);
+    setMsg(`Equipe de demonstração "${nome}" criada com o plano financeiro do segmento ${seg} preenchido.`);
   };
   const criarEquipe = async () => {
     if (!novaEquipe.trim() || !turma) return;
@@ -129,12 +139,18 @@ export default function PainelProfessor({ usuario, abrirPlano }) {
     <div className="painel">
       <aside className="lateral">
         <h3>Turmas <Ajuda id="P2" /></h3>
+        {new Set(turmas.map((t) => t.curso || 'POSMEDIO')).size > 1 && (
+          <select className="filtro-curso" value={filtroCurso} onChange={(e) => setFiltroCurso(e.target.value)}>
+            <option value="">Todos os cursos</option>
+            {Object.entries(CURSOS).map(([k, c]) => <option key={k} value={k}>{c.curto} ({c.turno.toLowerCase()}, {c.periodicidade})</option>)}
+          </select>
+        )}
         <ul className="lista-turmas">
-          {turmas.map((t) => (
+          {turmas.filter((t) => !filtroCurso || (t.curso || 'POSMEDIO') === filtroCurso).map((t) => (
             <li key={t.id} className={t.id === turmaId ? 'ativo' : ''} onClick={() => setTurmaId(t.id)}>
               <strong>{t.nome}</strong>
               <span>
-                {t.curso === 'EMIEP' ? 'EMIEP' : 'Pós-médio'} · {t.ano}
+                <em className={'tag-curso ' + (t.curso || 'POSMEDIO')}>{cursoDe(t).curto}</em> {periodoTurma(t)}
                 {t.totalAlunos ? ` · ${t.totalAlunos} alunos` : ''}
               </span>
             </li>
@@ -154,7 +170,16 @@ export default function PainelProfessor({ usuario, abrirPlano }) {
                   <option key={k} value={k}>{c.nome}</option>
                 ))}
               </select>
-              <input placeholder="Ano" value={nova.ano} onChange={(e) => setNova({ ...nova, ano: e.target.value })} />
+              <div className="linha-2">
+                <input placeholder="Ano" value={nova.ano} onChange={(e) => setNova({ ...nova, ano: e.target.value })} />
+                {ehSemestral(nova) && (
+                  <select value={nova.semestre} onChange={(e) => setNova({ ...nova, semestre: e.target.value })}>
+                    <option value="1">1º semestre</option>
+                    <option value="2">2º semestre</option>
+                  </select>
+                )}
+              </div>
+              <p className="mini">{cursoDe(nova).curto}: turno {cursoDe(nova).turno.toLowerCase()}, projeto {cursoDe(nova).periodicidade}.</p>
               <button className="sec" onClick={criar}>Criar turma</button>
             </details>
             {usuario.tipo === 'Administrador' && !turmas.some((t) => t.nome === 'Exemplo — Aura Glow') && (
@@ -173,7 +198,7 @@ export default function PainelProfessor({ usuario, abrirPlano }) {
               <div>
                 <h2>{turma.nome}</h2>
                 <p className="sub">
-                  {(CURSOS[turma.curso] || CURSOS.POSMEDIO).nome} · {turma.ano}
+                  {cursoDe(turma).nome} · {ehSemestral(turma) ? `${turma.semestre || '1'}º semestre de ${turma.ano}` : `anual, ${turma.ano}`}
                   {turma.codigoSED && ` · SED ${turma.codigoSED}`}
                   {turma.descricao && ` — ${turma.descricao}`}
                 </p>
@@ -268,6 +293,12 @@ export default function PainelProfessor({ usuario, abrirPlano }) {
                     <input placeholder="Cadastrar equipe pelo professor (nome da empresa)" value={novaEquipe} onChange={(e) => setNovaEquipe(e.target.value)} />
                     <button className="sec" onClick={criarEquipe}>Adicionar equipe</button>
                   </div>
+                  {/EXEMPLO|DEMONSTRA/i.test(turma.descricao || '') && (
+                    <select className="demo-seg" value="" onChange={(e) => e.target.value && criarDemo(e.target.value)}>
+                      <option value="">+ Equipe de demonstração por segmento…</option>
+                      {Object.entries(EXEMPLOS).map(([k, x]) => <option key={k} value={k}>{x.nome} ({k})</option>)}
+                    </select>
+                  )}
                   {pode(usuario, 'excluirTurma') && <button className="perigo" onClick={excluir}>Excluir turma</button>}
                 </div>
               </>
