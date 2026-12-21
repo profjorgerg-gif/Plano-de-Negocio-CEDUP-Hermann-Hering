@@ -95,7 +95,6 @@ service cloud.firestore {
       allow delete: if coordenacao();
     }
 
-    // Planos: só a equipe e os professores leem e editam.
     // Suporte: chamados pedagógicos (equipe ↔ professores) e de sistema (aluno/professor → administrador)
     match /chamados/{id} {
       function participante(d) {
@@ -114,6 +113,7 @@ service cloud.firestore {
       allow delete: if admin();
     }
 
+    // Planos: só a equipe e os professores leem e editam.
     match /planos/{id} {
       allow read: if professor() || (logado() && request.auth.uid in resource.data.membrosUids);
       allow create: if professor() || (logado() && request.auth.uid in request.resource.data.membrosUids);
