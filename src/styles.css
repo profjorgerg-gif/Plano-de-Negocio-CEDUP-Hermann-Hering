@@ -526,3 +526,12 @@ a.botao.whats { color: #128c4a; border-color: #9fd9b6; }
 .sup-rodape { justify-content: flex-end; }
 .menu-topo button { white-space: nowrap; }
 .sup-detalhe > .link, .sup-form > .link { justify-self: start; }
+.anexos { display: grid; gap: 12px; }
+.anexo-item { border: 1px solid var(--borda); border-radius: var(--raio); padding: 10px; display: grid; gap: 8px; background: #fff; }
+.anexo-cab { display: flex; gap: 10px; align-items: center; }
+.anexo-cab strong { white-space: nowrap; color: var(--azul); }
+.anexo-cab input { flex: 1; }
+.doc-rotulo { font-size: 12pt; font-weight: 700; margin: 10px 0 4px; }
+.h-sub3 { font-size: 12pt; font-weight: 700; margin: 12px 0 6px; }
+.sum-sub3 { padding-left: 4em; }
+.onde-doc { font-size: 12.5px; color: var(--suave); margin: 6px 0 12px; position: relative; clear: both; }

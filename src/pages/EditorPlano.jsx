@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import * as store from '../data/store.js';
 import { DISCIPLINAS, PPFN_URL } from '../config.js';
 import { progressoSecao } from '../plano/secoes.js';
+import { ondeAparece } from '../plano/estrutura.js';
 import { secoesDoCurso, STATUS, resumoPlano, pct } from '../plano/progresso.js';
 import { Campo } from '../components/Campos.jsx';
 import { dataHora } from '../format.js';
@@ -161,6 +162,7 @@ export default function EditorPlano({ usuario, equipeId, voltar, abrirDocumento 
             <Ajuda id={({ identificacao: 'A5', logistica: 'A7', producao: 'A7', rotinas: 'A7' })[secao.id] || (/^fin_m(6|7|8|10|11)$/.test(secao.id) ? 'A6' : secao.id.startsWith('fin_') ? 'A8' : professor ? 'P5' : 'A4')} />
           </h2>
           <p className="orientacao">{secao.orientacao}</p>
+          {ondeAparece(secao.id).length > 0 && <p className="onde-doc">No documento final: {ondeAparece(secao.id).join(' · ')}</p>}
           {secao.formula && <p className="formula">{secao.formula}</p>}
         </div>
 

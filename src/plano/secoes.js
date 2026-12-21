@@ -42,15 +42,16 @@ export const SECOES = [
   },
   {
     id: 'sumario',
-    titulo: 'Sumário executivo',
+    titulo: 'Sumário executivo (opcional)',
     disciplina: 'GERAL',
+    opcional: true,
     orientacao:
-      'Resumo do plano em uma ou duas páginas: o negócio, o mercado, o diferencial, o investimento e a viabilidade. Escreva por último, depois das demais seções.',
+      'Opcional. Se preenchido, sai como RESUMO antes do sumário do documento: o negócio, o mercado, o diferencial, o investimento e a viabilidade. Escreva por último, depois das demais seções.',
     campos: [
-      { id: 'resumo', label: 'Resumo do negócio', tipo: 'textoLongo' },
-      { id: 'oportunidade', label: 'Oportunidade identificada', tipo: 'textoLongo' },
-      { id: 'diferencial', label: 'Diferencial competitivo', tipo: 'textoLongo' },
-      { id: 'viabilidade', label: 'Síntese da viabilidade (investimento, retorno, parecer)', tipo: 'textoLongo' },
+      { id: 'resumo', label: 'Resumo do negócio', tipo: 'textoLongo', opcional: true },
+      { id: 'oportunidade', label: 'Oportunidade identificada', tipo: 'textoLongo', opcional: true },
+      { id: 'diferencial', label: 'Diferencial competitivo', tipo: 'textoLongo', opcional: true },
+      { id: 'viabilidade', label: 'Síntese da viabilidade (investimento, retorno, parecer)', tipo: 'textoLongo', opcional: true },
     ],
   },
   {
@@ -68,15 +69,17 @@ export const SECOES = [
   },
   {
     id: 'fundamentacao',
-    titulo: 'Fundamentação teórica',
+    titulo: 'Fundamentação teórica (opcional)',
     disciplina: 'GERAL',
+    opcional: true,
     orientacao:
-      'Um tópico para cada área do plano, com conceitos e autores. Cite no texto (SOBRENOME, ano) e inclua a obra nas Referências.',
+      'Opcional. Se preenchida, sai como último item da Introdução. Um tópico para cada área do plano, com conceitos e autores. Cite no texto (SOBRENOME, ano) e inclua a obra nas Referências.',
     campos: [
       {
         id: 'topicos',
         label: 'Tópicos teóricos',
         tipo: 'tabela',
+        opcional: true,
         colunas: [
           { id: 'titulo', label: 'Título do tópico', tipo: 'texto', largura: 220 },
           { id: 'texto', label: 'Texto (com citações)', tipo: 'textoLongo' },
@@ -89,12 +92,16 @@ export const SECOES = [
     id: 'definicao',
     titulo: 'Definição do negócio',
     disciplina: 'GERAL',
-    orientacao: 'Conceito do negócio e identidade organizacional.',
+    orientacao: 'Conceito do negócio, identidade organizacional (missão, visão e valores) e o diferencial e a inovação da empresa.',
     campos: [
       { id: 'conceito', label: 'Conceito do negócio (o que é, para quem, como)', tipo: 'textoLongo' },
       { id: 'missao', label: 'Missão', tipo: 'textoLongo' },
       { id: 'visao', label: 'Visão', tipo: 'textoLongo' },
       { id: 'valores', label: 'Valores', tipo: 'lista', rotuloItem: 'valor' },
+      {
+        id: 'diferencialInovacao', label: 'Diferencial e inovação', tipo: 'textoLongo',
+        ajuda: 'O que torna a empresa diferente das concorrentes e o que ela traz de novo (produto, processo, atendimento, tecnologia, modelo de negócio). Inovação não precisa ser invenção: pode ser um jeito novo de fazer ou de atender.',
+      },
     ],
   },
 
@@ -113,7 +120,6 @@ export const SECOES = [
         ajuda: 'Orienta as sugestões de itens, as referências do segmento, a capacidade de produção e a sazonalidade do fluxo de caixa.',
       },
       { id: 'caracteristicas', label: 'Características típicas do segmento', tipo: 'info', largura: 'meia', texto: (d) => CARACTERISTICAS[d.segmento] || 'Escolha o segmento ao lado.' },
-      { id: 'logomarca', label: 'Logomarca', tipo: 'imagem', max: 700, legenda: 'Logomarca da empresa', opcional: true },
       { id: 'endereco', label: 'Endereço completo (com CEP)', tipo: 'texto' },
       { id: 'cnpj', label: 'CNPJ (fictício)', tipo: 'texto', gerador: 'cnpj', largura: 'inteira', placeholder: '00.000.000/0001-00',
         ajuda: 'Desde julho/2026 a Receita também emite CNPJ alfanumérico (IN RFB nº 2.229/2024). Os dois formatos são válidos.' },
@@ -169,7 +175,7 @@ export const SECOES = [
     titulo: 'Contrato social e legalização',
     disciplina: 'PRA',
     orientacao:
-      'Principais cláusulas do contrato social e as etapas de abertura da empresa (Junta Comercial, Receita Federal, Prefeitura, Bombeiros etc.).',
+      'Principais cláusulas do contrato social, o enquadramento tributário e o tipo de sociedade, a legislação que a empresa precisa cumprir e as etapas de abertura (Junta Comercial, Receita Federal, Prefeitura, Bombeiros etc.).',
     campos: [
       { id: 'capitalSocial', label: 'Capital social (R$)', tipo: 'moeda', largura: 'meia' },
       { id: 'sede', label: 'Sede (endereço do contrato)', tipo: 'texto', largura: 'meia' },
@@ -177,6 +183,21 @@ export const SECOES = [
       { id: 'administracao', label: 'Administração da sociedade', tipo: 'textoLongo' },
       { id: 'proLabore', label: 'Pró-labore e distribuição de lucros', tipo: 'textoLongo' },
       { id: 'outrasClausulas', label: 'Outras cláusulas (cessão de quotas, falecimento, exclusão, foro)', tipo: 'textoLongo' },
+      {
+        id: 'enquadramento', label: 'Enquadramento tributário e tipo de sociedade: justificativa', tipo: 'textoLongo',
+        ajuda: 'Explique por que a empresa escolheu a natureza jurídica (MEI, LTDA, SLU…) e o regime tributário informados na Identificação do negócio, considerando faturamento, número de sócios e atividade (CNAE).',
+      },
+      {
+        id: 'legislacao',
+        label: 'Legislação aplicável ao negócio',
+        tipo: 'tabela',
+        ajuda: 'Leis, normas e licenças que a empresa precisa cumprir: alvará de funcionamento, vigilância sanitária, Corpo de Bombeiros (CBMSC), Código de Defesa do Consumidor, LGPD, normas trabalhistas e regras próprias do segmento.',
+        colunas: [
+          { id: 'norma', label: 'Lei, norma ou licença', tipo: 'texto', largura: 220 },
+          { id: 'exigencia', label: 'O que exige da empresa', tipo: 'textoLongo' },
+          { id: 'atendimento', label: 'Como a empresa vai cumprir', tipo: 'textoLongo' },
+        ],
+      },
       {
         id: 'etapas',
         label: 'Etapas de legalização',
@@ -267,9 +288,14 @@ export const SECOES = [
     id: 'marketing',
     titulo: 'Plano de marketing (4 Ps)',
     disciplina: 'MKT',
-    orientacao: 'Objetivos de marketing e o composto: produto, preço, praça e promoção.',
+    orientacao: 'Objetivos de marketing, a apresentação e a descrição da logomarca e o composto: produto, preço, praça e promoção (com o calendário promocional).',
     campos: [
       { id: 'objetivos', label: 'Objetivos de marketing', tipo: 'lista', rotuloItem: 'objetivo' },
+      { id: 'logomarca', label: 'Logomarca', tipo: 'imagem', max: 700, legenda: 'Logomarca da empresa', herdar: ['identificacao', 'logomarca'] },
+      {
+        id: 'descricaoLogo', label: 'Descrição da logomarca', tipo: 'textoLongo',
+        ajuda: 'Explique o nome, as cores, os símbolos e a tipografia escolhidos e o que eles comunicam ao público-alvo.',
+      },
       { id: 'produto', label: 'Produto / serviço', tipo: 'textoLongo' },
       { id: 'preco', label: 'Estratégia de preço', tipo: 'textoLongo', ajuda: 'O cálculo do preço fica na seção de Custos.' },
       { id: 'praca', label: 'Praça (pontos e canais de venda)', tipo: 'textoLongo' },
@@ -426,7 +452,7 @@ export const SECOES = [
     titulo: 'Gestão da qualidade',
     disciplina: 'QUAL',
     orientacao:
-      'Como a empresa garante e mede a qualidade do produto e do atendimento, e como trata reclamações e o meio ambiente.',
+      'Como a empresa garante e mede a qualidade do produto e do atendimento, como trata reclamações e as práticas de sustentabilidade. No documento final, entra no Plano operacional (6.6 Sustentabilidade e 6.8 Gestão da Qualidade).',
     campos: [
       { id: 'politica', label: 'Política da qualidade', tipo: 'textoLongo' },
       {
@@ -466,7 +492,10 @@ export const SECOES = [
         ],
       },
       { id: 'reclamacoes', label: 'Atendimento a reclamações, trocas e garantias (CDC)', tipo: 'textoLongo' },
-      { id: 'ambiente', label: 'Responsabilidade ambiental', tipo: 'textoLongo' },
+      {
+        id: 'ambiente', label: 'Sustentabilidade (ambiental, social e econômica)', tipo: 'textoLongo',
+        ajuda: 'Práticas ambientais (resíduos, embalagens, energia, água, logística reversa), sociais (fornecedores locais, inclusão, comunidade) e econômicas (uso eficiente de recursos, perenidade do negócio). No documento final, é o item 6.6.',
+      },
     ],
   },
 
@@ -474,6 +503,19 @@ export const SECOES = [
   ...SECOES_FINANCEIRAS,
 
   // ======================= FECHAMENTO ==============================
+  {
+    id: 'avaliacao',
+    titulo: 'Avaliação do plano de negócios',
+    disciplina: 'GERAL',
+    orientacao:
+      'Avaliação geral da equipe sobre o plano como um todo (mercado, operação, pessoas e finanças), depois de concluídas as demais seções. Não é a nota dos professores.',
+    campos: [
+      { id: 'pontosFortes', label: 'Pontos fortes do plano', tipo: 'textoLongo' },
+      { id: 'pontosAtencao', label: 'Pontos de atenção e riscos', tipo: 'textoLongo', ajuda: 'O que pode dar errado e como a empresa vai reduzir ou acompanhar esses riscos.' },
+      { id: 'aprendizados', label: 'Aprendizados da equipe', tipo: 'textoLongo' },
+      { id: 'proximosPassos', label: 'Próximos passos (opcional)', tipo: 'textoLongo', opcional: true },
+    ],
+  },
   {
     id: 'conclusao',
     titulo: 'Conclusão',
@@ -487,6 +529,18 @@ export const SECOES = [
     disciplina: 'GERAL',
     orientacao: 'Uma referência por linha, no padrão ABNT (NBR 6023), em ordem alfabética.',
     campos: [{ id: 'lista', label: 'Referências', tipo: 'lista', rotuloItem: 'referência' }],
+  },
+  {
+    id: 'apendices',
+    titulo: 'Apêndices e anexos (opcional)',
+    disciplina: 'GERAL',
+    opcional: true,
+    orientacao:
+      'Apêndice: material elaborado pela própria equipe (questionário da pesquisa, tabulação, roteiro de entrevista). Anexo: documento de outra autoria (modelo de contrato, tabela de fornecedor, folder, foto de documento). Cada um sai em página própria, com letra: APÊNDICE A, ANEXO A…',
+    campos: [
+      { id: 'apendices', label: 'Apêndices (elaborados pela equipe)', tipo: 'anexos', rotulo: 'APÊNDICE', opcional: true },
+      { id: 'anexos', label: 'Anexos (documentos de outra autoria)', tipo: 'anexos', rotulo: 'ANEXO', opcional: true },
+    ],
   },
 ];
 

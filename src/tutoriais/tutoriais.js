@@ -54,10 +54,9 @@ export const TUTORIAIS = [
   },
   {
     id: 'A5', trilha: 'aluno', duracao: '2,5 min', video: true,
-    titulo: 'Identificação do negócio: segmento, logomarca, CNPJ e IE fictícios e pesquisa de CNAE',
+    titulo: 'Identificação do negócio: segmento, CNPJ e IE fictícios e pesquisa de CNAE',
     passos: [
       'Escolha o segmento do negócio: ele orienta as sugestões do plano financeiro, as referências, a capacidade e a sazonalidade.',
-      'Se houver logomarca, clique em "Enviar imagem" (a plataforma reduz a imagem antes de salvar).',
       'No campo CNPJ, clique em "Gerar numérico" ou "Gerar alfanumérico" para criar um CNPJ fictício com dígito verificador válido.',
       'Faça o mesmo na Inscrição Estadual (padrão de Santa Catarina) e na Inscrição Municipal.',
       'Em "CNAE — atividade principal", clique em "Pesquisar CNAE" e digite uma palavra da atividade (ex.: padaria, semijoias).',
@@ -110,10 +109,12 @@ export const TUTORIAIS = [
     ],
   },
   {
-    id: 'A10', trilha: 'aluno', duracao: '1,5 min', video: true,
-    titulo: 'Documento final: visualizar, conferir pendências e salvar em PDF',
+    id: 'A10', trilha: 'aluno', duracao: '2 min', video: true,
+    titulo: 'Documento final: estrutura oficial, pendências e PDF',
     passos: [
       'No plano, clique em "Ver documento final".',
+      'O documento segue o sumário oficial do projeto (1 Introdução a 8 Avaliação do plano, Conclusão, Referências, Apêndices e Anexos).',
+      'No editor, abaixo da orientação de cada seção, aparece em quais itens do documento ela entra.',
       'Marque "Mostrar campos não preenchidos" para encontrar o que ainda falta.',
       'Use "1 página" ou "2 páginas" e os botões de tamanho para ler melhor.',
       'Clique em "Imprimir / salvar em PDF" e, na janela do navegador, escolha "Salvar como PDF".',

@@ -4,6 +4,12 @@ Olá! Neste vídeo você vai gerar o documento final do plano de negócio.
 [Botão Ver documento final]
 Quando o plano estiver adiantado, clique em "Ver documento final".
 
+[Sumário do documento]
+O documento segue o sumário oficial do projeto: introdução, história da empresa, descrição do projeto, análise de mercado, plano de marketing, plano operacional, plano financeiro e avaliação do plano, com conclusão, referências, apêndices e anexos.
+
+[Onde cada seção aparece]
+No editor, cada seção mostra, logo abaixo da orientação, em quais itens do documento final ela vai aparecer.
+
 [Mostrar campos não preenchidos]
 Marque "Mostrar campos não preenchidos" para encontrar, em laranja, tudo o que ainda falta.
 

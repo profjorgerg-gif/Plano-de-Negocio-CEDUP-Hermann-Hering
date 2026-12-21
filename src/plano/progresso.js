@@ -14,7 +14,7 @@ export const secoesDoCurso = (curso) => {
 };
 
 export function resumoPlano(plano, curso) {
-  const secoes = secoesDoCurso(curso);
+  const secoes = secoesDoCurso(curso).filter((s) => !s.opcional);
   const porDisc = {};
   let soma = 0;
   secoes.forEach((s) => {

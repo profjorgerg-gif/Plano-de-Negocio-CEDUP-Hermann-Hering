@@ -6,6 +6,7 @@ import BuscaCnae from './BuscaCnae.jsx';
 import { Grafico } from './Graficos.jsx';
 import { CampoDiagrama, EnviarImagem, TIPOS_DIAGRAMA } from './Diagramas.jsx';
 import Capacidade from './Capacidade.jsx';
+import Anexos from './Anexos.jsx';
 
 const ehNumerico = (t) => t === 'numero' || t === 'moeda' || t === 'percentual';
 const sufixo = (t) => (t === 'percentual' ? '%' : t === 'moeda' ? 'R$' : '');
@@ -283,8 +284,10 @@ export function Campo({ campo, dados, onChange, desabilitado, ctx }) {
     corpo = <PorItem itens={ctx?.lanc.m5.itens || []} valor={valor} onChange={set} desabilitado={desabilitado} rotuloItem="Produto (módulo 5)" rotuloValor="Custo unitário (R$)" extra={(p) => [['Preço de venda', fmt(p.precoUnit, 'moeda')], ['Qtde./mês', fmt(p.qtd, 'num0')]]} vazio="Cadastre primeiro os produtos no módulo 5 — Faturamento mensal." />;
   } else if (campo.tipo === 'vidaUtilPorBem') {
     corpo = <PorItem itens={ctx?.calc.depreciacaoLinhas || []} valor={valor} onChange={set} desabilitado={desabilitado} rotuloItem="Bem (módulo 1)" rotuloValor="Vida útil (anos)" numero placeholder="5" extra={(b) => [['Valor', fmt(b.valor, 'moeda')], ['Deprec. mensal', fmt(b.mensal, 'moeda')]]} vazio="Cadastre primeiro os bens no módulo 1 — Investimentos fixos." />;
+  } else if (campo.tipo === 'anexos') {
+    corpo = <Anexos valor={valor} onChange={set} desabilitado={desabilitado} rotulo={campo.rotulo} ctx={ctx} />;
   } else if (campo.tipo === 'imagem') {
-    corpo = <EnviarImagem valor={valor} onChange={set} desabilitado={desabilitado} max={campo.max || 1400} tamanhoPlano={ctx?.D ? JSON.stringify(ctx.D).length : 0} legendaPadrao={campo.legenda} />;
+    corpo = <EnviarImagem valor={valor === undefined && campo.herdar ? ctx?.D?.[campo.herdar[0]]?.[campo.herdar[1]] : valor} onChange={set} desabilitado={desabilitado} max={campo.max || 1400} tamanhoPlano={ctx?.D ? JSON.stringify(ctx.D).length : 0} legendaPadrao={campo.legenda} />;
   } else if (TIPOS_DIAGRAMA.includes(campo.tipo)) {
     corpo = <CampoDiagrama tipo={campo.tipo} valor={valor} onChange={set} desabilitado={desabilitado} ctx={ctx} legenda={campo.legenda} />;
   } else if (campo.tipo === 'capacidade') {
@@ -313,7 +316,7 @@ export function Campo({ campo, dados, onChange, desabilitado, ctx }) {
       />
     );
   }
-  const largura = ['tabela', 'imagem', 'capacidade', ...TIPOS_DIAGRAMA].includes(campo.tipo) ? 'inteira' : campo.largura || 'inteira';
+  const largura = ['tabela', 'imagem', 'capacidade', 'anexos', ...TIPOS_DIAGRAMA].includes(campo.tipo) ? 'inteira' : campo.largura || 'inteira';
   const auto = ['calc', 'info', 'tabelaCalc', 'grafico', 'alertas'].includes(campo.tipo);
   return (
     <div className={`campo w-${largura} tipo-${campo.tipo}`}>

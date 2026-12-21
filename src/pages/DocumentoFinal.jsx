@@ -14,6 +14,8 @@ import { Ajuda } from '../tutoriais/Tutoriais.jsx';
 import { FiguraDiagrama, legendaDe } from '../components/Diagramas.jsx';
 import { CapacidadeDoc } from '../components/Capacidade.jsx';
 import { TIPOS_ESPECIAIS, preenchidoEspecial } from '../plano/especiais.js';
+import { ESTRUTURA } from '../plano/estrutura.js';
+import { letra } from '../components/Anexos.jsx';
 
 const CURTOS = ['texto', 'data', 'selecao', 'numero', 'moeda', 'percentual', 'calc', 'info', 'cnae'];
 const SEMPRE = ['calc', 'info'];
@@ -67,7 +69,9 @@ function Swot({ d }) {
   );
 }
 
-function CorpoSecao({ secao, dados, numero, pendencias, ctx }) {
+function CorpoSecao({ secao, dados, numero, pendencias, ctx, rotular }) {
+  // rotular: undefined = numeração antiga (n.k); true = rótulo sem número; false = sem rótulo
+  const cabec = (label) => (rotular === undefined ? (secao.campos.length > 1 && numero ? <h3>{numero}.{sub} {label}</h3> : null) : rotular ? <h4 className="doc-rotulo">{label}</h4> : null);
   const blocos = [];
   let curtos = [];
   let sub = 0;
@@ -129,7 +133,7 @@ function CorpoSecao({ secao, dados, numero, pendencias, ctx }) {
       const ok = preenchidoEspecial(c.tipo, v);
       if (!ok && (!pendencias || c.opcional)) return;
       sub += 1;
-      const tit = secao.campos.length > 1 && numero ? <h3>{numero}.{sub} {c.label}</h3> : null;
+      const tit = cabec(c.label);
       let fig;
       if (!ok) fig = <p className="pend">[a preencher]</p>;
       else if (c.tipo === 'capacidade') fig = <CapacidadeDoc cap={v} ctx={ctx} />;
@@ -146,7 +150,7 @@ function CorpoSecao({ secao, dados, numero, pendencias, ctx }) {
     }
     if (vazio(v) && (!pendencias || c.opcional)) return;
     sub += 1;
-    const titulo = secao.campos.length > 1 && numero ? <h3 key={c.id + 'h'}>{numero}.{sub} {c.label}</h3> : null;
+    const titulo = cabec(c.label);
     let corpo;
     if (vazio(v)) corpo = <p className="pend">[a preencher]</p>;
     else if (c.tipo === 'textoLongo') corpo = String(v).split(/\n+/).map((p, i) => <p key={i}>{p}</p>);
@@ -272,27 +276,65 @@ export default function DocumentoFinal({ equipeId, voltar }) {
       return null;
     }
   })();
-  // Numeração: as seções financeiras formam um capítulo "PLANO FINANCEIRO" com subseções.
-  const tit = (s) => s.titulo.replace(/^\d+\.\s*/, '');
-  const itensDoc = [];
-  let cap = 0, capFin = null, kFin = 0;
-  secoes.forEach((s) => {
-    if (s.id === 'referencias') return itensDoc.push({ s, num: null });
-    if (s.id.startsWith('fin_')) {
-      if (capFin === null) capFin = ++cap;
-      kFin += 1;
-      return itensDoc.push({ s, num: `${capFin}.${kFin}`, fin: true, inicioCap: kFin === 1 });
+  // ---------------- estrutura do documento (sumário oficial do projeto) ----------------
+  const S = Object.fromEntries(secoes.map((x) => [x.id, x]));
+  const Dd = { ...D, marketing: { ...(D.marketing || {}), logomarca: D.marketing?.logomarca || D.identificacao?.logomarca } };
+  const tit = (x) => x.titulo.replace(/^\d+\.\s*/, '');
+  const fonte = ([sec, ids]) => {
+    const base = S[sec];
+    if (!base) return null;
+    const lista = ids === '*' ? base.campos : (Array.isArray(ids) ? ids : [ids]).map((id) => base.campos.find((c) => c.id === id)).filter(Boolean);
+    return { secao: { ...base, campos: lista }, dados: Dd[sec] || {} };
+  };
+  const preenchido = (c, v) => (TIPOS_ESPECIAIS.includes(c.tipo) ? preenchidoEspecial(c.tipo, v) : !vazio(v));
+  const temConteudo = (de) => (de || []).some((f) => { const x = fonte(f); return x && x.secao.campos.some((c) => !NAO_EDITAVEIS.includes(c.tipo) && preenchido(c, x.dados[c.id])); });
+  const capitulos = [];
+  ESTRUTURA.forEach((cap) => {
+    const n = capitulos.length + 1;
+    if (cap.financeiro) {
+      const fins = secoes.filter((x) => x.id.startsWith('fin_'));
+      if (fins.length) capitulos.push({ n, titulo: cap.titulo, fin: fins.map((x, k) => ({ s: x, num: `${n}.${k + 1}` })) });
+      return;
     }
-    itensDoc.push({ s, num: String(++cap) });
+    const itens = [];
+    (cap.itens || []).forEach((it) => {
+      if (it.opcional && !temConteudo(it.de)) return;
+      const num = `${n}.${itens.length + 1}`;
+      const filhos = (it.filhos || []).filter((f) => !f.opcional || temConteudo(f.de)).map((f, j) => ({ ...f, num: `${num}.${j + 1}` }));
+      itens.push({ ...it, num, filhos });
+    });
+    capitulos.push({ n, titulo: cap.titulo, corpo: cap.corpo, itens });
   });
-  // agrupa as seções financeiras consecutivas numa mesma folha
-  const grupos = [];
-  itensDoc.forEach((it) => {
-    const g = grupos[grupos.length - 1];
-    if (it.fin && g && g.fin) g.itens.push(it);
-    else grupos.push({ fin: !!it.fin, itens: [it] });
-  });
-  const vaziaSecao = (s) => s.campos.filter((c) => !NAO_EDITAVEIS.includes(c.tipo)).every((c) => vazio((D[s.id] || {})[c.id]));
+  const resumo = S.sumario && temConteudo([['sumario', '*']]);
+  const apend = (Dd.apendices?.apendices || []).filter((x) => (x.titulo || '').trim());
+  const anex = (Dd.apendices?.anexos || []).filter((x) => (x.titulo || '').trim());
+  const Corpo = ({ de, num }) => {
+    const fontes = (de || []).map(fonte).filter(Boolean);
+    const longos = fontes.reduce((a, f) => a + f.secao.campos.filter((c) => !CURTOS.includes(c.tipo) && c.tipo !== 'acao').length, 0);
+    const algum = temConteudo(de);
+    return (
+      <>
+        {!algum && !pendencias && <p className="secao-vazia">[item ainda não preenchido]</p>}
+        {fontes.map((f, i) => (
+          <CorpoSecao key={i} secao={f.secao} dados={f.dados} numero={num} pendencias={pendencias} ctx={ctx} rotular={longos > 1} />
+        ))}
+      </>
+    );
+  };
+  const Item = ({ it, nivel }) => (
+    <div className="doc-item">
+      {nivel === 2 ? <h3>{it.num} {it.titulo}</h3> : <h4 className="h-sub3">{it.num} {it.titulo}</h4>}
+      <Corpo de={it.de} num={it.num} />
+      {(it.filhos || []).map((f) => <Item key={f.num} it={f} nivel={3} />)}
+    </div>
+  );
+  const Anexo = ({ a, i, rot }) => (
+    <section className="doc-secao">
+      <h2 className="centro">{rot} {letra(i)} — {String(a.titulo).toUpperCase()}</h2>
+      {String(a.texto || '').split(/\n+/).filter((p) => p.trim()).map((p, k) => <p key={k}>{p}</p>)}
+      {a.img?.src && <figure className="doc-fig"><img className="doc-img" src={a.img.src} alt={a.titulo} /></figure>}
+    </section>
+  );
 
   return (
     <div className="documento-wrap">
@@ -360,42 +402,69 @@ export default function DocumentoFinal({ equipeId, voltar }) {
           )}
         </section>
 
+        {resumo && (
+          <section className="pagina">
+            <h2 className="centro">RESUMO</h2>
+            <CorpoSecao secao={S.sumario} dados={Dd.sumario || {}} numero={null} pendencias={false} ctx={ctx} rotular={false} />
+          </section>
+        )}
+
         <section className="pagina">
           <h2 className="centro">SUMÁRIO</h2>
           <div className="sumario">
-            {itensDoc.filter((it) => it.num).map((it) => (
-              <div key={it.s.id} className={it.fin ? 'sum-sub' : 'sum-item'}>
-                {it.inicioCap && <div className="sum-item">{it.num.split('.')[0]} PLANO FINANCEIRO</div>}
-                {it.num} {it.fin ? tit(it.s) : tit(it.s).toUpperCase()}
+            {capitulos.map((c) => (
+              <div key={c.n}>
+                <div className="sum-item">{c.n} {c.titulo}</div>
+                {(c.fin || []).map((f) => <div key={f.num} className="sum-sub">{f.num} {tit(f.s)}</div>)}
+                {(c.itens || []).map((it) => (
+                  <div key={it.num}>
+                    <div className="sum-sub">{it.num} {it.titulo}</div>
+                    {it.filhos.map((f) => <div key={f.num} className="sum-sub3">{f.num} {f.titulo}</div>)}
+                  </div>
+                ))}
               </div>
             ))}
+            <div className="sum-item">CONCLUSÃO</div>
+            <div className="sum-item">REFERÊNCIAS</div>
+            {apend.length > 0 && <div className="sum-item">APÊNDICES</div>}
+            {anex.length > 0 && <div className="sum-item">ANEXOS</div>}
           </div>
-          <p className="sumario-ref">REFERÊNCIAS</p>
         </section>
 
-        {grupos.map((g, gi) => (
-          <section key={gi} className="doc-secao">
-            {g.itens.map(({ s, num, fin, inicioCap }) => (
-              <div key={s.id} className={fin ? 'doc-subsecao' : ''}>
-                {inicioCap && <h2>{num.split('.')[0]} PLANO FINANCEIRO</h2>}
-                {s.id === 'referencias' ? (
-                  <>
-                    <h2>REFERÊNCIAS</h2>
-                    {(D.referencias?.lista || []).filter((x) => x.trim()).sort((a, b) => a.localeCompare(b)).map((r, i) => (
-                      <p key={i} className="ref">{r}</p>
-                    ))}
-                  </>
-                ) : (
-                  <>
-                    {fin ? <h3 className="h-sub">{num} {tit(s)}</h3> : <h2>{num} {tit(s).toUpperCase()}</h2>}
-                    {!pendencias && vaziaSecao(s) && !fin && <p className="secao-vazia">[seção ainda não preenchida]</p>}
-                    <CorpoSecao secao={s} dados={D[s.id] || {}} numero={num} pendencias={pendencias} ctx={ctx} />
-                  </>
-                )}
-              </div>
-            ))}
-          </section>
-        ))}
+        {capitulos.map((c) =>
+          c.fin ? (
+            <section key={c.n} className="doc-secao">
+              {c.fin.map(({ s: x, num }, k) => (
+                <div key={x.id} className="doc-subsecao">
+                  {k === 0 && <h2>{c.n} {c.titulo}</h2>}
+                  <h3 className="h-sub">{num} {tit(x)}</h3>
+                  <CorpoSecao secao={x} dados={D[x.id] || {}} numero={num} pendencias={pendencias} ctx={ctx} />
+                </div>
+              ))}
+            </section>
+          ) : (
+            <section key={c.n} className="doc-secao">
+              <h2>{c.n} {c.titulo}</h2>
+              {c.corpo && <Corpo de={c.corpo} num={String(c.n)} />}
+              {c.itens.map((it) => <Item key={it.num} it={it} nivel={2} />)}
+            </section>
+          ),
+        )}
+
+        <section className="doc-secao">
+          <h2>CONCLUSÃO</h2>
+          <Corpo de={[['conclusao', 'texto']]} num={null} />
+        </section>
+
+        <section className="doc-secao">
+          <h2 className="centro">REFERÊNCIAS</h2>
+          {(D.referencias?.lista || []).filter((x) => x.trim()).sort((a, b) => a.localeCompare(b)).map((r, i) => (
+            <p key={i} className="ref">{r}</p>
+          ))}
+        </section>
+
+        {apend.map((a, i) => <Anexo key={a.id} a={a} i={i} rot="APÊNDICE" />)}
+        {anex.map((a, i) => <Anexo key={a.id} a={a} i={i} rot="ANEXO" />)}
       </div>
     </div>
   );
