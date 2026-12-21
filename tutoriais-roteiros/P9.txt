@@ -16,5 +16,5 @@ Você também pode começar a conversa: clique em "Novo chamado", escolha a turm
 [Com o administrador do sistema]
 Para problemas na plataforma, use a aba "Com o administrador do sistema" e, se puder, anexe um print da tela.
 
-[Encerramento da trilha]
-Você concluiu a trilha do professor. Bom trabalho com as suas turmas!
+[Próximo tutorial]
+No próximo vídeo, você vai conhecer a Estrutura do documento e o que cada disciplina acompanha.

@@ -1,0 +1,46 @@
+"""Telas extras do vídeo institucional (I-xx)."""
+import asyncio
+from playwright.async_api import async_playwright
+from capturar import foto, novo
+SEC = lambda t: f'button.item-secao:has-text("{t}")'
+async def ir(pg, t):
+    await pg.click(SEC(t)); await pg.wait_for_timeout(500); await pg.evaluate('window.scrollTo(0,0)')
+async def main():
+    async with async_playwright() as p:
+        b = await p.chromium.launch()
+        ctx, pg = await novo(b)
+        await pg.evaluate("localStorage.removeItem('pn-disciplina')")
+        await pg.click('text=Entrar como Administrador'); await pg.wait_for_timeout(700)
+        await foto(pg, 'I-02')
+        await foto(pg, 'I-04', '.tabela.equipes')
+        await pg.select_option('.barra-filtro select', 'CUST'); await pg.wait_for_timeout(300)
+        await pg.click('button:has-text("Abrir")'); await pg.wait_for_timeout(700)
+        await ir(pg, '8. Custo unitário')
+        await pg.locator('.revisao, .barra-revisao, button:has-text("Aprovar seção")').first.scroll_into_view_if_needed()
+        await pg.evaluate('window.scrollBy(0, 160)')
+        await foto(pg, 'I-05', 'button:has-text("Aprovar seção")', rolar=False)
+        cb = pg.locator('.check-filtro input')
+        if await cb.count() and await cb.is_checked(): await cb.uncheck(); await pg.wait_for_timeout(300)
+        await ir(pg, 'Análise SWOT')
+        await foto(pg, 'I-08')
+        await ir(pg, 'Gestão da qualidade')
+        await pg.locator('.campo:has(label:has-text("Ferramentas da qualidade"))').scroll_into_view_if_needed()
+        await pg.evaluate('window.scrollBy(0, -200)')
+        await foto(pg, 'I-12', '.campo:has(label:has-text("Ferramentas da qualidade"))', rolar=False)
+        await ir(pg, '16. Fluxo de caixa')
+        await pg.locator('.campo:has(label:has-text("Receita mensal no 1º ano"))').scroll_into_view_if_needed()
+        await pg.evaluate('window.scrollBy(0, -60)')
+        await foto(pg, 'I-15')
+        await pg.evaluate("document.querySelector('.nav-secoes').scrollTo(0,99999)")
+        await pg.click('button:has-text("Ver documento final")'); await pg.wait_for_timeout(1500)
+        await pg.click('text=2 páginas'); await pg.wait_for_timeout(300)
+        await pg.click('text=Página inteira'); await pg.wait_for_timeout(500)
+        await pg.evaluate('window.scrollTo(0,0)')
+        await foto(pg, 'I-16')
+        await pg.reload(); await pg.wait_for_timeout(900)
+        await pg.click('.menu-topo >> text=Tutoriais'); await pg.wait_for_timeout(700)
+        await foto(pg, 'I-17')
+        await pg.click('.menu-topo >> text=Turmas'); await pg.wait_for_timeout(500)
+        await foto(pg, 'I-18', 'button:has-text("Criar turma de exemplo")')
+        await ctx.close(); await b.close()
+asyncio.run(main())

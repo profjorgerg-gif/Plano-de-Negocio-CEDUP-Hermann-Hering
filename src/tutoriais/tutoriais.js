@@ -240,6 +240,19 @@ export const TUTORIAIS = [
   },
 
   {
+    id: 'P10', trilha: 'professor', duracao: '1,5 min', video: true,
+    titulo: 'Estrutura do documento: o que cada disciplina acompanha',
+    passos: [
+      'No menu, clique em "Estrutura".',
+      'No alto, veja as etapas do trabalho; abaixo, a árvore do documento final segue o sumário oficial do projeto.',
+      'Cada item tem a etiqueta da disciplina que orienta e aprova; o rodapé resume os itens de cada disciplina.',
+      'O quadro amarelo reúne os pontos ainda em discussão.',
+      'No plano de cada equipe, cada seção mostra em quais itens do documento ela aparece.',
+      'Para reuniões, use "Imprimir / salvar em PDF" (folha A3 na horizontal).',
+    ],
+  },
+
+  {
     id: 'C1', trilha: 'admin', duracao: '2 min', video: true,
     titulo: 'Cadastrar professores e coordenadores',
     passos: [

@@ -1,0 +1,29 @@
+[Vinheta]
+Olá, professor! Neste vídeo você vai conhecer a Estrutura do documento e ver quais itens do plano de negócio ficam com a sua disciplina.
+
+[Menu Estrutura]
+No menu, clique em "Estrutura". A página mostra, numa única folha, como o documento final é organizado e qual disciplina orienta e aprova cada item.
+
+[Etapas do trabalho]
+No alto, estão as etapas do trabalho: a turma criada pela lista da SED, as equipes, o acompanhamento de cada disciplina, a revisão e a aprovação, o documento final e a avaliação integrada, que ainda será definida.
+
+[Árvore do documento]
+Abaixo, a árvore segue o sumário oficial do projeto: os elementos pré-textuais, os capítulos de 1 a 8 e os pós-textuais.
+
+[Etiquetas das disciplinas]
+Cada item tem a etiqueta da disciplina responsável. No Plano operacional, por exemplo, layout e fluxograma ficam com Produção, o organograma com Rotinas Administrativas, a sustentabilidade e a qualidade com Gestão da Qualidade, e a logística com Logística.
+
+[O que cada professor acompanha]
+No rodapé, cada disciplina tem a lista dos itens que acompanha. É um bom resumo para planejar as aulas.
+
+[Pontos para a análise]
+O quadro amarelo reúne os pontos ainda em discussão, como a composição das notas entre as disciplinas. Traga a sua opinião para a próxima reunião.
+
+[Onde a seção aparece]
+No plano de cada equipe, abaixo da orientação de cada seção, você vê em quais itens do documento final ela vai aparecer.
+
+[Imprimir]
+Para levar a uma reunião, clique em "Imprimir ou salvar em P D F". A estrutura sai numa folha A3, na horizontal.
+
+[Encerramento da trilha]
+Você concluiu a trilha do professor. Bom trabalho com as suas turmas!

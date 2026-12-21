@@ -42,6 +42,7 @@ TITULOS = {
     'A12': ('Trilha do aluno', 'Suporte: falar com os professores e com o administrador'),
     'P9': ('Trilha do professor', 'Suporte: atender as equipes e falar com o administrador'),
     'C4': ('Administração', 'Suporte: chamados do sistema e relatório para desenvolvimento'),
+    'P10': ('Trilha do professor', 'Estrutura do documento: o que cada disciplina acompanha'),
     'FIMA': ('Trilha do aluno', 'Você concluiu a trilha do aluno'),
     'FIMP': ('Trilha do professor', 'Você concluiu a trilha do professor'),
 }
@@ -69,9 +70,10 @@ CENAS = {
     'A11': ['titulo', 'A11-02', 'A11-03', 'A11-04', 'A11-05', 'fim:A12'],
     'A12': ['titulo', 'A12-02', 'A12-03', 'A12-04', 'A12-05', 'A12-06', 'fim:FIMA'],
     'P8': ['titulo', 'P8-02', 'P8-03', 'P8-04', 'P8-05', 'fim:P9'],
-    'P9': ['titulo', 'P9-02', 'P9-03', 'P9-04', 'P9-05', 'A12-06', 'fim:FIMP'],
+    'P9': ['titulo', 'P9-02', 'P9-03', 'P9-04', 'P9-05', 'A12-06', 'fim:P10'],
     'C3': ['titulo', 'C3-02', 'C3-03', 'C3-04', 'C3-05'],
     'C4': ['titulo', 'C4-02', 'C4-03', 'C4-04', 'C4-05'],
+    'P10': ['titulo', 'P10-02', 'P10-03', 'P10-04', 'P10-05', 'P10-06', 'P10-07', 'P10-08', 'P10-09', 'fim:FIMP'],
 }
 
 def b64(p):
@@ -147,6 +149,59 @@ def tempo_ass(s):
     return f'{h}:{m:02d}:{sec:05.2f}'
 
 
+
+# ---------------------------------------------------------------------
+# Aproximação ("expandir a parte explicada"): para os vídeos listados em
+# APROXIMAR, a cena começa com a tela inteira e, depois de meio segundo,
+# a câmera se aproxima suavemente da área destacada (gravada pela captura
+# em telas/<nome>.json) e fica nela. Telas sem .json ficam paradas.
+# ---------------------------------------------------------------------
+APROXIMAR = set(CENAS) if 'CENAS' in globals() else set()  # todos os tutoriais
+
+def cena_aproximada(img, dur, saida, fps=30):
+    import cv2, json
+    W, H = 1920, 1080
+    fonte = cv2.imread(img)
+    ih, iw = fonte.shape[:2]
+    js = img[:-4] + '.json'
+    n = max(1, round(dur * fps))
+    alvo = None
+    if os.path.exists(js):
+        b = json.load(open(js))
+        k = iw / b['vw']
+        pad = 46
+        cx, cy = (b['x'] + b['w'] / 2) * k, (b['y'] + b['h'] / 2) * k
+        w = max((b['w'] + 2 * pad) * k, (b['h'] + 2 * pad) * k * 16 / 9, iw / 3)
+        w = min(w, iw)
+        h = w * 9 / 16
+        x0 = min(max(cx - w / 2, 0), iw - w)
+        y0 = min(max(cy - h / 2, 0), ih - h)
+        alvo = (x0, y0, w, h)
+    tmp = saida[:-4] + '.tmp.mp4'
+    pr = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(fps), '-i', '-',
+                           '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-pix_fmt', 'yuv420p', tmp], stdin=subprocess.PIPE)
+    cheio = cv2.resize(fonte, (W, H), interpolation=cv2.INTER_AREA).tobytes()
+    ini, mov = int(0.5 * fps), int(0.9 * fps)
+    final = None
+    for f in range(n):
+        if alvo is None or f < ini:
+            pr.stdin.write(cheio); continue
+        t = min(1.0, (f - ini) / mov)
+        if t >= 1.0 and final is not None:
+            pr.stdin.write(final); continue
+        e = t * t * (3 - 2 * t)
+        x0, y0, w, h = alvo
+        cx0, cy0, cw, ch = 0 + (x0 - 0) * e, 0 + (y0 - 0) * e, iw + (w - iw) * e, ih + (h - ih) * e
+        quadro = cv2.resize(fonte[int(cy0):int(cy0 + ch), int(cx0):int(cx0 + cw)], (W, H), interpolation=cv2.INTER_AREA).tobytes()
+        if t >= 1.0:
+            final = quadro
+        pr.stdin.write(quadro)
+    pr.stdin.close()
+    if pr.wait() != 0:
+        raise RuntimeError('ffmpeg falhou em ' + saida)
+    os.replace(tmp, saida)
+
+
 def montar(tid):
     falas = ler_roteiro(tid)
     cenas = CENAS[tid]
@@ -196,6 +251,29 @@ def montar(tid):
     open(f'{TMP}/{tid}.ass', 'w', encoding='utf-8').write('\n'.join(ass) + '\n')
 
     destino = f'{SAIDA}/{tid}.mp4'
+    if tid in APROXIMAR:
+        # cada cena vira um trecho: tela inteira -> aproximação suave na área explicada
+        segs = []
+        for k, (img, d) in enumerate(imagens):
+            seg = f'{TMP}/{tid}-seg{k:02d}.mp4'
+            cena_aproximada(img, d + (0.5 if k == len(imagens) - 1 else 0), seg)
+            segs.append(seg)
+        with open(f'{TMP}/{tid}-segs.txt', 'w') as f:
+            for sg in segs:
+                f.write(f"file '{sg}'\n")
+        cmd = [
+            'ffmpeg', '-y', '-loglevel', 'error',
+            '-f', 'concat', '-safe', '0', '-i', f'{TMP}/{tid}-segs.txt',
+            '-i', f'{TMP}/{tid}.wav',
+            '-vf', f"format=yuv420p,subtitles={TMP}/{tid}.ass,fade=t=in:st=0:d=0.5,fade=t=out:st={total - 0.6:.2f}:d=0.6",
+            '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22',
+            '-c:a', 'aac', '-b:a', '128k', '-ar', '48000', '-af', f'afade=t=out:st={total - 0.6:.2f}:d=0.6',
+            '-t', f'{total:.2f}', '-movflags', '+faststart', destino,
+        ]
+        subprocess.run(cmd, check=True)
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'{TMP}/titulo-{tid}.png', '-vf', 'scale=960:540', '-q:v', '3', f'{SAIDA}/{tid}.jpg'], check=True)
+        print(f'{tid}: {total:.1f} s, {os.path.getsize(destino) / 1e6:.1f} MB (com aproximação)')
+        return
     cmd = [
         'ffmpeg', '-y', '-loglevel', 'error',
         '-f', 'concat', '-safe', '0', '-i', f'{TMP}/{tid}.txt',

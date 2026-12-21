@@ -10,7 +10,8 @@ CSS = """.selo-demo{display:none!important}
 #__hl{position:fixed;border:4px solid #ff6a00;border-radius:10px;box-shadow:0 0 0 6px rgba(255,106,0,.22);pointer-events:none;z-index:99999}
 #__seta{position:fixed;width:46px;height:46px;pointer-events:none;z-index:99999}"""
 
-SETA = '<svg viewBox="0 0 24 24" width="46" height="46"><path d="M4 2l15 9-6.5 1.6L16 20l-3 1.4-3.4-7.3L4 18z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>'
+SETA_ORIGINAL = '<svg viewBox="0 0 24 24" width="46" height="46"><path d="M4 2l15 9-6.5 1.6L16 20l-3 1.4-3.4-7.3L4 18z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>'
+SETA = ''  # sem seta: a aproximação no vídeo mostra onde olhar
 
 
 async def preparar(pg):
@@ -38,6 +39,13 @@ async def foto(pg, nome, alvo=None, rolar=True):
         )
     await pg.wait_for_timeout(250)
     await pg.screenshot(path=f'{OUT}/{nome}.png')
+    # guarda onde está o destaque (para a aproximação no vídeo)
+    import json as _j, os as _o
+    vp = pg.viewport_size
+    if alvo:
+        _j.dump({'x': box['x'], 'y': box['y'], 'w': box['width'], 'h': box['height'], 'vw': vp['width'], 'vh': vp['height']}, open(f'{OUT}/{nome}.json', 'w'))
+    elif _o.path.exists(f'{OUT}/{nome}.json'):
+        _o.remove(f'{OUT}/{nome}.json')
     await pg.evaluate("for (const id of ['__hl','__seta']) document.getElementById(id)?.remove()")
 
 
@@ -52,8 +60,8 @@ async def login_como_google(pg):
     )
 
 
-async def novo(b):
-    ctx = await b.new_context(viewport={'width': 1280, 'height': 720}, device_scale_factor=1.5)
+async def novo(b, escala=3):
+    ctx = await b.new_context(viewport={'width': 1280, 'height': 720}, device_scale_factor=escala)
     pg = await ctx.new_page()
     pg.on('dialog', lambda d: asyncio.ensure_future(d.accept()))
     await pg.goto(URL)

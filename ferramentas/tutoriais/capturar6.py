@@ -12,17 +12,7 @@ async def main():
         ctx, pg = await novo(b)
         await pg.click('text=Entrar como aluna da equipe Aura Glow'); await pg.wait_for_timeout(500)
         await pg.click('.card-equipe'); await pg.wait_for_timeout(600)
-        await ir(pg, 'Identificação do negócio')
-        await foto(pg, 'A5-02', '.campo:has(label:has-text("Segmento do negócio")) select')
-        await foto(pg, 'A5-03', '.tipo-imagem button:has-text("Enviar imagem")')
-        await foto(pg, 'A5-04', '.campo:has(label:has-text("CNPJ")) .com-gerador .linha')
-        await foto(pg, 'A5-05', '.campo:has(label:has-text("Inscrição Estadual")) button')
-        await pg.click('text=Trocar atividade'); await pg.wait_for_timeout(1200)
-        await pg.fill('.modal-filtros input', 'bijuteria'); await pg.wait_for_timeout(400)
-        await foto(pg, 'A5-06', '.modal-filtros input', rolar=False)
-        await foto(pg, 'A5-07', '.cnae-item:has-text("4789-0/01")')
-        await pg.keyboard.press('Escape'); await pg.click('.modal-cab .icone'); await pg.wait_for_timeout(300)
-        await foto(pg, 'A5-08', 'button:has-text("Incluir atividade secundária")')
+        # A5: ver capturar8.py
         # A7
         await ir(pg, 'Logística')
         await foto(pg, 'A7-02', '.campo:has(label:has-text("Ponto de pedido")) .tabela-wrap')
