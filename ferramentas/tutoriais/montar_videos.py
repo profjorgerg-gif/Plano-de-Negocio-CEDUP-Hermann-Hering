@@ -39,6 +39,9 @@ TITULOS = {
     'A11': ('Trilha do aluno', 'Backup do plano: guardar e restaurar'),
     'P8': ('Trilha do professor', 'Backup da turma e planilha de resultados'),
     'C3': ('Administração', 'Backup completo e encerramento do período letivo'),
+    'A12': ('Trilha do aluno', 'Suporte: falar com os professores e com o administrador'),
+    'P9': ('Trilha do professor', 'Suporte: atender as equipes e falar com o administrador'),
+    'C4': ('Administração', 'Suporte: chamados do sistema e relatório para desenvolvimento'),
     'FIMA': ('Trilha do aluno', 'Você concluiu a trilha do aluno'),
     'FIMP': ('Trilha do professor', 'Você concluiu a trilha do professor'),
 }
@@ -63,9 +66,12 @@ CENAS = {
     'P7': ['titulo', 'P7-02', 'P7-03', 'P7-04', 'fim:P8'],
     'C1': ['titulo', 'C1-02', 'C1-03', 'C1-04', 'C1-05', 'C1-06'],
     'C2': ['titulo', 'C2-02', 'C2-03', 'C2-04'],
-    'A11': ['titulo', 'A11-02', 'A11-03', 'A11-04', 'A11-05', 'fim:FIMA'],
-    'P8': ['titulo', 'P8-02', 'P8-03', 'P8-04', 'P8-05', 'fim:FIMP'],
+    'A11': ['titulo', 'A11-02', 'A11-03', 'A11-04', 'A11-05', 'fim:A12'],
+    'A12': ['titulo', 'A12-02', 'A12-03', 'A12-04', 'A12-05', 'A12-06', 'fim:FIMA'],
+    'P8': ['titulo', 'P8-02', 'P8-03', 'P8-04', 'P8-05', 'fim:P9'],
+    'P9': ['titulo', 'P9-02', 'P9-03', 'P9-04', 'P9-05', 'A12-06', 'fim:FIMP'],
     'C3': ['titulo', 'C3-02', 'C3-03', 'C3-04', 'C3-05'],
+    'C4': ['titulo', 'C4-02', 'C4-03', 'C4-04', 'C4-05'],
 }
 
 def b64(p):

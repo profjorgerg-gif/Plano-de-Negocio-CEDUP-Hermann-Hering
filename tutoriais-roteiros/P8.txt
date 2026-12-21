@@ -13,5 +13,5 @@ Clique em "Baixar Excel dos resultados" para ter, numa planilha, o progresso de 
 [Restaurar turma]
 Se precisar recuperar uma turma, escolha o arquivo em "Restaurar o backup de uma turma" e clique em "Restaurar turma".
 
-[Encerramento da trilha]
-Você concluiu a trilha do professor. Bom trabalho com as suas turmas!
+[Próximo tutorial]
+No próximo vídeo, você vai atender as equipes pelo Suporte.

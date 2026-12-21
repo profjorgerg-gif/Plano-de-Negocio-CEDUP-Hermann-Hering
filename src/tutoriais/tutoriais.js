@@ -131,6 +131,18 @@ export const TUTORIAIS = [
     ],
   },
 
+  {
+    id: 'A12', trilha: 'aluno', duracao: '1,5 min', video: true,
+    titulo: 'Suporte: falar com os professores e com o administrador',
+    passos: [
+      'No menu, clique em "Suporte". O número em vermelho mostra os chamados com novidade.',
+      'Na aba "Com os professores", clique em "Novo chamado", escolha a disciplina e escreva o assunto e a mensagem.',
+      'Os professores da disciplina recebem a pergunta, e toda a equipe acompanha a conversa.',
+      'Quando a dúvida estiver resolvida, clique em "Marcar como resolvido" (dá para reabrir por 7 dias).',
+      'Se algo na plataforma não funcionar, use a aba "Com o administrador do sistema" e anexe um print da tela.',
+    ],
+  },
+
   // -------------------------- PROFESSOR --------------------------
   {
     id: 'P1', trilha: 'professor', duracao: '1 min', video: true,
@@ -215,6 +227,18 @@ export const TUTORIAIS = [
 
   // ---------------------------- ADMIN ----------------------------
   {
+    id: 'P9', trilha: 'professor', duracao: '1,5 min', video: true,
+    titulo: 'Suporte: atender as equipes e falar com o administrador',
+    passos: [
+      'O número no menu "Suporte" mostra os chamados que pedem a sua atenção.',
+      'Na aba "Com as equipes", aparecem as perguntas das equipes nas suas disciplinas; "aguardando você" indica a sua vez.',
+      'Abra o chamado, escreva a orientação e clique em "Enviar mensagem". Ao terminar, clique em "Encerrar chamado".',
+      'Para começar uma conversa, clique em "Novo chamado" e escolha a turma, a equipe e a disciplina.',
+      'Problemas na plataforma: aba "Com o administrador do sistema", com um print da tela se possível.',
+    ],
+  },
+
+  {
     id: 'C1', trilha: 'admin', duracao: '2 min', video: true,
     titulo: 'Cadastrar professores e coordenadores',
     passos: [
@@ -243,6 +267,17 @@ export const TUTORIAIS = [
       'Escolha o período a encerrar (o pós-médio encerra a cada semestre e o EMIEP no fim do ano), marque "Já baixei e guardei o backup" e clique em "Encerrar este período". Digite ENCERRAR para confirmar.',
       'As turmas do período, com alunos, equipes e planos, são apagadas; as outras turmas, os professores e os vínculos de conta Google ficam. O resumo vai para o Histórico.',
       'Para consultar um período anterior ou desfazer um encerramento, use "Restaurar um backup".',
+    ],
+  },
+  {
+    id: 'C4', trilha: 'admin', duracao: '1 min', video: true,
+    titulo: 'Suporte: chamados do sistema e relatório para desenvolvimento',
+    passos: [
+      'Em "Suporte", a aba "Chamados do sistema" reúne erros, dúvidas de uso, acesso e sugestões de alunos e professores.',
+      'Abra o chamado, clique em "Iniciar análise" e responda pela mensagem.',
+      'Erro ou melhoria da plataforma: clique em "Encaminhar para desenvolvimento".',
+      'Na lista, marque os chamados e clique em "Relatório para desenvolvimento" para imprimir ou salvar em PDF.',
+      'Chamados encerrados podem ser excluídos.',
     ],
   },
 ];

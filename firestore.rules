@@ -96,6 +96,24 @@ service cloud.firestore {
     }
 
     // Planos: só a equipe e os professores leem e editam.
+    // Suporte: chamados pedagógicos (equipe ↔ professores) e de sistema (aluno/professor → administrador)
+    match /chamados/{id} {
+      function participante(d) {
+        return logado() && (d.autorUid == request.auth.uid || request.auth.uid in d.get('membrosUids', []));
+      }
+      allow read: if admin() || (professor() && resource.data.tipo == 'pedagogico') || participante(resource.data);
+      allow create: if logado() && request.resource.data.autorUid == request.auth.uid
+        && request.resource.data.tipo in ['pedagogico', 'sistema']
+        && (request.resource.data.tipo == 'sistema' || request.resource.data.autorPapel == 'aluno' || professor());
+      allow update: if admin()
+        || (professor() && resource.data.tipo == 'pedagogico')
+        || (participante(resource.data)
+            && request.resource.data.autorUid == resource.data.autorUid
+            && request.resource.data.tipo == resource.data.tipo
+            && request.resource.data.get('membrosUids', []) == resource.data.get('membrosUids', []));
+      allow delete: if admin();
+    }
+
     match /planos/{id} {
       allow read: if professor() || (logado() && request.auth.uid in resource.data.membrosUids);
       allow create: if professor() || (logado() && request.auth.uid in request.resource.data.membrosUids);

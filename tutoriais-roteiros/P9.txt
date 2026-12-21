@@ -1,0 +1,20 @@
+[Vinheta]
+Olá, professor! Neste vídeo você vai atender as equipes pelo Suporte.
+
+[Aviso no menu]
+O número no menu "Suporte" mostra quantos chamados pedem a sua atenção.
+
+[Aba Com as equipes]
+Na aba "Com as equipes", aparecem as perguntas das equipes nas suas disciplinas. O aviso "aguardando você" mostra que é a sua vez de responder.
+
+[Responder]
+Abra o chamado, escreva a orientação e clique em "Enviar mensagem". A equipe vê a resposta na hora. Quando a conversa terminar, clique em "Encerrar chamado".
+
+[Novo chamado para uma equipe]
+Você também pode começar a conversa: clique em "Novo chamado", escolha a turma, a equipe e a disciplina e escreva a mensagem.
+
+[Com o administrador do sistema]
+Para problemas na plataforma, use a aba "Com o administrador do sistema" e, se puder, anexe um print da tela.
+
+[Encerramento da trilha]
+Você concluiu a trilha do professor. Bom trabalho com as suas turmas!

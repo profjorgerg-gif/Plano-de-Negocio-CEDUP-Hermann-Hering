@@ -2,7 +2,7 @@
 import { gerarCodigo } from '../format.js';
 import { exemploAuraGlow } from './exemploAuraGlow.js';
 
-const KEY = 'pn-cedup-demo-v6';
+const KEY = 'pn-cedup-demo-v7';
 const agora = () => new Date().toISOString();
 const id = () => Math.random().toString(36).slice(2, 10);
 
@@ -49,7 +49,27 @@ function semente() {
     atualizadoEm: agora(),
   };
   const turmaEmiep = { id: 'turma-emiep', nome: 'ADM 2ª série — EMIEP', curso: 'EMIEP', ano: '2027', semestre: '', codigo: 'T-DEMO2', codigoSED: '0000-M-2', descricao: 'TURMA DE DEMONSTRAÇÃO (DIURNO)', totalAlunos: 0, criadoEm: agora() };
-  return { turmas: [turma, turmaEmiep], equipes: [equipe], planos: { [equipe.id]: plano }, alunos, servidores, vinculos: { 'prof-demo': '100001' }, usuario: null };
+  const h = (min) => new Date(Date.now() - min * 60000).toISOString();
+  const chamados = [
+    {
+      id: 'ch-demo1', numero: 'PNICHH-20270315-A7K2', tipo: 'pedagogico', status: 'Respondido', assunto: 'Preço sugerido do brinco piercing',
+      disciplina: 'CUST', turmaId: turma.id, turmaNome: turma.nome, equipeId: equipe.id, equipeNome: equipe.nomeEmpresa, membrosUids: equipe.membrosUids,
+      autorUid: 'aluno-ana', autorNome: 'Ana Paula Souza', autorPapel: 'aluno', destinoNome: 'Professores de Contabilidade de Custos',
+      mensagens: [
+        { autorUid: 'aluno-ana', autorNome: 'Ana Paula Souza', papel: 'aluno', texto: 'Professor, o preço sugerido do brinco piercing ficou abaixo do custo. Devemos aumentar o lucro desejado ou rever o custo unitário?', em: h(180) },
+        { autorUid: 'prof-demo', autorNome: 'MARCOS OLIVEIRA', papel: 'professor', texto: 'Confiram primeiro o custo unitário com o fornecedor. Depois, vejam se o mark-up está com todos os percentuais do módulo 7.', em: h(95) },
+      ],
+      criadoEm: h(180), ultimaEm: h(95), ultimaPor: 'prof-demo', lidoPor: { 'prof-demo': h(95) },
+    },
+    {
+      id: 'ch-demo2', numero: 'PNICHH-20270316-Q9MD', tipo: 'sistema', status: 'Aberto', assunto: 'Não encontro onde enviar a logomarca', categoria: 'Dúvida de uso',
+      turmaId: turma.id, turmaNome: turma.nome, equipeId: equipe.id, equipeNome: equipe.nomeEmpresa, membrosUids: [],
+      autorUid: 'aluno-bruna', autorNome: 'Bruna Lima Costa', autorPapel: 'aluno', destinoNome: 'Administrador do sistema',
+      mensagens: [{ autorUid: 'aluno-bruna', autorNome: 'Bruna Lima Costa', papel: 'aluno', texto: 'Queremos colocar a logomarca no plano, mas não achamos o campo.', em: h(40) }],
+      criadoEm: h(40), ultimaEm: h(40), ultimaPor: 'aluno-bruna', lidoPor: {},
+    },
+  ];
+  return { chamados, turmas: [turma, turmaEmiep], equipes: [equipe], planos: { [equipe.id]: plano }, alunos, servidores, vinculos: { 'prof-demo': '100001' }, usuario: null };
 }
 
 function ler() {
@@ -317,10 +337,12 @@ export async function exportarTudo() {
     planos: Object.assign({}, ...partes.map((p) => p.planos)),
     servidores: Object.values(d.servidores),
     historico: d.historico || [],
+    chamados: d.chamados || [],
   });
 }
 export async function restaurarBackup(b, { servidores = false } = {}) {
   const d = db();
+  (b.chamados || []).forEach((c) => { d.chamados = [...(d.chamados || []).filter((x) => x.id !== c.id), c]; });
   (b.turmas || []).forEach((t) => {
     const { alunos = [], ...turma } = t;
     d.turmas = d.turmas.filter((x) => x.id !== t.id).concat({ ...turma, totalAlunos: alunos.length || turma.totalAlunos || 0 });
@@ -349,6 +371,35 @@ export async function encerrarAnoLetivo(resumo, turmaIds = null) {
   d.turmas = d.turmas.filter((t) => !sai(t.id));
   d.equipes = d.equipes.filter((e) => !sai(e.turmaId));
   equipesFora.forEach((eid) => delete d.planos[eid]);
+  d.chamados = (d.chamados || []).filter((c) => !(c.tipo === 'pedagogico' && sai(c.turmaId)));
   Object.keys(d.alunos || {}).forEach((tid) => { if (sai(tid)) delete d.alunos[tid]; });
+  gravar(d);
+}
+
+// ---------- suporte (chamados) ----------
+export async function listarChamados(usuario) {
+  const todos = db().chamados || [];
+  const meus = todos.filter((c) => {
+    if (usuario.papel === 'professor' && usuario.tipo === 'Administrador') return true;
+    if (usuario.papel === 'professor') return c.tipo === 'pedagogico' || c.autorUid === usuario.uid;
+    return c.autorUid === usuario.uid || (c.membrosUids || []).includes(usuario.uid);
+  });
+  return [...meus].sort((x, y) => (y.ultimaEm || '').localeCompare(x.ultimaEm || ''));
+}
+export async function criarChamado(dados) {
+  const d = db();
+  const registro = { id: 'ch-' + id(), ...dados, criadoEm: agora(), ultimaEm: agora() };
+  (d.chamados ||= []).push(registro);
+  gravar(d);
+  return registro;
+}
+export async function atualizarChamado(cid, patch) {
+  const d = db();
+  d.chamados = (d.chamados || []).map((c) => (c.id === cid ? { ...c, ...patch } : c));
+  gravar(d);
+}
+export async function excluirChamado(cid) {
+  const d = db();
+  d.chamados = (d.chamados || []).filter((c) => c.id !== cid);
   gravar(d);
 }

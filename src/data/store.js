@@ -73,3 +73,8 @@ export const restaurarBackup = call('restaurarBackup');
 export const restaurarPlano = call('restaurarPlano');
 export const listarHistorico = call('listarHistorico');
 export const encerrarAnoLetivo = call('encerrarAnoLetivo');
+
+export const listarChamados = call('listarChamados');
+export const criarChamado = call('criarChamado');
+export const atualizarChamado = call('atualizarChamado');
+export const excluirChamado = call('excluirChamado');

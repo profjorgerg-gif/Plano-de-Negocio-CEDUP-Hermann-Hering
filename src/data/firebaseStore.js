@@ -270,7 +270,9 @@ export async function exportarTudo() {
   const partes = await Promise.all(turmas.map((t) => exportarTurma(t.id)));
   const servidores = await listarServidores().catch(() => []);
   const historico = await listarHistorico().catch(() => []);
+  const chamados = lista(await getDocs(collection(db, 'chamados')).catch(() => ({ docs: [] })));
   return {
+    chamados,
     turmas: partes.flatMap((p) => p.turmas),
     equipes: partes.flatMap((p) => p.equipes),
     planos: Object.assign({}, ...partes.map((p) => p.planos)),
@@ -292,6 +294,7 @@ export async function restaurarBackup(b, { servidores = false } = {}) {
     ops.push({ ref: doc(db, 'planos', id), dados: { ...p, equipeId: id, membrosUids: eq?.membrosUids || p.membrosUids || [] } });
   });
   if (servidores) (b.servidores || []).forEach((s) => ops.push({ ref: doc(db, 'servidores', s.matricula), dados: semId(s) }));
+  (b.chamados || []).forEach((c) => ops.push({ ref: doc(db, 'chamados', c.id), dados: semId(c) }));
   await gravarEmLotes(ops);
   return { turmas: (b.turmas || []).length, equipes: (b.equipes || []).length };
 }
@@ -319,9 +322,40 @@ export async function encerrarAnoLetivo(resumo, turmaIds = null) {
     (t.alunos || []).forEach((a) => ops.push({ tipo: 'del', ref: doc(db, 'turmas', t.id, 'alunos', a.matricula) }));
     ops.push({ tipo: 'del', ref: doc(db, 'turmas', t.id) });
   });
+  (todo.chamados || []).filter((c) => c.tipo === 'pedagogico' && dentro(c.turmaId)).forEach((c) => ops.push({ tipo: 'del', ref: doc(db, 'chamados', c.id) }));
   tudo.equipes.forEach((e) => {
     ops.push({ tipo: 'del', ref: doc(db, 'planos', e.id) });
     ops.push({ tipo: 'del', ref: doc(db, 'equipes', e.id) });
   });
   await gravarEmLotes(ops);
+}
+
+// ---------- suporte (chamados) ----------
+// tipo 'pedagogico': aluno(s) da equipe ↔ professores da disciplina; tipo 'sistema': aluno/professor ↔ administrador.
+// membrosUids = alunos da equipe (podem ler e responder); professores leem os pedagógicos; administradores leem todos.
+export async function listarChamados(usuario) {
+  const c = collection(db, 'chamados');
+  let docs;
+  if (usuario.papel === 'professor' && usuario.tipo === 'Administrador') docs = lista(await getDocs(c));
+  else if (usuario.papel === 'professor') {
+    const [a, b] = await Promise.all([getDocs(query(c, where('tipo', '==', 'pedagogico'))), getDocs(query(c, where('autorUid', '==', usuario.uid)))]);
+    docs = [...lista(a), ...lista(b)];
+  } else {
+    const [a, b] = await Promise.all([getDocs(query(c, where('membrosUids', 'array-contains', usuario.uid))), getDocs(query(c, where('autorUid', '==', usuario.uid)))]);
+    docs = [...lista(a), ...lista(b)];
+  }
+  const unicos = Object.values(Object.fromEntries(docs.map((d) => [d.id, d])));
+  return unicos.sort((x, y) => (y.ultimaEm || '').localeCompare(x.ultimaEm || ''));
+}
+export async function criarChamado(dados) {
+  const ref = doc(collection(db, 'chamados'));
+  const registro = { ...dados, criadoEm: agora(), ultimaEm: agora() };
+  await setDoc(ref, registro);
+  return { id: ref.id, ...registro };
+}
+export async function atualizarChamado(id, patch) {
+  await updateDoc(doc(db, 'chamados', id), patch);
+}
+export async function excluirChamado(id) {
+  await deleteDoc(doc(db, 'chamados', id));
 }

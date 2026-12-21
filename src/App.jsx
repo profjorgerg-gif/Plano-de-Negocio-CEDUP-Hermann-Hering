@@ -9,12 +9,14 @@ import PainelProfessor from './pages/PainelProfessor.jsx';
 import PainelAluno from './pages/PainelAluno.jsx';
 import EditorPlano from './pages/EditorPlano.jsx';
 import DocumentoFinal from './pages/DocumentoFinal.jsx';
+import Suporte, { useAvisosSuporte } from './pages/Suporte.jsx';
 import cedupLogo from './assets/cedup.png';
 
 export default function App() {
   const [usuario, setUsuario] = useState(undefined);
   // tela: { nome: 'inicio' } | { nome: 'servidores' } | { nome: 'plano', equipeId } | { nome: 'documento', equipeId }
   const [tela, setTela] = useState({ nome: 'inicio' });
+  const [avisos, atualizarAvisos] = useAvisosSuporte(usuario);
 
   useEffect(() => onAuth((u) => {
     setUsuario(u);
@@ -43,6 +45,9 @@ export default function App() {
               {usuario.papel === 'professor' ? 'Turmas' : 'Meus planos'}
             </button>
             <button className={tela.nome === 'tutoriais' ? 'ativo' : ''} onClick={() => setTela({ nome: 'tutoriais' })}>Tutoriais</button>
+            <button className={tela.nome === 'suporte' ? 'ativo' : ''} onClick={() => setTela({ nome: 'suporte' })}>
+              Suporte {avisos > 0 && <span className="bolinha" title="Chamados que pedem a sua atenção">{avisos}</span>}
+            </button>
             <button className={tela.nome === 'backup' ? 'ativo' : ''} onClick={() => setTela({ nome: 'backup' })}>Backup</button>
             {pode(usuario, 'verServidores') && (
               <button className={tela.nome === 'servidores' ? 'ativo' : ''} onClick={() => setTela({ nome: 'servidores' })}>Professores</button>
@@ -60,7 +65,9 @@ export default function App() {
         </div>
       </header>
       <main>
-        {tela.nome === 'backup' ? (
+        {tela.nome === 'suporte' ? (
+          <Suporte usuario={usuario} aoMudar={atualizarAvisos} />
+        ) : tela.nome === 'backup' ? (
           <PainelBackup usuario={usuario} />
         ) : tela.nome === 'tutoriais' ? (
           <PaginaTutoriais usuario={usuario} />

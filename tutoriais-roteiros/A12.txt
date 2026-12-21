@@ -1,0 +1,20 @@
+[Vinheta]
+Olá! Neste vídeo você vai usar o Suporte para tirar dúvidas com os professores e avisar o administrador quando algo não funcionar.
+
+[Menu Suporte com o aviso]
+No menu, clique em "Suporte". O número em vermelho mostra quantos chamados têm novidade para você.
+
+[Aba Com os professores]
+Na aba "Com os professores", ficam as conversas da equipe com os professores. Cada chamado tem um protocolo e uma situação: aberto, respondido ou resolvido.
+
+[Novo chamado]
+Para perguntar, clique em "Novo chamado", escolha a disciplina e escreva o assunto e a mensagem. Os professores daquela disciplina recebem, e toda a equipe acompanha a conversa.
+
+[Conversa]
+Abra o chamado para ler a resposta e continuar a conversa. Quando a dúvida estiver resolvida, clique em "Marcar como resolvido". Se precisar, dá para reabrir por sete dias.
+
+[Com o administrador do sistema]
+Se algo na plataforma não funcionar, use a aba "Com o administrador do sistema". Conte o que aconteceu e, se puder, anexe um print da tela.
+
+[Encerramento da trilha]
+Você concluiu a trilha do aluno. Bom trabalho e sucesso no seu plano de negócio!

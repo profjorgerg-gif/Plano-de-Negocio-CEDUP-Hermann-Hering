@@ -1,0 +1,14 @@
+[Vinheta]
+Olá! Neste vídeo você vai atender os chamados do sistema.
+
+[Chamados do sistema]
+Em "Suporte", a aba "Chamados do sistema" reúne o que alunos e professores enviaram: erros, dúvidas de uso, problemas de acesso e sugestões.
+
+[Iniciar análise]
+Abra o chamado e clique em "Iniciar análise". Responda pela mensagem: quem abriu o chamado recebe o aviso no menu.
+
+[Encaminhar para desenvolvimento]
+Se for um erro ou uma melhoria da plataforma, clique em "Encaminhar para desenvolvimento".
+
+[Relatório para desenvolvimento]
+Na lista, marque os chamados e clique em "Relatório para desenvolvimento" para imprimir ou salvar em P D F. Os chamados encerrados podem ser excluídos.
