@@ -48,7 +48,7 @@ export function relevante(c, u) {
   if (u.papel !== 'professor') return true;
   if (c.autorUid === u.uid || u.tipo === 'Coordenador' || ehAdmin(u)) return true;
   const ds = u.disciplinas || [];
-  return !ds.length || c.disciplina === 'GERAL' || ds.includes(c.disciplina);
+  return !ds.length || ds.includes(c.disciplina);
 }
 export const precisaAtencao = (c, u) => relevante(c, u) && (naoLido(c, u) || pendenteComigo(c, u));
 

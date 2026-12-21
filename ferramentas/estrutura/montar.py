@@ -20,8 +20,8 @@ def card(c, cls=''):
     cor = D[principal(c)]['cor']
     return f'<div class="card {cls}" style="--c:{cor}"><div class="ch"><b>{c["n"]}</b> {e(c["titulo"])}</div><ul>{"".join(linhas)}</ul></div>'
 def simples(tit, itens, cls=''):
-    lis = ''.join(f'<li class="it"><span class="num"></span><span class="tt">{e(t)}{" <em>(opcional)</em>" if o else ""}</span><span class="cs">{chips(["GERAL"])}</span></li>' for t, o in itens)
-    return f'<div class="card {cls}" style="--c:{D["GERAL"]["cor"]}"><div class="ch">{e(tit)}</div><ul>{lis}</ul></div>'
+    lis = ''.join(f'<li class="it"><span class="num"></span><span class="tt">{e(t)}{" <em>(opcional)</em>" if o else ""}</span><span class="cs">{chips(["PRA"])}</span></li>' for t, o in itens)
+    return f'<div class="card {cls}" style="--c:{D["PRA"]["cor"]}"><div class="ch">{e(tit)}</div><ul>{lis}</ul></div>'
 caps = {c['n']: c for c in d['caps']}
 pre = simples('PRÉ-TEXTUAIS', [('Capa e folha de rosto', False), ('Resumo (sumário executivo)', True), ('Sumário', False)])
 pos = simples('PÓS-TEXTUAIS', [('Conclusão', False), ('Referências', False), ('Apêndices', True), ('Anexos', True)])
@@ -31,7 +31,7 @@ for c in d['caps']:
     for i in c['itens']:
         for x in i['discs']:
             pord[x].append(i['num'] or f'{c["n"]} (abertura)')
-for t in ['Capa', 'Resumo*', 'Conclusão', 'Referências', 'Apêndices/Anexos*']: pord['GERAL'].append(t)
+for t in ['Capa', 'Resumo*', 'Conclusão', 'Referências', 'Apêndices/Anexos*']: pord['PRA'].append(t)
 def faixa(nums):
     # agrupa números consecutivos do mesmo capítulo: 7.6, 7.7, 7.8 -> 7.6–7.8
     out = []; prev = None
@@ -45,7 +45,7 @@ def faixa(nums):
     return ', '.join(a if not b else f'{a}–{b}' for a, b in out)
 leg = ''.join(f'<div class="ld" style="--c:{v["cor"]}"><span class="chip" style="background:{v["cor"]}">{v["sigla"]}</span><b>{e(v["nome"])}</b><span>{e(faixa(pord[k]))}</span></div>' for k, v in D.items())
 nota = '<div class="card nota"><div class="ch">PONTOS PARA A ANÁLISE</div><ul>' + ''.join(f'<li>• {t}</li>' for t in [
-  'PI = itens do projeto, comuns a todas as disciplinas.',
+  'Os itens gerais do projeto (capa, introdução, história, avaliação, conclusão e referências) ficam com Práticas de Rotinas Administrativas.',
   '6.7 Logística e 6.8 Gestão da Qualidade entram no Plano operacional, pois o sumário oficial não tem capítulo próprio para elas.',
   '7.5 Faturamento (MKT) e 7.9 Mão de obra (PRA): a confirmar com os professores das disciplinas.',
   'O plano financeiro (7.1 a 7.17) poderá ser simplificado depois.',

@@ -1,6 +1,6 @@
 const { ESTRUTURA } = await import('/home/claude/plano-de-negocio-cedup-hermann-hering/src/plano/estrutura.js');
 const { SECOES } = await import('/home/claude/plano-de-negocio-cedup-hermann-hering/src/plano/secoes.js');
-const DISCIPLINAS = {GERAL:{nome:'Projeto (todas as disciplinas)',sigla:'PI',cor:'#475569'},PRA:{nome:'Práticas de Rotinas Administrativas',sigla:'PRA',cor:'#0f766e'},MKT:{nome:'Marketing',sigla:'MKT',cor:'#be185d'},LOG:{nome:'Logística',sigla:'LOG',cor:'#b45309'},PROD:{nome:'Administração da Produção',sigla:'PROD',cor:'#4d7c0f'},QUAL:{nome:'Gestão da Qualidade',sigla:'QUAL',cor:'#7c3aed'},CUST:{nome:'Contabilidade de Custos',sigla:'CUST',cor:'#c2410c'},FIN:{nome:'Administração Financeira',sigla:'FIN',cor:'#1d4ed8'}};
+const DISCIPLINAS = {PRA:{nome:'Práticas de Rotinas Administrativas',sigla:'PRA',cor:'#0f766e'},MKT:{nome:'Marketing',sigla:'MKT',cor:'#be185d'},LOG:{nome:'Logística',sigla:'LOG',cor:'#b45309'},PROD:{nome:'Administração da Produção',sigla:'PROD',cor:'#4d7c0f'},QUAL:{nome:'Gestão da Qualidade',sigla:'QUAL',cor:'#7c3aed'},CUST:{nome:'Contabilidade de Custos',sigla:'CUST',cor:'#c2410c'},FIN:{nome:'Administração Financeira',sigla:'FIN',cor:'#1d4ed8'}};
 const disc = Object.fromEntries(SECOES.map((s) => [s.id, s.disciplina]));
 const tit = Object.fromEntries(SECOES.map((s) => [s.id, s.titulo]));
 const discs = (de) => [...new Set((de || []).map(([s]) => disc[s]))];

@@ -32,7 +32,7 @@ const Chips = ({ ds }) => (
 function principal(c) {
   const cont = {};
   c.itens.forEach((i) => i.discs.forEach((x) => { cont[x] = (cont[x] || 0) + 1; }));
-  return Object.entries(cont).sort((a, b) => b[1] - a[1])[0]?.[0] || 'GERAL';
+  return Object.entries(cont).sort((a, b) => b[1] - a[1])[0]?.[0] || 'PRA';
 }
 
 function Cartao({ c, cls = '' }) {
@@ -73,7 +73,7 @@ const ETAPAS = [
   'Avaliação integrada das disciplinas (a definir)',
 ];
 const NOTAS = [
-  'PI = itens do projeto, comuns a todas as disciplinas.',
+  'Os itens gerais do projeto (capa, introdução, história, avaliação, conclusão e referências) ficam com Práticas de Rotinas Administrativas.',
   '6.7 Logística e 6.8 Gestão da Qualidade entram no Plano operacional, pois o sumário oficial não tem capítulo próprio para elas.',
   '7.5 Faturamento (MKT) e 7.9 Mão de obra (PRA): a confirmar com os professores das disciplinas.',
   'O plano financeiro (7.1 a 7.17) poderá ser simplificado depois.',
@@ -83,12 +83,12 @@ const NOTAS = [
 export default function Estrutura() {
   const caps = montar();
   const C = Object.fromEntries(caps.map((c) => [c.n, c]));
-  const geral = (titulo, itens) => ({ n: '', titulo, itens: itens.map(([t, op]) => ({ num: '', titulo: t, discs: ['GERAL'], opcional: op })) });
+  const geral = (titulo, itens) => ({ n: '', titulo, itens: itens.map(([t, op]) => ({ num: '', titulo: t, discs: ['PRA'], opcional: op })) });
   const pre = geral('PRÉ-TEXTUAIS', [['Capa e folha de rosto'], ['Resumo (sumário executivo)', true], ['Sumário']]);
   const pos = geral('PÓS-TEXTUAIS', [['Conclusão'], ['Referências'], ['Apêndices', true], ['Anexos', true]]);
   const porDisc = Object.fromEntries(Object.keys(DISCIPLINAS).map((k) => [k, []]));
   caps.forEach((c) => c.itens.forEach((i) => i.discs.forEach((x) => porDisc[x].push(i.num || `${c.n} (abertura)`))));
-  porDisc.GERAL.push('Capa', 'Resumo*', 'Conclusão', 'Referências', 'Apêndices/Anexos*');
+  porDisc.PRA.push('Capa', 'Resumo*', 'Conclusão', 'Referências', 'Apêndices/Anexos*');
 
   // ajuste de tamanho à janela
   const [larg, setLarg] = useState(window.innerWidth);

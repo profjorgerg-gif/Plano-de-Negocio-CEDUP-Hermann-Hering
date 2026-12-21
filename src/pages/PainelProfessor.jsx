@@ -12,9 +12,9 @@ export function useDisciplinaProfessor(usuario) {
   const [disc, setDisc] = useState(() => {
     try {
       const s = localStorage.getItem('pn-disciplina');
-      if (s) return s;
+      if (s && DISCIPLINAS[s]) return s; // ignora valores antigos, como o extinto 'GERAL'
     } catch (e) {}
-    return usuario?.disciplinas?.length === 1 ? usuario.disciplinas[0] : 'TODAS';
+    return usuario?.disciplinas?.length === 1 && DISCIPLINAS[usuario.disciplinas[0]] ? usuario.disciplinas[0] : 'TODAS';
   });
   const set = (v) => {
     setDisc(v);

@@ -29,7 +29,7 @@ export const SECOES = [
   {
     id: 'capa',
     titulo: 'Capa e equipe',
-    disciplina: 'GERAL',
+    disciplina: 'PRA',
     orientacao:
       'Dados da capa do trabalho. Os integrantes são os alunos cadastrados na equipe; aqui você confirma como os nomes aparecem no documento.',
     campos: [
@@ -43,7 +43,7 @@ export const SECOES = [
   {
     id: 'sumario',
     titulo: 'Sumário executivo (opcional)',
-    disciplina: 'GERAL',
+    disciplina: 'PRA',
     opcional: true,
     orientacao:
       'Opcional. Se preenchido, sai como RESUMO antes do sumário do documento: o negócio, o mercado, o diferencial, o investimento e a viabilidade. Escreva por último, depois das demais seções.',
@@ -57,7 +57,7 @@ export const SECOES = [
   {
     id: 'introducao',
     titulo: 'Introdução',
-    disciplina: 'GERAL',
+    disciplina: 'PRA',
     orientacao: 'Contextualize o segmento, apresente o problema, os objetivos e a justificativa do trabalho.',
     campos: [
       { id: 'contexto', label: 'Contextualização do segmento', tipo: 'textoLongo' },
@@ -70,7 +70,7 @@ export const SECOES = [
   {
     id: 'fundamentacao',
     titulo: 'Fundamentação teórica (opcional)',
-    disciplina: 'GERAL',
+    disciplina: 'PRA',
     opcional: true,
     orientacao:
       'Opcional. Se preenchida, sai como último item da Introdução. Um tópico para cada área do plano, com conceitos e autores. Cite no texto (SOBRENOME, ano) e inclua a obra nas Referências.',
@@ -91,7 +91,7 @@ export const SECOES = [
   {
     id: 'definicao',
     titulo: 'Definição do negócio',
-    disciplina: 'GERAL',
+    disciplina: 'PRA',
     orientacao: 'Conceito do negócio, identidade organizacional (missão, visão e valores) e o diferencial e a inovação da empresa.',
     campos: [
       { id: 'conceito', label: 'Conceito do negócio (o que é, para quem, como)', tipo: 'textoLongo' },
@@ -506,7 +506,7 @@ export const SECOES = [
   {
     id: 'avaliacao',
     titulo: 'Avaliação do plano de negócios',
-    disciplina: 'GERAL',
+    disciplina: 'PRA',
     orientacao:
       'Avaliação geral da equipe sobre o plano como um todo (mercado, operação, pessoas e finanças), depois de concluídas as demais seções. Não é a nota dos professores.',
     campos: [
@@ -519,21 +519,21 @@ export const SECOES = [
   {
     id: 'conclusao',
     titulo: 'Conclusão',
-    disciplina: 'GERAL',
+    disciplina: 'PRA',
     orientacao: 'Retome o objetivo, responda à questão-problema e apresente o parecer final da equipe.',
     campos: [{ id: 'texto', label: 'Conclusão', tipo: 'textoLongo' }],
   },
   {
     id: 'referencias',
     titulo: 'Referências',
-    disciplina: 'GERAL',
+    disciplina: 'PRA',
     orientacao: 'Uma referência por linha, no padrão ABNT (NBR 6023), em ordem alfabética.',
     campos: [{ id: 'lista', label: 'Referências', tipo: 'lista', rotuloItem: 'referência' }],
   },
   {
     id: 'apendices',
     titulo: 'Apêndices e anexos (opcional)',
-    disciplina: 'GERAL',
+    disciplina: 'PRA',
     opcional: true,
     orientacao:
       'Apêndice: material elaborado pela própria equipe (questionário da pesquisa, tabulação, roteiro de entrevista). Anexo: documento de outra autoria (modelo de contrato, tabela de fornecedor, folder, foto de documento). Cada um sai em página própria, com letra: APÊNDICE A, ANEXO A…',

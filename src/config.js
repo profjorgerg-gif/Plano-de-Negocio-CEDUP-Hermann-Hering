@@ -31,7 +31,6 @@ export const ESCOLA = {
 // Disciplinas envolvidas no projeto interdisciplinar.
 // A cor identifica a disciplina nas telas e no painel do professor.
 export const DISCIPLINAS = {
-  GERAL: { nome: 'Projeto (todas as disciplinas)', sigla: 'PI', cor: '#475569' },
   PRA: { nome: 'Práticas de Rotinas Administrativas', sigla: 'PRA', cor: '#0f766e' },
   MKT: { nome: 'Marketing', sigla: 'MKT', cor: '#be185d' },
   LOG: { nome: 'Logística', sigla: 'LOG', cor: '#b45309' },
@@ -49,7 +48,7 @@ export const CURSOS = {
     curto: 'Pós-médio',
     turno: 'Noturno',
     periodicidade: 'semestral',
-    disciplinas: ['GERAL', 'PRA', 'MKT', 'LOG', 'PROD', 'QUAL', 'CUST', 'FIN'],
+    disciplinas: ['PRA', 'MKT', 'LOG', 'PROD', 'QUAL', 'CUST', 'FIN'],
   },
   EMIEP: {
     nome: 'Técnico em Administração — EMIEP (diurno)',
@@ -57,7 +56,7 @@ export const CURSOS = {
     turno: 'Diurno',
     periodicidade: 'anual',
     // mesmas disciplinas por enquanto; ajustar quando a matriz do EMIEP for definida
-    disciplinas: ['GERAL', 'PRA', 'MKT', 'LOG', 'PROD', 'QUAL', 'CUST', 'FIN'],
+    disciplinas: ['PRA', 'MKT', 'LOG', 'PROD', 'QUAL', 'CUST', 'FIN'],
   },
 };
 export const cursoDe = (t) => CURSOS[t?.curso] || CURSOS.POSMEDIO;
