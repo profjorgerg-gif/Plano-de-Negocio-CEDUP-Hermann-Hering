@@ -10,6 +10,7 @@ import PainelAluno from './pages/PainelAluno.jsx';
 import EditorPlano from './pages/EditorPlano.jsx';
 import DocumentoFinal from './pages/DocumentoFinal.jsx';
 import Suporte, { useAvisosSuporte } from './pages/Suporte.jsx';
+import Estrutura from './pages/Estrutura.jsx';
 import cedupLogo from './assets/cedup.png';
 
 export default function App() {
@@ -45,6 +46,9 @@ export default function App() {
               {usuario.papel === 'professor' ? 'Turmas' : 'Meus planos'}
             </button>
             <button className={tela.nome === 'tutoriais' ? 'ativo' : ''} onClick={() => setTela({ nome: 'tutoriais' })}>Tutoriais</button>
+            {usuario.papel === 'professor' && (
+              <button className={tela.nome === 'estrutura' ? 'ativo' : ''} onClick={() => setTela({ nome: 'estrutura' })}>Estrutura</button>
+            )}
             <button className={tela.nome === 'suporte' ? 'ativo' : ''} onClick={() => setTela({ nome: 'suporte' })}>
               Suporte {avisos > 0 && <span className="bolinha" title="Chamados que pedem a sua atenção">{avisos}</span>}
             </button>
@@ -65,7 +69,9 @@ export default function App() {
         </div>
       </header>
       <main>
-        {tela.nome === 'suporte' ? (
+        {tela.nome === 'estrutura' ? (
+          <Estrutura />
+        ) : tela.nome === 'suporte' ? (
           <Suporte usuario={usuario} aoMudar={atualizarAvisos} />
         ) : tela.nome === 'backup' ? (
           <PainelBackup usuario={usuario} />
